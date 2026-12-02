@@ -1,5 +1,5 @@
 #!/bin/bash
-#ver20261001
+#ver20261202
 
 clear;
 echo "Que acción queres realizar?";
@@ -22,7 +22,7 @@ case $final in
     1) sudo renomear;;
     2) sudo arranxoswap;;
     3) sudo actualizacion_paquetes;;
-    4) sudo conxelar;;
+    4) sudo pkexec /usr/local/sbin/userfreeze.sh;;
     5) sudo limpezausuario;;
     6) sudo setautologin;;
     7) sudo bloqueoweb;;
