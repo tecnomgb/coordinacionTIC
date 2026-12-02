@@ -32,58 +32,37 @@ if [ `egrep -c 'info' /etc/hostname` = '1' ] && [ `egrep -c 'profe' /etc/hostnam
         fi
 fi
 
-#ACTUALIZACION SCRIPT CONXELAR
-if [ `egrep -c 'BOXABALAR' /usr/bin/conxelar` = '0' ] || [ `egrep -c '#ver20250926' /usr/bin/conxelar` = '0' ] || [ ! -f /usr/bin/conxelar ];
+#COMPROBACIÓN DO SCRIPT DE LISTAXE DE ACCIÓNS (TODO)
+if ! ls /usr/bin/todo;
     then
-        sudo rm -f /var/tmp/conxela*;
-        sudo /usr/bin/wget -O /var/tmp/conxelar https://boxabalar.edu.xunta.gal/index.php/s/bykF9McknQzcjn4/download/conxelar;
-        sudo chmod 755 /var/tmp/conxelar;
-        sudo mv -f /var/tmp/conxelar /usr/bin/conxelar;
-        sudo rm -f /var/tmp/conxela*;
-fi
-	
-#ACTUALIZACIÓN SCRIPT DE LISTAXE DE ACCIÓNS
-if [ -f /usr/bin/accionsfinais ];
-    then
-        sudo rm -f /usr/bin/accionsfinais;
+        sudo ln -ls /opt/github/abalinux12_mgb/scripts/todo /usr/bin/todo;
 fi
 
-if [ ! -f /usr/bin/todo ] || [ `egrep -c '#ver20260205' /usr/bin/todo` != '1' ] || [ `egrep -c 'BOXABALAR' /usr/bin/todo` = '0' ];
+#COMPROBACIÓN SCRIPT ACTUALIZACIÓN PAQUETES
+if ! ls /usr/bin/actualizacion_paquetes;
     then
-        sudo /usr/bin/wget -O /var/tmp/todo https://boxabalar.edu.xunta.gal/index.php/s/akKa3aKMjCBeTP8/download/todo;
-        sudo mv -f /var/tmp/todo /usr/bin/todo;
-        sudo chmod 755 /usr/bin/todo;
+        sudo ln -ls /opt/github/abalinux12_mgb/scripts/actualizacion_paquetes /usr/bin/actualizacion_paquetes;
 fi
 
-#ACTUALIZACION SCRIPT ACTUALIZACIÓN PAQUETES
-if [ `egrep -c 'BOXABALAR' /usr/bin/actualizacion` = '0' ] || [ `egrep -c '#ver20251004' /usr/bin/actualizacion` = '0' ] || [ ! -f /usr/bin/actualizacion ];
+#COMPROBACIÓN SCRIPT LIMPEZA CARTAFOL USUARIO
+if ! ls /usr/bin/limpezausuario;
     then
-        sudo rm -f /var/tmp/actualizacio*;
-        sudo /usr/bin/wget -O /var/tmp/actualizacion https://boxabalar.edu.xunta.gal/index.php/s/JTKXzor8W7w2MJB/download/actualizacion;
-        sudo chmod 755 /var/tmp/actualizacion;
-        sudo mv -f /var/tmp/actualizacion /usr/bin/actualizacion;
-        sudo rm -f /var/tmp/actualizacio*;
+        sudo ln -ls /opt/github/abalinux12_mgb/scripts/limpezausuario /usr/bin/limpezausuario;
 fi
 
-#ACTUALIZACION SCRIPT LIMPEZA CARTAFOL USUARIO
-if [ `egrep -c 'BOXABALAR' /usr/bin/limpezausuario` = '0' ] || [ `egrep -c '#ver20250926' /usr/bin/limpezausuario` = '0' ] || [ ! -f /usr/bin/limpezausuario ];
+#COMPROBACIÓN SCRIPT LIMPEZA PAQUETES
+if ! ls /usr/bin/limpezapaquetes;
     then
-        sudo rm -f /var/tmp/limpezausua*;
-        sudo /usr/bin/wget -O /var/tmp/limpezausuario https://boxabalar.edu.xunta.gal/index.php/s/9zgbNDYHFA3CWgG/download/limpezausuario;
-        sudo chmod 755 /var/tmp/limpezausuario;
-        sudo mv -f /var/tmp/limpezausuario /usr/bin/limpezausuario;
-        sudo rm -f /var/tmp/limpezausua*;
+        sudo ln -ls /opt/github/abalinux12_mgb/scripts/limpezapaquetes /usr/bin/limpezapaquetes;
 fi
 
-#ACTUALIZACION SCRIPT LIMPEZA PAQUETES
-if [ `egrep -c 'BOXABALAR' /usr/bin/limpezapaquetes` = '0' ] || [ `egrep -c '#ver20251022' /usr/bin/limpezapaquetes` = '0' ] || [ ! -f /usr/bin/limpezapaquetes ];
-    then
-        sudo rm -f /var/tmp/limpezapaque*;
-        sudo /usr/bin/wget -O /var/tmp/limpezapaquetes https://boxabalar.edu.xunta.gal/index.php/s/dJPHLtLJD5nHyQe/download/limpezapaquetes;
-        sudo chmod 755 /var/tmp/limpezapaquetes;
-        sudo mv -f /var/tmp/limpezapaquetes /usr/bin/limpezapaquetes;
-        sudo rm -f /var/tmp/limpezapaque*;
-fi
+
+####################
+##  ATA AQUÍ ##########
+
+
+
+
 
 #ACTUALIZACION SCRIPT RENOMEAR
 if [ `egrep -c 'BOXABALAR' /usr/bin/renomear` = '0' ] || [ `egrep -c '#ver20250926' /usr/bin/renomear` = '0' ] || [ ! -f /usr/bin/renomear ];

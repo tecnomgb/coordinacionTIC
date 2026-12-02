@@ -1,0 +1,59 @@
+#!/bin/bash
+#ver20261202
+
+shopt -s extglob; #este comando hai que executalo ao comezo para que non dea erro o script
+USER=$(/usr/bin/who | /bin/grep tty7 | /usr/bin/awk '{print $1}');
+USER_RESTORE=/etc/X11/Xsession.d/51x11-user-restore;
+if [ -f ${USER_RESTORE}-${USER} ]; 
+then
+    clear;
+
+    echo "ATENCIÓN, o usuario está conxelado, o proceso de limpeza non terá efecto";
+    echo "Vaise executar o programa de conxelación previamente para que poidas desconxelar o usuario";
+    echo "Preme unha tecla calquera para continuar...";
+    read continuar;
+    case $continuar in
+    *) clear;
+    sudo pkexec /usr/local/sbin/userfreeze.sh;;
+    esac
+    USER=$(/usr/bin/who | /bin/grep tty7 | /usr/bin/awk '{print $1}');
+    sudo rm -rd /home/$USER/!(Descargas|Documentos|Escritorio|Imaxes|Modelos|Música|Público|Vídeos);
+    sudo rm -rf /home/$USER/Descargas/*;
+    sudo rm -rf /home/$USER/Documentos/*;
+    sudo rm -rf /home/$USER/Escritorio/*;
+    sudo rm -rf /home/$USER/Imaxes/*;
+    sudo rm -rf /home/$USER/Modelos/*;
+    sudo rm -rf /home/$USER/Música/*;
+    sudo rm -rf /home/$USER/Público/*;
+    sudo rm -rf /home/$USER/Vídeos/*;
+    sudo rm -rf /home/$USER/.local/share/Trash/*;
+    clear;
+    echo "Proceso de limpeza executado, vólvese executar o programa de conxelación do usuario";
+    echo "Preme unha tecla calquera para continuar...";
+    read continuar;
+    case $continuar in
+    *) clear; sudo pkexec /usr/local/sbin/userfreeze.sh;;
+    esac
+else
+    clear;
+    USER=$(/usr/bin/who | /bin/grep tty7 | /usr/bin/awk '{print $1}');
+    sudo rm -rd /home/$USER/!(Descargas|Documentos|Escritorio|Imaxes|Modelos|Música|Público|Vídeos);
+    sudo rm -rf /home/$USER/Descargas/*;
+    sudo rm -rf /home/$USER/Documentos/*;
+    sudo rm -rf /home/$USER/Escritorio/*;
+    sudo rm -rf /home/$USER/Imaxes/*;
+    sudo rm -rf /home/$USER/Modelos/*;
+    sudo rm -rf /home/$USER/Música/*;
+    sudo rm -rf /home/$USER/Público/*;
+    sudo rm -rf /home/$USER/Vídeos/*;
+    sudo rm -rf /home/$USER/.local/share/Trash/*;
+    clear;
+    echo "Proceso de limpeza executado, recoméndase que conxeles agora o usuario";
+    echo "Vólvese executar o programa de conxelación do usuario";
+    echo "Preme unha tecla calquera para continuar...";
+    read continuar;
+    case $continuar in
+    *) clear;
+    sudo pkexec /usr/local/sbin/userfreeze.sh;;
+    esac
+fi

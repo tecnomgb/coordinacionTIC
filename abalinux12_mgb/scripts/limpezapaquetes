@@ -1,0 +1,5 @@
+#!/bin/bash
+#ver20261202
+
+clear;
+sudo dpkg-query -Wf '${Installed-Size}\t${Package}\n' | sort -nr | head -n 15 | awk '{printf "%.2fMB\t%s\n", $1/1024, $2}'
