@@ -32,8 +32,8 @@ if [ ! -d /opt/github ];
 fi
 
 #ACTUALIZACIÓN DIARIA DO SISTEMA
-sudo rm -f /var/tmp/actualizacion_*.txt;
-sudo rm -f /var/tmp/actualizacion_*.err;
-sudo bash /opt/github/abalinux12_mgb/scripts/actualizacion_diaria > /var/tmp/actualizacion_"$equipo"_$data_longa.txt 2> /var/tmp/actualizacion_"$equipo"_$data_longa.err;
-exit
+#sudo rm -f /var/tmp/actualizacion_*.txt;
+#sudo rm -f /var/tmp/actualizacion_*.err;
+#sudo bash /opt/github/abalinux12_mgb/scripts/actualizacion_diaria > /var/tmp/actualizacion_"$equipo"_$data_longa.txt 2> /var/tmp/actualizacion_"$equipo"_$data_longa.err;
+#exit
 
