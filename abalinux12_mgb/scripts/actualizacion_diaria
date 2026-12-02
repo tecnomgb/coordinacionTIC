@@ -56,11 +56,11 @@ if ! ls /usr/bin/limpezapaquetes;
         sudo ln -ls /opt/github/abalinux12_mgb/scripts/limpezapaquetes /usr/bin/limpezapaquetes;
 fi
 
-
+####
 ####################
 ##  ATA AQUÍ ##########
 
-
+exit 0
 
 
 
