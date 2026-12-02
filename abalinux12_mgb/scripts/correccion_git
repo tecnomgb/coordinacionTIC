@@ -13,4 +13,3 @@ if [ ! -d /opt/github ];
         sudo chmod 755 -R /opt/github;
 fi
 
-
