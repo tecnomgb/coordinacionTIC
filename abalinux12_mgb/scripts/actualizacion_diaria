@@ -18,7 +18,7 @@ fi
 #COMPROBACIÓN DO SCRIPT ACTUALIZAR
 if ! ls /usr/bin/actualizar;
     then
-        sudo ln -ls /opt/github/abalinux12_mgb/scripts/actualizar /usr/bin/actualizar;
+        sudo ln -sf /opt/github/abalinux12_mgb/scripts/actualizar /usr/bin/actualizar;
 fi
 
 #BLOQUEO DE PÁXINAS WEB
@@ -35,25 +35,25 @@ fi
 #COMPROBACIÓN DO SCRIPT DE LISTAXE DE ACCIÓNS (TODO)
 if ! ls /usr/bin/todo;
     then
-        sudo ln -ls /opt/github/abalinux12_mgb/scripts/todo /usr/bin/todo;
+        sudo ln -sf /opt/github/abalinux12_mgb/scripts/todo /usr/bin/todo;
 fi
 
 #COMPROBACIÓN SCRIPT ACTUALIZACIÓN PAQUETES
 if ! ls /usr/bin/actualizacion_paquetes;
     then
-        sudo ln -ls /opt/github/abalinux12_mgb/scripts/actualizacion_paquetes /usr/bin/actualizacion_paquetes;
+        sudo ln -sf /opt/github/abalinux12_mgb/scripts/actualizacion_paquetes /usr/bin/actualizacion_paquetes;
 fi
 
 #COMPROBACIÓN SCRIPT LIMPEZA CARTAFOL USUARIO
 if ! ls /usr/bin/limpezausuario;
     then
-        sudo ln -ls /opt/github/abalinux12_mgb/scripts/limpezausuario /usr/bin/limpezausuario;
+        sudo ln -sf /opt/github/abalinux12_mgb/scripts/limpezausuario /usr/bin/limpezausuario;
 fi
 
 #COMPROBACIÓN SCRIPT LIMPEZA PAQUETES
 if ! ls /usr/bin/limpezapaquetes;
     then
-        sudo ln -ls /opt/github/abalinux12_mgb/scripts/limpezapaquetes /usr/bin/limpezapaquetes;
+        sudo ln -sf /opt/github/abalinux12_mgb/scripts/limpezapaquetes /usr/bin/limpezapaquetes;
 fi
 
 ####
