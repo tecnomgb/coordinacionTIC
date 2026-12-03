@@ -1,6 +1,6 @@
 [Unit]
-Description=Servicio para executar o script actualizar
-Requires=network-online.target
+Description=Servicio para ejecutar el script actualizar
+Wants=network-online.target
 After=network-online.target
 
 [Service]
