@@ -57,6 +57,8 @@ if ! ls /usr/bin/limpezapaquetes;
         sudo ln -sf /opt/github/abalinux12_mgb/scripts/limpezapaquetes /usr/bin/limpezapaquetes;
 fi
 
+sudo apt install -y gparted;
+
 ####
 ####################
 ##  ATA AQUÍ ##########
