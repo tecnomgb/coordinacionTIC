@@ -1,6 +1,6 @@
 #!/bin/bash
 #
-#ver20261202
+#ver20261203
 
 #ASIGNAR NOME E IP AUTOMATICAMENTE AO EQUIPO SE É POSIBLE
 
@@ -34,6 +34,6 @@ fi
 #ACTUALIZACIÓN DIARIA DO SISTEMA
 sudo rm -f /var/tmp/actualizacion_*.txt;
 sudo rm -f /var/tmp/actualizacion_*.err;
-sudo bash /opt/github/abalinux12_mgb/scripts/actualizacion_diaria > /var/tmp/actualizacion_"$equipo"_$data_longa.txt 2> /var/tmp/actualizacion_"$equipo"_$data_longa.err;
+sudo /opt/github/abalinux12_mgb/scripts/actualizacion_diaria > /var/tmp/actualizacion_"$equipo"_$data_longa.txt 2> /var/tmp/actualizacion_"$equipo"_$data_longa.err;
 exit
 

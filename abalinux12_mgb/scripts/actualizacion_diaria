@@ -1,6 +1,12 @@
 #!/bin/bash   
 #
-#ver20261202
+#ver20261203
+
+#COMPROBACIÓN DO SCRIPT ACTUALIZAR
+if ! ls /usr/bin/actualizar;
+    then
+        sudo ln -sf /opt/github/abalinux12_mgb/scripts/actualizar /usr/bin/actualizar;
+fi
 
 #INSTALADOR DO SERVIZO DE ACTUALIZACIÓNS AUTOMÁTICAS DIARIAS
 if [ ! -f /etc/systemd/system/actualizar.service ] || [ ! -f /etc/systemd/system/actualizar.timer ] || [ `egrep -c 'network-online' /etc/systemd/system/actualizar.service` = '0' ];
@@ -15,11 +21,6 @@ if [ ! -f /etc/systemd/system/actualizar.service ] || [ ! -f /etc/systemd/system
         sudo systemctl start actualizar.service;
 fi
 
-#COMPROBACIÓN DO SCRIPT ACTUALIZAR
-if ! ls /usr/bin/actualizar;
-    then
-        sudo ln -sf /opt/github/abalinux12_mgb/scripts/actualizar /usr/bin/actualizar;
-fi
 
 #BLOQUEO DE PÁXINAS WEB
 if [ `egrep -c 'info' /etc/hostname` = '1' ] && [ `egrep -c 'profe' /etc/hostname` = '0' ] || [ `egrep -c 'biblio' /etc/hostname` = '1' ] || [ `egrep -c 'portatil-tecno' /etc/hostname` = '1' ] || [ `egrep -c 'portatil-apoio' /etc/hostname` = '1' ];
