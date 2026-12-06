@@ -1,10 +1,6 @@
 #!/bin/bash
 #
-#ver20261203
-
-#ASIGNAR NOME E IP AUTOMATICAMENTE AO EQUIPO SE É POSIBLE
-
-
+#ver20261206
 
 #ESTABLECER VARIABLES TEMPORAIS PARA OS LOGS DA ACTUALIZACIÓN
 data_longa=$(date +%a_%d_%m_%Y__%H:%M);
@@ -14,6 +10,12 @@ equipo=`cat /etc/hostname`;
 if ! ping -c 1 github.com &> /dev/null;
     then
         exit 0
+fi
+
+#COMPROBACIÓN QUE NON ESTAMOS EXECUTANDO UNHA IMAXE LIVE DE INSTALACIÓN
+if [ -f /usr/share/applications/install-debian.desktop ];
+	then
+		exit 0
 fi
 
 #CLONAR/ACTUALIZAR CARTAFOL DE GITHUB
