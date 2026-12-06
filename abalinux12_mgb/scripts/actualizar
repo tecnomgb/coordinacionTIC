@@ -12,12 +12,6 @@ if ! ping -c 1 github.com &> /dev/null;
         exit 0
 fi
 
-#COMPROBACIÓN QUE NON ESTAMOS EXECUTANDO UNHA IMAXE LIVE DE INSTALACIÓN
-if [ -f /usr/share/applications/install-debian.desktop ];
-	then
-		exit 0
-fi
-
 #CLONAR/ACTUALIZAR CARTAFOL DE GITHUB
 if [ ! -d /opt/github ];
     then
