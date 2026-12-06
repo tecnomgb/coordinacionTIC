@@ -1,0 +1,43 @@
+#!/bin/sh   
+#
+#ver20261206
+#Bloqueo dos navegadores web
+
+#SCRIPT BLOQUEO DOS NAVEGADORES
+USER=$(/usr/bin/who | /bin/grep tty7 | /usr/bin/awk '{print $1}');
+clear;
+echo "Queres bloquear (b) ou desbloquear (d) os navegadores web?"
+read pregunta_bloqueo;
+case $pregunta_bloqueo in
+"b" | "B") clear;
+	echo "Para que instituto?";
+    echo "Escolle: IES Manuel García Barros (1) ou IES do Milladoiro (2)";
+    read escollaies;
+    case $escollaies in
+    1) sudo killall firefox-esr;
+        sudo rm -rf /home/$USER/.mozilla;
+        sudo killall chrome;
+        sudo rm -rf /home/$USER/.config/google-chrome;
+        sudo cp -f /opt/github/abalinux12_mgb/ficheiros/mozilla.cfg.mgb /usr/lib/firefox-esr/mozilla.cfg;
+        sudo chmod 755 /usr/lib/firefox-esr/mozilla.cfg;
+        sudo cp -f /opt/github/abalinux12_mgb/ficheiros/m11_policies.json.mgb /etc/opt/chrome/policies/managed/m11_policies.json;
+        sudo chmod 755 /etc/opt/chrome/policies/managed/m11_policies.json;;
+    2) sudo killall firefox-esr;
+        sudo rm -rf /home/$USER/.mozilla;
+        sudo killall chrome;
+        sudo rm -rf /home/$USER/.config/google-chrome;
+        sudo cp -f /opt/github/abalinux12_mgb/ficheiros/mozilla.cfg.milladoiro /usr/lib/firefox-esr/mozilla.cfg;
+        sudo chmod 755 /usr/lib/firefox-esr/mozilla.cfg;
+        sudo cp -f /opt/github/abalinux12_mgb/ficheiros/m11_policies.json.milladoiro /etc/opt/chrome/policies/managed/m11_policies.json;
+        sudo chmod 755 /etc/opt/chrome/policies/managed/m11_policies.json;;
+    *) ;;
+    esac;;
+"d" | "D") sudo killall chrome;
+            sudo rm -rf /home/$USER/.config/google-chrome;
+            sudo cp -f /opt/github/abalinux12_mgb/ficheiros/backup_chrome /etc/opt/chrome/policies/managed/m11_policies.json;
+            sudo killall firefox-esr;
+            sudo rm -rf /home/$USER/.mozilla;
+            sudo cp -f /opt/github/abalinux12_mgb/ficheiros/backup_firefox /usr/lib/firefox-esr/mozilla.cfg;;
+*) ;;
+esac
+

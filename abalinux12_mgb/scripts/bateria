@@ -1,0 +1,5 @@
+#! /bin/bash
+#
+#ver20250926
+upower -i `upower -e | grep 'BAT'`
+

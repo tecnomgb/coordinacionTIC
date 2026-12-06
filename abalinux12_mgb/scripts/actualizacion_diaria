@@ -21,7 +21,6 @@ if [ ! -f /etc/systemd/system/actualizar.service ] || [ ! -f /etc/systemd/system
         sudo systemctl start actualizar.service;
 fi
 
-
 #BLOQUEO DE PÁXINAS WEB
 if [ `egrep -c 'info' /etc/hostname` = '1' ] && [ `egrep -c 'profe' /etc/hostname` = '0' ] || [ `egrep -c 'biblio' /etc/hostname` = '1' ] || [ `egrep -c 'portatil-tecno' /etc/hostname` = '1' ] || [ `egrep -c 'portatil-apoio' /etc/hostname` = '1' ];
     then
@@ -57,42 +56,20 @@ if ! ls /usr/bin/limpezapaquetes;
         sudo ln -sf /opt/github/abalinux12_mgb/scripts/limpezapaquetes /usr/bin/limpezapaquetes;
 fi
 
-#INSTALACIÓN DE PAQUETES EXTRA
-sudo apt-get update;
-sudo apt-get install -y gparted ktechlab logisim gnome-chess simplescreenrecorder blender scribus cheese quadrapassel ssh font-manager meshlab; #grub-customizer tmux
-
-#ACTUALIZACION SCRIPT RENOMEAR
-if [ `egrep -c 'BOXABALAR' /usr/bin/renomear` = '0' ] || [ `egrep -c '#ver20250926' /usr/bin/renomear` = '0' ] || [ ! -f /usr/bin/renomear ];
+#COMPROBACIÓN SCRIPT RENOMEAR
+if ! ls /usr/bin/renomear;
     then
-        sudo rm -f /var/tmp/renomea*;
-        sudo /usr/bin/wget -O /var/tmp/renomear https://boxabalar.edu.xunta.gal/index.php/s/SeHtNEW95Dk2yTe/download/renomear;
-        sudo chmod 755 /var/tmp/renomear;
-        sudo mv -f /var/tmp/renomear /usr/bin/renomear;
-        sudo rm -f /var/tmp/renomea*;
-fi
-	
-#ACTUALIZACION SCRIPT AUTORENOMEAR
-if [ `egrep -c 'BOXABALAR' /usr/bin/autorenomear` = '0' ] || [ `egrep -c '#ver20250926' /usr/bin/autorenomear` = '0' ] || [ ! -f /usr/bin/autorenomear ];
-    then
-        sudo rm -f /var/tmp/autorenomea*;
-        sudo /usr/bin/wget -O /var/tmp/autorenomear https://boxabalar.edu.xunta.gal/index.php/s/MxGzga4MrRf2tKo/download/autorenomear;
-        sudo chmod 755 /var/tmp/autorenomear;
-        sudo mv -f /var/tmp/autorenomear /usr/bin/autorenomear;
-        sudo rm -f /var/tmp/autorenomea*;
+        sudo ln -sf /opt/github/abalinux12_mgb/scripts/renomear /usr/bin/renomear;
 fi
 
-#ACTUALIZACION SCRIPT BATERIA
-if [ `egrep -c 'BOXABALAR' /usr/bin/bateria` = '0' ] || [ `egrep -c '#ver20250926' /usr/bin/bateria` = '0' ] || [ ! -f /usr/bin/bateria ];
+#COMPROBACIÓN SCRIPT BATERIA
+if ! ls /usr/bin/bateria;
     then
-        sudo rm -f /var/tmp/bateri*;
-        sudo /usr/bin/wget -O /var/tmp/bateria https://boxabalar.edu.xunta.gal/index.php/s/4rceNDoKzTB235t/download/bateria;
-        sudo chmod 755 /var/tmp/bateria;
-        sudo mv -f /var/tmp/bateria /usr/bin/bateria;
-        sudo rm -f /var/tmp/bateri*;
+        sudo ln -sf /opt/github/abalinux12_mgb/scripts/bateria /usr/bin/bateria;
 fi
 
-#ACTUALIZACION SCRIPT BLOQUEOWEB
-if [ `egrep -c 'BOXABALAR' /usr/bin/bloqueoweb` = '0' ] || [ `egrep -c '#ver20250926' /usr/bin/bloqueoweb` = '0' ] || [ ! -f /usr/bin/bloqueoweb ];
+#COMPROBACIÓN SCRIPT BLOQUEOWEB
+if [ ! -e /usr/bin/bloqueoweb ] || [ "$(grep -c '#ver20261206' /usr/bin/bloqueoweb)" = '0' ];
     then
         sudo rm -f /var/tmp/bloqueowe*;
         sudo /usr/bin/wget -O /var/tmp/bloqueoweb https://boxabalar.edu.xunta.gal/index.php/s/eif46fGxqiBekHw/download/bloqueoweb;
@@ -101,21 +78,37 @@ if [ `egrep -c 'BOXABALAR' /usr/bin/bloqueoweb` = '0' ] || [ `egrep -c '#ver2025
         sudo rm -f /var/tmp/bloqueowe*;
 fi
 
-#ACTUALIZACION SCRIPT ARRANXO PROBLEMA RAM
-if [ `egrep -c 'BOXABALAR' /usr/bin/arranxoswap` = '0' ] || [ `egrep -c '#ver20250926' /usr/bin/arranxoswap` = '0' ] || [ ! -f /usr/bin/arranxoswap ];
+#COMPROBACIÓN SCRIPT ARRANXO PROBLEMA RAM
+if ! ls /usr/bin/arranxoswap;
     then
-        sudo /usr/bin/wget -O /var/tmp/arranxoswap https://boxabalar.edu.xunta.gal/index.php/s/oytYAfdPfqRRJ5i/download/arranxoswap;
-        sudo mv -f /var/tmp/arranxoswap /usr/bin/arranxoswap;
-        sudo chmod 755 /usr/bin/arranxoswap;
+        sudo ln -sf /opt/github/abalinux12_mgb/scripts/arranxoswap /usr/bin/arranxoswap;
 fi
 
-#ACTUALIZACION SCRIPT INVENTARIO
-if [ `egrep -c 'BOXABALAR' /usr/bin/inventario` = '0' ] || [ `egrep -c '#ver20260619' /usr/bin/inventario` = '0' ] || [ ! -f /usr/bin/inventario ];
+#COMPROBACIÓN SCRIPT INVENTARIO
+if ! ls /usr/bin/inventario;
     then
-        sudo /usr/bin/wget -O /var/tmp/inventario https://boxabalar.edu.xunta.gal/index.php/s/qodcQefBpqJw2Ja/download/inventario;
-        sudo mv -f /var/tmp/inventario /usr/bin/inventario;
-        sudo chmod 755 /usr/bin/inventario;
+        sudo ln -sf /opt/github/abalinux12_mgb/scripts/inventario /usr/bin/inventario;
 fi
+
+
+
+#INSTALACIÓN DE PAQUETES EXTRA
+sudo apt-get update;
+sudo apt-get install -y gparted ktechlab logisim gnome-chess simplescreenrecorder blender scribus cheese quadrapassel ssh font-manager meshlab tmux grub-customizer hardinfo;
+
+
+
+
+
+exit 0
+
+
+
+
+
+
+
+
 
 #ACTUALIZACION SCRIPT SETAUTOLOGIN
 if [ `egrep -c '#ver20251120' /usr/bin/setautologin` = '0' ] || [ ! -f /usr/bin/setautologin ];
