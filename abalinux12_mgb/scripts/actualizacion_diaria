@@ -57,15 +57,9 @@ if ! ls /usr/bin/limpezapaquetes;
         sudo ln -sf /opt/github/abalinux12_mgb/scripts/limpezapaquetes /usr/bin/limpezapaquetes;
 fi
 
-sudo apt install -y gparted;
-
-####
-####################
-##  ATA AQUÍ ##########
-
-exit 0
-
-
+#INSTALACIÓN DE PAQUETES EXTRA
+sudo apt-get update;
+sudo apt-get install -y gparted ktechlab logisim gnome-chess simplescreenrecorder blender scribus cheese quadrapassel ssh font-manager meshlab; #grub-customizer tmux
 
 #ACTUALIZACION SCRIPT RENOMEAR
 if [ `egrep -c 'BOXABALAR' /usr/bin/renomear` = '0' ] || [ `egrep -c '#ver20250926' /usr/bin/renomear` = '0' ] || [ ! -f /usr/bin/renomear ];
@@ -165,8 +159,7 @@ if [ -f /opt/VBoxG*/uninstall.sh ];
     then
         sudo sh /opt/VBoxG*/uninstall.sh;
 fi
-sudo apt-get update;
-#sudo apt-get install -y caja pluma caja-gtkhash caja-open-terminal caja-sendto caja-admin seahorse eom caja-actions mate-calc mate-utils-common engrampa eom efibootmgr grub-efi-amd64-bin grub-efi-amd64-signed grub-pc wine ktechlab grub-customizer logisim fonts-opensymbol fonts-roboto fonts-ubuntu gnome-chess simplescreenrecorder blender scribus cheese quadrapassel tmux ssh font-manager meshlab fstl;
+
 sudo dpkg --add-architecture i386 && apt-get update && apt-get install -y wine32;
 sudo apt-get purge -y balena-etcher;
 sudo apt-get purge -y lumi;
@@ -803,11 +796,5 @@ exit
 #
 #COMANDO PARA DETER EPOPTES NUN CLIENTE
 #sudo killall xtigervncviewer
-
-#CONFIGURAR HORA DO RELOXO
-
-#CONFIGURAR POWER MANAGER PARA APAGAR AO PREMER BOTÓN
-#xfconf-query -c xfce4-power-manager -p /xfce4-power-manager/power-button-action -s 4
-#o anterior comando só funciona sen ter iniciado sesión de root
 
 
