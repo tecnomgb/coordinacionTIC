@@ -1,6 +1,6 @@
 #!/bin/bash   
 #
-#ver20261203
+#ver20261207
 
 #COMPROBACIÓN DO SCRIPT ACTUALIZAR
 if ! ls /usr/bin/actualizar;
@@ -69,13 +69,10 @@ if ! ls /usr/bin/bateria;
 fi
 
 #COMPROBACIÓN SCRIPT BLOQUEOWEB
+
 if [ ! -e /usr/bin/bloqueoweb ] || [ "$(grep -c '#ver20261206' /usr/bin/bloqueoweb)" = '0' ];
     then
-        sudo rm -f /var/tmp/bloqueowe*;
-        sudo /usr/bin/wget -O /var/tmp/bloqueoweb https://boxabalar.edu.xunta.gal/index.php/s/eif46fGxqiBekHw/download/bloqueoweb;
-        sudo chmod 755 /var/tmp/bloqueoweb;
-        sudo mv -f /var/tmp/bloqueoweb /usr/bin/bloqueoweb;
-        sudo rm -f /var/tmp/bloqueowe*;
+        sudo ln -sf /opt/github/abalinux12_mgb/scripts/bloqueoweb /usr/bin/bloqueoweb;
 fi
 
 #COMPROBACIÓN SCRIPT ARRANXO PROBLEMA RAM
@@ -94,7 +91,7 @@ fi
 
 #INSTALACIÓN DE PAQUETES EXTRA
 sudo apt-get update;
-sudo apt-get install -y gparted ktechlab logisim gnome-chess simplescreenrecorder blender scribus cheese quadrapassel ssh font-manager meshlab tmux grub-customizer hardinfo;
+sudo apt-get install -y gparted ktechlab logisim gnome-chess simplescreenrecorder blender scribus cheese quadrapassel ssh font-manager meshlab tmux grub-customizer hardinfo synaptic;
 
 
 
