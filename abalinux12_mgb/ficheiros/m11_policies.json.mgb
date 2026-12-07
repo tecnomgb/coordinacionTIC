@@ -1,0 +1,19 @@
+{ 
+"//Comentario": "Aloxar este ficheiro en /etc/opt/chrome/policies/managed" ,
+"HomepageLocation": "https://www.edu.xunta.gal/centros/iesmanuelgarciabarros/" ,
+"HomepageIsNewTabPage": false ,
+"NewTabPageLocation": "https://www.google.es" ,
+"RestoreOnStartup": 4 , 
+"RestoreOnStartupURLs": ["https://www.edu.xunta.gal/centros/iesmanuelgarciabarros/"] ,
+"PasswordManagerEnabled": false ,
+"ShowHomeButton": true ,
+"TranslateEnabled": false ,
+"BookmarkBarEnabled": true ,
+"DefaultBrowserSettingEnabled": false ,
+"DefaultCookiesSetting": 4 ,
+"AutofillAddressEnabled": false ,
+"SavingBrowserHistoryDisabled": true ,
+"BlockExternalExtensions": true ,
+"ExtensionInstallBlocklist": ["*"] ,
+"BrowserSignin": 0 
+}

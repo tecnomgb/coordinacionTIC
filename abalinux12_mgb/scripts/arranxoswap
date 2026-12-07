@@ -1,0 +1,32 @@
+#!/bin/sh
+#
+#ver20250926
+#localizando a partición SWAP
+SWAP_DEVICE=$(swapon -s | grep -v 'Filename' | awk '{print $1}')
+# Comproba se se atopou algún dispositivo de intercambio
+if [ -z "$SWAP_DEVICE" ]; then
+    echo "Non se atopou ningunha partición de intercambio activa."
+    exit 1
+fi
+echo "Dispositivo de intercambio atopado: $SWAP_DEVICE"
+# Usa lsblk para obter o UUID do dispositivo atopado
+# A opción -noheadings evita o encabezado
+# A opción -o extrae a columna UUID
+UUID=$(lsblk -no UUID "$SWAP_DEVICE")
+# Comproba se se atopou o UUID
+if [ -z "$UUID" ]; then
+    echo "Non se puido obter o UUID para o dispositivo $SWAP_DEVICE."
+    exit 1
+fi
+echo "----------------------------------------"
+echo "UUID da partición de intercambio (swap):"
+echo "$UUID"
+echo "----------------------------------------"
+if [ `egrep -c "RESUME=UUID=$UUID" /etc/initramfs-tools/conf.d/resume` != '1' ];
+	then
+        sudo sed -i '/RESUME/d' /etc/initramfs-tools/conf.d/resume;
+		echo "RESUME=UUID=$UUID" | sudo tee -a /etc/initramfs-tools/conf.d/resume;
+		sudo update-initramfs -u;
+	else
+	    echo "Partición SWAP xa identificada no ficheiro /etc/initramfs-tools/conf.d/resume";
+fi

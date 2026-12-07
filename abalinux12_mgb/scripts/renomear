@@ -1,0 +1,42 @@
+#! /bin/sh   
+#
+#ver20250926
+
+clear;
+echo "Desexa cambiar a IP ao equipo (s/n)";
+read cambiarip
+    case $cambiarip in
+        "s" | "S") nm-connection-editor;;
+        *) ;;
+    esac
+clear;
+echo "Desexas cambiar o nome do equipo agora (s/n)?";
+read cambiarnome
+    case $cambiarnome in
+        "s" | "S") echo "Queres facer cambio de nome manual (m) ou automático (a)?";
+                read cambionome;
+                    case $cambionome in
+                        "m" | "M") echo "Escribe agora o nome do equipo (minúsculas e con guion normal -)...";
+                                    read nomemanual; echo "$nomemanual" | sudo tee /etc/hostname;
+                                    echo "127.0.0.1	localhost" | sudo tee /etc/hosts;
+                                    echo "127.0.0.1	$nomemanual" | sudo tee -a /etc/hosts;
+                                    echo "::1     localhost ip6-localhost ip6-loopback" | sudo tee -a /etc/hosts;
+                                    echo "fe00::0 ip6-localnet" | sudo tee -a /etc/hosts;
+                                    echo "ff00::0 ip6-mcastprefix" | sudo tee -a /etc/hosts;
+                                    echo "ff02::1 ip6-allnodes" | sudo tee -a /etc/hosts;
+                                    echo "ff02::2 ip6-allrouters" | sudo tee -a /etc/hosts;
+                                    echo "ff02::3 ip6-allhosts" | sudo tee -a /etc/hosts;;
+                        "a" | "A") sudo autorenomear;;
+                        *) ;;
+                    esac;;
+        *) ;;
+    esac
+clear;
+echo "Agora habería que reiniciar o equipo..."
+echo "Reiniciar o equipo agora (s/n)?"
+read reiniciar
+    case $reiniciar in
+        "s" | "S") sudo reboot;;
+        *) exit;;
+    esac
+clear
