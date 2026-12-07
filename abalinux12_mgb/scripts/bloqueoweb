@@ -32,8 +32,8 @@ case $pregunta_bloqueo in
         sudo chmod 755 /usr/lib/firefox-esr/distribution/policies.json;
         sudo cp -f /opt/github/abalinux12_mgb/ficheiros/chrome.policies_managed.json /etc/opt/chrome/policies/managed/policies_managed.json;
         sudo chmod 755 /etc/opt/chrome/policies/managed/policies_managed.json;
-        sudo sed -i 's/#iesmanuelgarciabarros/iesmilladoiro/g' /usr/lib/firefox-esr/distribution/policies.json;
-        sudo sed -i 's/#iesmanuelgarciabarros/iesmilladoiro/g' /etc/opt/chrome/policies/managed/policies_managed.json;;
+        sudo sed -i 's/iesmanuelgarciabarros/iesmilladoiro/g' /usr/lib/firefox-esr/distribution/policies.json;
+        sudo sed -i 's/iesmanuelgarciabarros/iesmilladoiro/g' /etc/opt/chrome/policies/managed/policies_managed.json;;
     *) ;;
     esac;;
 "d" | "D") sudo killall chrome;
