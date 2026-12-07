@@ -1,10 +1,6 @@
 #!/bin/bash
 #
-<<<<<<< HEAD
 #ver20261207
-=======
-#ver20261206
->>>>>>> f903196f09f489ca217eee0fe842a6e2fb32aa1e
 
 #ESTABLECER VARIABLES TEMPORAIS PARA OS LOGS DA ACTUALIZACIÓN
 data_longa=$(date +%a_%d_%m_%Y__%H:%M);
