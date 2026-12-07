@@ -1,0 +1,31 @@
+{
+  "HomepageLocation": "https://www.edu.xunta.gal/centros/iesmanuelgarciabarros",
+  "HomepageIsNewTabPage": false,
+  "RestoreOnStartup": 4,
+  "RestoreOnStartupURLs": [
+    "https://www.edu.xunta.gal/centros/iesmanuelgarciabarros"
+  ],
+  "BookmarkBarEnabled": false,
+  "PasswordManagerEnabled": false,
+  "DefaultBrowserSettingEnabled": false,
+  "TranslateEnabled": false,
+  "ClearBrowsingDataOnExitList": [
+    "browsing_history",
+    "download_history",
+    "cookies_and_other_site_data",
+    "cached_images_and_files",
+    "password_signin",
+    "autofill",
+    "site_settings",
+    "hosted_app_data"
+  ],
+  "ExtensionSettings": {
+    "*": {
+      "installation_mode": "blocked"
+    },
+    "ddkjiahejlhfcafbddmgiahcphecmpfh": {
+      "installation_mode": "normal_installed",
+      "update_url": "https://clients2.google.com/service/update2/crx"
+    }
+  }
+}

@@ -1,8 +1,0 @@
-//#ver20250925 colocar en /usr/lib/firefox
-lockPref("browser.showQuitWarning", true);
-lockPref("browser.download.useDownloadDir", false);
-lockPref("browser.startup.homepage", "https://www.edu.xunta.gal/centros/iesmanuelgarciabarros/");
-//lockPref("privacy.sanitize.sanitizeOnShutdown", true);
-//lockPref("privacy.clearOnShutdown.cookies", true);
-//lockPref("signon.rememberSignons", false);
-

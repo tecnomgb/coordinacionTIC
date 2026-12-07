@@ -1,0 +1,105 @@
+{
+	"policies": {
+		"Homepage": {
+			"URL": "https://www.edu.xunta.gal/centros/iesmanuelgarciabarros",
+			"Locked": true,
+			"StartPage": "homepage"
+		},
+		"OverrideFirstRunPage": "",
+		"ShowHomeButton": true,
+		"DisableProfileImport": true,
+		"NoDefaultBookmarks": true,
+		"DisplayBookmarksToolbar": false,
+		"DisableAppUpdate": true,
+		"Extensions": {
+			"AutoDisableScopes": 0
+		},
+		"BlockAboutAddons": true,
+		"InstallAddonsPermission": {
+			"Default": false
+		},
+		"SanitizeOnShutdown": true,
+		"PasswordManagerEnabled": false,
+		"TranslateEnabled": false,
+		"OfferToSaveLogins": false,
+		"ExtensionUpdate": true,
+		"ExtensionSettings": {
+			"uBlock0@raymondhill.net": {
+				"installation_mode": "normal_installed",
+				"install_url": "https://addons.mozilla.org/firefox/downloads/latest/ublock-origin/latest.xpi"
+			},
+			"{b9db16a4-6edc-47ec-a1f4-b86292ed211d}": {
+				"installation_mode": "normal_installed",
+				"install_url": "https://addons.mozilla.org/firefox/downloads/file/4502183/video_downloadhelper-9.5.0.2.xpi"
+			},
+                	"{b5501fd1-7084-45c5-9aa6-567c2fcf5dc6}": {
+				"installation_mode": "normal_installed",
+				"install_url": "https://addons.mozilla.org/firefox/downloads/file/4217793/ruffle_rs-0.1.0.1079.xpi"
+			},
+			"{86c66abc-2336-435d-88c1-678e4b581697}": {
+				"installation_mode": "normal_installed",
+				"install_url": "https://addons.mozilla.org/firefox/downloads/file/4025240/pixie_reader-0.9.1.1.xpi"
+			},
+			"langpack-gl@firefox.mozilla.org": {
+				"installation_mode": "normal_installed",
+				"install_url": "https://releases.mozilla.org/pub/firefox/releases/128.4.0esr/linux-x86_64/xpi/gl.xpi"
+			},
+			"langpack-es-ES@firefox.mozilla.org": {
+				"installation_mode": "normal_installed",
+				"install_url": "https://releases.mozilla.org/pub/firefox/releases/128.4.0esr/linux-x86_64/xpi/es-ES.xpi"
+			},
+			"langpack-ru@firefox.mozilla.org": {
+				"installation_mode": "normal_installed",
+				"install_url": "https://releases.mozilla.org/pub/firefox/releases/128.4.0esr/linux-x86_64/xpi/ru.xpi"
+			},
+			"langpack-uk@firefox.mozilla.org": {
+				"installation_mode": "normal_installed",
+				"install_url": "https://releases.mozilla.org/pub/firefox/releases/128.4.0esr/linux-x86_64/xpi/uk.xpi"
+			},
+			"{b5a7d8f9-7631-4c8b-8fa0-fd03a9d281f6}": {
+				"installation_mode": "normal_installed",
+				"install_url": "https://addons.mozilla.org/firefox/downloads/file/4464635/clearly_reader-4.1.0.xpi"
+			},
+			"languagetool-webextension@languagetool.org": {
+				"installation_mode": "normal_installed",
+				"install_url": "https://addons.mozilla.org/firefox/downloads/file/4470413/languagetool-8.19.4.xpi"
+			}
+		},
+		"SecurityDevices": {
+			"AutoFirma": "/usr/lib/x86_64-linux-gnu/onepin-opensc-pkcs11.so",
+			"Bit4id Universal Middleware": "/usr/lib/bit4id/libbit4xpki.so"
+		},
+		"Certificates": {
+			"Install": [
+			"/etc/ssl/certs/ac_camerfirma_natural_persons-2016.pem",
+			"/etc/ssl/certs/ACRAIZDNIE-2.crt",
+			"/usr/share/ca-certificates/AutoFirma/AutoFirma_ROOT.crt"
+			]
+		},
+		"Preferences": {
+			"layers.acceleration.force-enabled": true,
+			"dom.webnotifications.enabled": false,
+			"dom.webnotifications.serviceworker.enabled": false,
+			"media.gmp-gmpopenh264.enabled": true,
+			"datareporting.policy.firstRunURL": ""
+		},
+		"SearchEngines": {
+			"Default": "DuckDuckGoSafe",
+			"Add": [
+				{
+					"Name": "DuckDuckGoSafe",
+					"URLTemplate": "https://safe.duckduckgo.com/?q={searchTerms}&t=ffab"
+				}
+			]
+		},
+		"Cookies": {
+			"Behavior": "reject-tracker-and-partition-foreign"
+		},
+		"EnableTrackingProtection": {
+			"Value": true
+		},
+		"DisableTelemetry": true,
+		"DisableFirefoxStudies": true,
+		"DontCheckDefaultBrowser": true
+	}
+}

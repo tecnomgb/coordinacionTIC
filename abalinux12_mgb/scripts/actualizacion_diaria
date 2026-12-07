@@ -70,7 +70,7 @@ fi
 
 #COMPROBACIÓN SCRIPT BLOQUEOWEB
 
-if [ ! -e /usr/bin/bloqueoweb ] || [ "$(grep -c '#ver20261206' /usr/bin/bloqueoweb)" = '0' ];
+if ! ls /usr/bin/bloqueoweb;
     then
         sudo ln -sf /opt/github/abalinux12_mgb/scripts/bloqueoweb /usr/bin/bloqueoweb;
 fi

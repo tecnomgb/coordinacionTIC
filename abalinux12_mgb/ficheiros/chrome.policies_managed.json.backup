@@ -1,0 +1,31 @@
+{
+  "ExtensionSettings": {
+    "*": {
+      "installation_mode": "allowed"
+    },
+    "ddkjiahejlhfcafbddmgiahcphecmpfh": {
+      "installation_mode": "normal_installed",
+      "update_url": "https://clients2.google.com/service/update2/crx"
+    },
+    "oldceeleldhonbafppcapldpdifcinji": {
+      "installation_mode": "normal_installed",
+      "update_url": "https://clients2.google.com/service/update2/crx"
+    },
+    "donbcfbmhbcapadipfkeojnmajbakjdc": {
+      "installation_mode": "normal_installed",
+      "update_url": "https://clients2.google.com/service/update2/crx"
+    },
+    "oihhpemnlfdlkdhbiajjjkbbojdojchj": {
+      "installation_mode": "normal_installed",
+      "update_url": "https://clients2.google.com/service/update2/crx"
+    },
+    "odfonlkabodgbolnmmkdijkaeggofoop": {
+      "installation_mode": "normal_installed",
+      "update_url": "https://clients2.google.com/service/update2/crx"
+    },
+    "pcblbflgdkdfdjpjifeppkljdnaekohj": {
+      "installation_mode": "normal_installed",
+      "update_url": "https://clients2.google.com/service/update2/crx"
+    }
+  }
+}

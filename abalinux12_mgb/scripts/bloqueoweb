@@ -1,11 +1,13 @@
 #!/bin/sh   
 #
-#ver20261206
+#ver20261207
 #Bloqueo dos navegadores web
 
 #SCRIPT BLOQUEO DOS NAVEGADORES
 USER=$(/usr/bin/who | /bin/grep tty7 | /usr/bin/awk '{print $1}');
 clear;
+sudo cp -f /opt/github/abalinux12_mgb/ficheiros/mozilla.policies.json.backup /usr/lib/firefox-esr/distribution/mozilla.policies.json.backup;
+sudo cp -f /opt/github/abalinux12_mgb/ficheiros/chrome.policies_managed.json.backup /etc/opt/chrome/policies/managed/chrome.policies_managed.json.backup;
 echo "Queres bloquear (b) ou desbloquear (d) os navegadores web?"
 read pregunta_bloqueo;
 case $pregunta_bloqueo in
@@ -18,26 +20,28 @@ case $pregunta_bloqueo in
         sudo rm -rf /home/$USER/.mozilla;
         sudo killall chrome;
         sudo rm -rf /home/$USER/.config/google-chrome;
-        sudo cp -f /opt/github/abalinux12_mgb/ficheiros/mozilla.cfg.mgb /usr/lib/firefox-esr/mozilla.cfg;
-        sudo chmod 755 /usr/lib/firefox-esr/mozilla.cfg;
-        sudo cp -f /opt/github/abalinux12_mgb/ficheiros/m11_policies.json.mgb /etc/opt/chrome/policies/managed/m11_policies.json;
-        sudo chmod 755 /etc/opt/chrome/policies/managed/m11_policies.json;;
+        sudo cp -f /opt/github/abalinux12_mgb/ficheiros/mozilla.policies.json /usr/lib/firefox-esr/distribution/policies.json;
+        sudo chmod 755 /usr/lib/firefox-esr/distribution/policies.json;
+        sudo cp -f /opt/github/abalinux12_mgb/ficheiros/chrome.policies_managed.json /etc/opt/chrome/policies/managed/policies_managed.json;
+        sudo chmod 755 /etc/opt/chrome/policies/managed/policies_managed.json;;
     2) sudo killall firefox-esr;
         sudo rm -rf /home/$USER/.mozilla;
         sudo killall chrome;
         sudo rm -rf /home/$USER/.config/google-chrome;
-        sudo cp -f /opt/github/abalinux12_mgb/ficheiros/mozilla.cfg.milladoiro /usr/lib/firefox-esr/mozilla.cfg;
-        sudo chmod 755 /usr/lib/firefox-esr/mozilla.cfg;
-        sudo cp -f /opt/github/abalinux12_mgb/ficheiros/m11_policies.json.milladoiro /etc/opt/chrome/policies/managed/m11_policies.json;
-        sudo chmod 755 /etc/opt/chrome/policies/managed/m11_policies.json;;
+        sudo cp -f /opt/github/abalinux12_mgb/ficheiros/mozilla.policies.json /usr/lib/firefox-esr/distribution/policies.json;
+        sudo chmod 755 /usr/lib/firefox-esr/distribution/policies.json;
+        sudo cp -f /opt/github/abalinux12_mgb/ficheiros/chrome.policies_managed.json /etc/opt/chrome/policies/managed/policies_managed.json;
+        sudo chmod 755 /etc/opt/chrome/policies/managed/policies_managed.json;
+        sudo sed -i 's/#iesmanuelgarciabarros/iesmilladoiro/g' /usr/lib/firefox-esr/distribution/policies.json;
+        sudo sed -i 's/#iesmanuelgarciabarros/iesmilladoiro/g' /etc/opt/chrome/policies/managed/policies_managed.json;;
     *) ;;
     esac;;
 "d" | "D") sudo killall chrome;
             sudo rm -rf /home/$USER/.config/google-chrome;
-            sudo cp -f /opt/github/abalinux12_mgb/ficheiros/backup_chrome /etc/opt/chrome/policies/managed/m11_policies.json;
+            sudo cp -f /opt/github/abalinux12_mgb/ficheiros/chrome.policies_managed.json.backup /etc/opt/chrome/policies/managed/policies_managed.json;
             sudo killall firefox-esr;
             sudo rm -rf /home/$USER/.mozilla;
-            sudo cp -f /opt/github/abalinux12_mgb/ficheiros/backup_firefox /usr/lib/firefox-esr/mozilla.cfg;;
+            sudo cp -f /opt/github/abalinux12_mgb/ficheiros/mozilla.policies.json.backup /usr/lib/firefox-esr/distribution/policies.json;
 *) ;;
 esac
 
