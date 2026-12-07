@@ -1,10 +1,6 @@
 #!/bin/bash
 #
-#ver20261203
-
-#ASIGNAR NOME E IP AUTOMATICAMENTE AO EQUIPO SE É POSIBLE
-
-
+#ver20261207
 
 #ESTABLECER VARIABLES TEMPORAIS PARA OS LOGS DA ACTUALIZACIÓN
 data_longa=$(date +%a_%d_%m_%Y__%H:%M);
@@ -12,6 +8,12 @@ equipo=`cat /etc/hostname`;
 
 #COMPROBACIÓN DA CONEXIÓN A INTERNET
 if ! ping -c 1 github.com &> /dev/null;
+    then
+        exit 0
+fi
+
+#COMPROBACIÓN DE QUE NON ESTAMOS NON SISTEMA LIVE
+if [ -d /usr/lib/live/mount/rootfs/filesystem.squashfs ];
     then
         exit 0
 fi
