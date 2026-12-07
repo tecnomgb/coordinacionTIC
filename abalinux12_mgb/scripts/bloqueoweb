@@ -41,7 +41,7 @@ case $pregunta_bloqueo in
             sudo cp -f /opt/github/abalinux12_mgb/ficheiros/chrome.policies_managed.json.backup /etc/opt/chrome/policies/managed/policies_managed.json;
             sudo killall firefox-esr;
             sudo rm -rf /home/$USER/.mozilla;
-            sudo cp -f /opt/github/abalinux12_mgb/ficheiros/mozilla.policies.json.backup /usr/lib/firefox-esr/distribution/policies.json;
+            sudo cp -f /opt/github/abalinux12_mgb/ficheiros/mozilla.policies.json.backup /usr/lib/firefox-esr/distribution/policies.json;;
 *) ;;
 esac
 
