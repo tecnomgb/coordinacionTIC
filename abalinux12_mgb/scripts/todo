@@ -1,5 +1,5 @@
 #!/bin/bash
-#ver20261202
+#ver20261208
 
 clear;
 echo "Que acción queres realizar?";
@@ -13,8 +13,9 @@ echo "6) Habilitar/Deshabilitar inicio automático de usuario";
 echo "7) Bloqueo/Desbloqueo dos navegadores web";
 echo "8) Forzar a clonación pantalla_ordenador/panel_dixital nas aulas";
 echo "9) Instalación de epoptes nunha aula de informática";
-echo "10) Rematar e pechar o terminal";
+echo "10) Rematar a execución do actual script";
 echo "11) Apagar o equipo";
+echo "12) Reiniciar o equipo";
 echo "";
 
 read final;
@@ -28,21 +29,24 @@ case $final in
     7) sudo bloqueoweb;;
     8) sudo setdisplaysclone;;
     9) sudo setupepoptes;;
-    10) sudo rm -f /var/tmp/posin; sudo pkill -9 bash;;
-    11) sudo rm -f /var/tmp/posin; sudo poweroff;;
-    *) sudo rm -f /var/tmp/posin; sudo pkill -9 bash;; 
+    10) sudo exit;;
+    11) sudo poweroff;;
+    12) sudo reboot;;
+    *) sudo exit;; 
 esac
 clear;
 echo "Queres realizar algunha outra acción ou rematar e saír?";
 echo "";
 echo "1) Volver realizar outra acción";
-echo "2) Rematar e pechar o terminal";
+echo "2) Rematar a execución do actual script";
 echo "3) Apagar o equipo";
+echo "4) Reiniciar o equipo";
 echo "";
 read pregunta;
 case $pregunta in
     1) sudo todo;;
-    2) sudo rm -f /var/tmp/posin; sudo pkill -9 bash;;
-    3) sudo rm -f /var/tmp/posin; sudo poweroff;;
-    *) sudo rm -f /var/tmp/posin; sudo pkill -9 bash;;
+    2) sudo exit;;
+    3) sudo poweroff;;
+    4) sudo reboot;;
+    *) sudo exit;;
 esac
