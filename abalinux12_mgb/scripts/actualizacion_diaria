@@ -102,7 +102,11 @@ if ! ls /usr/bin/setautologin;
         sudo ln -sf /opt/github/abalinux12_mgb/scripts/setautologin /usr/bin/setautologin;
 fi
 
-
+#COMPROBACIÓN SCRIPT TMUX-CSSH
+if ! ls /usr/bin/tmux-cssh;
+    then
+        sudo ln -sf /opt/github/abalinux12_mgb/scripts/tmux-cssh /usr/bin/tmux-cssh;
+fi
 
 
 #INSTALACIÓN DE PAQUETES EXTRA
@@ -116,14 +120,6 @@ sudo apt-get install -y gparted ktechlab logisim gnome-chess simplescreenrecorde
 exit 0
 
 
-
-
-
-#Arranxo da ocultación dos nomes de usuario no menú de inicio de sesión
-if [ `egrep -c '#greeter-hide-users=false' /etc/lightdm/lightdm.conf` = '1' ];
-    then
-        sudo sed -i 's/#greeter-hide-users=false/greeter-hide-users=false/g' /etc/lightdm/lightdm.conf;
-fi
 
 #ACTUALIZACION SCRIPT SETDISPLAYSCLONE
 if [ `egrep -c '#ver20260311' /usr/bin/setdisplaysclone` = '0' ] || [ ! -f /usr/bin/setdisplaysclone ];
@@ -141,20 +137,9 @@ if [ `egrep -c '#ver20260206' /usr/bin/setupepoptes` = '0' ] || [ ! -f /usr/bin/
         sudo chmod 755 /usr/bin/setupepoptes;
 fi
 
-#INSTALACIÓN DA APLICACIÓN TMUX-CSSH
-if [ ! -f /usr/bin/tmux-cssh ];
-    then
-        sudo /usr/bin/wget -O /var/tmp/tmux-cssh https://boxabalar.edu.xunta.gal/index.php/s/7Pcme5L7mb5Ktk4/download/tmux-cssh;
-        sudo chmod 755 /var/tmp/tmux-cssh;
-        sudo mv -f /var/tmp/tmux-cssh /usr/bin/tmux-cssh;
-fi
+
 
 #ACTUALIZACIÓN DE PAQUETES E LIMPEZA
-if [ -f /opt/VBoxG*/uninstall.sh ];
-    then
-        sudo sh /opt/VBoxG*/uninstall.sh;
-fi
-
 sudo dpkg --add-architecture i386 && apt-get update && apt-get install -y wine32;
 sudo apt-get purge -y balena-etcher;
 sudo apt-get purge -y lumi;
