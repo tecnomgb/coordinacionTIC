@@ -29,7 +29,7 @@ case $final in
     7) sudo bloqueoweb;;
     8) sudo setdisplaysclone;;
     9) sudo setupepoptes;;
-    10) sudo exit;;
+    10) exit;;
     11) sudo poweroff;;
     12) sudo reboot;;
     *) sudo exit;; 
@@ -45,7 +45,7 @@ echo "";
 read pregunta;
 case $pregunta in
     1) sudo todo;;
-    2) sudo exit;;
+    2) exit;;
     3) sudo poweroff;;
     4) sudo reboot;;
     *) sudo exit;;
