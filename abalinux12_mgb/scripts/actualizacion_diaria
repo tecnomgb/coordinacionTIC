@@ -175,20 +175,6 @@ sudo rm -f /usr/share/applications/ventoy.desktop;
 #sudo rm -rf /opt/scratux;
 #sudo rm -f /usr/share/applications/scratux.desktop;
 
-#ELIMINAR LANZADORES VELLOS DE SKETCHUP E TINKERCAD
-sudo rm -f /usr/bin/tinkercad;
-sudo rm -f /usr/share/applications/tinkercad.desktop;
-sudo rm -rf /opt/tinkercad;
-sudo rm -f /usr/bin/sketchup;
-sudo rm -f /usr/share/applications/sketchup.desktop;
-sudo rm -rf /opt/sketchup;
-
-#ELIMINAR EXTENSIÓNS NON DESEXADAS NO CHROME
-if [ $(egrep -c 'oldcee' /etc/opt/chrome/policies/managed/extensions.json) = '1' ];
-    then
-        sudo sed -i '/oldcee/d' /etc/opt/chrome/policies/managed/extensions.json;
-fi
-
 #PERSONALIZACIÓNS IES MILLADOIRO - IES MGB
 #Detecta en que instituto se está executando o script
 GATEWAY_IP=$(ip route | grep default | awk '{print $3}' | head -1);
@@ -356,36 +342,7 @@ if [ ! -f /var/lib/flatpak/app/io.github.shiftey.Desktop/current/active/export/s
 fi
 
 #ACTUALIZAR AUDACITY
-if [ ! -f /usr/share/applications/audacity_audacity.desktop ];
-    then
-        sudo apt-get purge -y audacity;
-        sudo apt-get install snapd;
-        sudo snap install audacity;
-        sudo cp -f /var/lib/snapd/desktop/applications/audacity_audacity.desktop /usr/share/applications;
-fi
-
-#INSTALADOR BRIDGE DESIGNER
-if [ ! -f /usr/share/applications/bridge-designer_bridge-designer.desktop ] || [ `egrep -c 'Categories=Education' /usr/share/applications/bridge-designer_bridge-designer.desktop` != '1' ];
-    then
-        sudo apt-get install snapd;
-        sudo snap install bridge-designer;
-        sudo rm -f /usr/share/applications/bridge-designer_bridge-designer.desktop;
-        sudo rm -f /usr/bin/bridge-designer;
-        sudo ln -s /snap/bin/bridge-designer /usr/bin/bridge-designer;
-        sudo cp -f /var/lib/snapd/desktop/applications/bridge-designer_bridge-designer.desktop /usr/share/applications;
-        sudo sed -i "\$aCategories=Education;" /usr/share/applications/bridge-designer_bridge-designer.desktop;
-fi
-
-#INSTALADOR DO SOUND-SWITCHER-INDICATOR
-if [ ! -f /usr/share/applications/indicator-sound-switcher_indicator-sound-switcher.desktop ];
-    then
-        sudo apt-get install snapd;
-		 sudo snap install indicator-sound-switcher;
-        sudo rm -f /usr/share/applications/indicator-sound-switcher_indicator-sound-switcher.desktop;
-        sudo rm -f /usr/bin/indicator-sound-switcher;
-        sudo ln -s /snap/bin/indicator-sound-switcher /usr/bin/indicator-sound-switcher;
-        sudo cp -f /var/lib/snapd/desktop/applications/indicator-sound-switcher_indicator-sound-switcher.desktop /usr/share/applications;
-fi
+#valorar actualizar mediante flatpak ou deixar a versión do repositorio abalar
 
 #ARRANXAR MENÚ APLICACIÓNS
 #Corrixir nome de Pizarra Dixital e engadir Impresión 3D
@@ -477,17 +434,6 @@ if [ ! -f /opt/arduinoide2/arduino-ide_2.3.7_Linux_64bit.AppImage ];
         sudo cp -f /opt/arduinoide2/arduinoide2.desktop /usr/share/applications;
         sudo rm -f /var/tmp/*.zip;	
 fi
-
-#ACTUALIZAR DRAWIO
-VERSION_DRAWIO=$(dpkg-query --showformat='${Version}' --show draw.io);
-case $VERSION_DRAWIO in
-    29.2.9) ;;
-    *) sudo rm -f /var/tmp/*.deb;
-        sudo /usr/bin/wget -O /var/tmp/drawio-amd64-29.2.9.deb https://boxabalar.edu.xunta.gal/index.php/s/emWb9e344R9xjQn/download/drawio-amd64-29.2.9.deb;
-        sudo gdebi --non-interactive /var/tmp/*.deb;
-        sudo rm -f /var/tmp/*.deb;;
-esac
-sudo sed -i 's/Name=drawio/Name=Drawio/g' /usr/share/applications/drawio.desktop;
 
 #ACTUALIZAR GANTTPROJECT
 VERSION_GANTTPROJECT=$(dpkg-query --showformat='${Version}' --show ganttproject);
@@ -581,20 +527,7 @@ if [ ! -f /opt/crotech/crotech ];
     sudo rm -f /var/tmp/*.zip;
 fi
 
-#INSTALACIÓN DO FLASHPLAYER
-if [ ! -f /opt/flashplayer/flashplayer ];
- then
-    sudo rm -f /var/tmp/*.zip;
-    sudo rm -rf /opt/flashplayer;
-    sudo rm -f /usr/share/applications/flashplayer.desktop;
-    sudo rm -f /usr/bin/flashplayer;
-    sudo /usr/bin/wget -O /var/tmp/flashplayer.zip https://boxabalar.edu.xunta.gal/index.php/s/kYiBnAkQg8m5LEg/download/flashplayer.zip;
-    sudo unzip -o /var/tmp/flashplayer.zip -d /opt;
-    sudo chmod 755 -R /opt/flashplayer;
-    sudo ln -s /opt/flashplayer/flashplayer /usr/bin/flashplayer;
-    sudo cp -f /opt/flashplayer/flashplayer.desktop /usr/share/applications;
-    sudo rm -f /var/tmp/*.zip;
-fi
+
 
 #SCRIPT PARA A PREINSTALACIÓN DE EPOPTES NOS EQUIPOS DE ALUMNOS DE AULAS INFO
 if [ `egrep -c 'info' /etc/hostname` = '1' ] && [ `egrep -c 'profe' /etc/hostname` = '0' ];
