@@ -21,6 +21,15 @@ if [ ! -f /etc/systemd/system/actualizar.service ] || [ ! -f /etc/systemd/system
         sudo systemctl start actualizar.service;
 fi
 
+#DESACTIVACIÓN DO RECUPERADO AUTOMÁTICO DE PROGRAMAS ABERTOS AO REINICIAR SESIÓN
+if ! ls /etc/xdg/ksmserverrc;
+    then
+        sudo touch /etc/xdg/ksmserverrc;
+            (
+                echo "[General]"
+                echo "loginMode=emptySession"
+            ) | sudo tee /etc/xdg/ksmserverrc;     
+
 #BLOQUEO DE PÁXINAS WEB
 if [ `egrep -c 'info' /etc/hostname` = '1' ] && [ `egrep -c 'profe' /etc/hostname` = '0' ] || [ `egrep -c 'biblio' /etc/hostname` = '1' ] || [ `egrep -c 'portatil-tecno' /etc/hostname` = '1' ] || [ `egrep -c 'portatil-apoio' /etc/hostname` = '1' ];
     then
@@ -95,6 +104,7 @@ fi
 
 
 
+
 #INSTALACIÓN DE PAQUETES EXTRA
 sudo apt-get update;
 sudo apt-get install -y gparted ktechlab logisim gnome-chess simplescreenrecorder blender scribus cheese quadrapassel ssh font-manager meshlab tmux grub-customizer hardinfo synaptic;
@@ -109,17 +119,6 @@ exit 0
 
 
 
-
-
-
-
-#ACTUALIZACION SCRIPT SETAUTOLOGIN
-if [ `egrep -c '#ver20251120' /usr/bin/setautologin` = '0' ] || [ ! -f /usr/bin/setautologin ];
-	then
-		sudo /usr/bin/wget -O /var/tmp/setautologin https://boxabalar.edu.xunta.gal/index.php/s/F7TsjbeyxQqQWLm/download/setautologin;
-		sudo mv -f /var/tmp/setautologin /usr/bin/setautologin;
-		sudo chmod 755 /usr/bin/setautologin;
-fi
 #Arranxo da ocultación dos nomes de usuario no menú de inicio de sesión
 if [ `egrep -c '#greeter-hide-users=false' /etc/lightdm/lightdm.conf` = '1' ];
     then
