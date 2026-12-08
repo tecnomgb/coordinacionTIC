@@ -1,0 +1,22 @@
+#!/bin/sh   
+#
+#ver20261208
+
+clear;
+if [ `egrep -c '#User=usuario' /etc/sddm.conf` = '1' ];
+    then
+        echo "Actualmente está activado o menú de selección de usuarios, queres desactivalo (s/n)";
+        read respostamenu;
+        case $respostamenu in
+            "s" | "S") sudo sed -i 's/#User=usuario/User=usuario/g' /etc/sddm.conf;;
+            *) ;;
+        esac
+    else
+        echo "Actualmente está activado o inicio automático de sesión, queres activar o menú de selección de usuarios (s/n)";
+        read respostaloginautomatico;
+        case $respostaloginautomatico in
+            "s" | "S") sudo sed -i 's/User=usuario/#User=usuario/g' /etc/sddm.conf;;
+            *) ;;
+        esac        
+fi
+

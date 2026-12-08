@@ -87,6 +87,12 @@ if ! ls /usr/bin/inventario;
         sudo ln -sf /opt/github/abalinux12_mgb/scripts/inventario /usr/bin/inventario;
 fi
 
+#COMPROBACIÓN SCRIPT SETAUTOLOGIN
+if ! ls /usr/bin/setautologin;
+    then
+        sudo ln -sf /opt/github/abalinux12_mgb/scripts/setautologin /usr/bin/setautologin;
+fi
+
 
 
 #INSTALACIÓN DE PAQUETES EXTRA
