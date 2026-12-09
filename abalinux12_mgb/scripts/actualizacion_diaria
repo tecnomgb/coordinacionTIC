@@ -178,7 +178,7 @@ fi
 
 #INSTALACIÓN DE PAQUETES EXTRA
 sudo apt-get update;
-sudo apt-get install -y gparted ktechlab logisim gnome-chess simplescreenrecorder blender scribus cheese quadrapassel ssh font-manager meshlab tmux grub-customizer hardinfo synaptic;
+sudo apt-get install -y gparted ktechlab logisim gnome-chess simplescreenrecorder blender scribus cheese quadrapassel ssh font-manager meshlab tmux grub-customizer hardinfo synaptic solaar;
 
 
 
@@ -186,25 +186,21 @@ sudo apt-get install -y gparted ktechlab logisim gnome-chess simplescreenrecorde
 
 exit 0
 
+#instalar o balena etcher dende o .deb propio
 
-
-
+#crear lanzador para bridge designer
 
 
 #ACTUALIZACIÓN DE PAQUETES E LIMPEZA
-sudo dpkg --add-architecture i386 && apt-get update && apt-get install -y wine32;
-sudo apt-get purge -y balena-etcher;
-sudo apt-get purge -y lumi;
-sudo apt-get purge -y codium;
-sudo apt-get purge -y edebeonplusoffline-client;
-sudo apt-get purge -y tuxpaint-stamps-default;
-sudo apt-get purge -y echidnalink-abalar;
-#sudo apt-get purge -y scratux;
-sudo apt-get purge -y solaar;
-sudo apt-get autoremove -y;
+sudo dpkg --add-architecture i386 && apt-get update && apt-get install -y wine32; #PENDENTE
+
+
+sudo apt-get purge -y ventoy-abalar lumi codium edebeonplusoffline-client tuxpaint-stamps-default echidnalink-abalar;
+
 
 #PAQUETES A DESINSTALAR
-sudo apt-get purge -y anki evaoffline lepton-* aulaplaneta-offline dia ardora-abalar gcomprisqt-abalar s4a-abalar ventoy-abalar visualino-abalar ktuberling supertux crack-attack vokoscreen-ng gaupol freemind-abalar brltty;
+sudo apt-get purge -y anki evaoffline lepton-* aulaplaneta-offline ardora-abalar gcompris-* s4a-abalar ventoy-abalar visualino ktuberling vokoscreen-ng gaupol ardora-abalar edilim-abalar;
+#COMPROBAR SE É NECESARIO BORRAR O QUE VAI A CONTINUACIÓN
 sudo rm -rf /opt/ardora64;
 sudo rm -f /usr/share/applications/ardora.desktop;
 sudo rm -rf /opt/gcompris*;
@@ -214,8 +210,6 @@ sudo rm -f /usr/share/applications/lumi.desktop;
 sudo rm -f /opt/openboard/mgb.zip;
 sudo rm -rf /opt/ventoy;
 sudo rm -f /usr/share/applications/ventoy.desktop;
-#sudo rm -rf /opt/scratux;
-#sudo rm -f /usr/share/applications/scratux.desktop;
 
 
 
