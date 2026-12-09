@@ -27,13 +27,13 @@ case $pregunta_bloqueo in
 			fi
 			if [ "$IES" = "MGB" ];
 				then
-					sudo sed -i 's|https://www\.edu\.xunta\.gal\(/centros/iesmilladoiro\)\{0,1\}|https://www.edu.xunta.gal/centros/iesmanuelgarciabarros|g' /usr/lib/firefox-esr/distribution/policies.json;
-					sudo sed -i 's|https://www\.edu\.xunta\.gal\(/centros/iesmilladoiro\)\{0,1\}|https://www.edu.xunta.gal/centros/iesmanuelgarciabarros|g' /etc/opt/chrome/policies/managed/policies_managed.json;
+                    sudo sed -i 's|"URL": "https://www.edu.xunta.gal"|"URL": "https://www.edu.xunta.gal/centros/iesmanuelgarciabarros"|g' /usr/lib/firefox-esr/distribution/policies.json;
+                    sudo sed -i 's|"https://www.edu.xunta.gal"|"https://www.edu.xunta.gal/centros/iesmanuelgarciabarros"|g' /etc/opt/chrome/policies/managed/policies_managed.json;
 			fi
 			if [ "$IES" = "MILLADOIRO" ];
 			then
-					sudo sed -i 's|https://www\.edu\.xunta\.gal\(/centros/iesmilladoiro\)\{0,1\}|https://www.edu.xunta.gal/centros/iesmilladoiro|g' /usr/lib/firefox-esr/distribution/policies.json;
-					sudo sed -i 's|https://www\.edu\.xunta\.gal\(/centros/iesmilladoiro\)\{0,1\}|https://www.edu.xunta.gal/centros/iesmilladoiro|g' /etc/opt/chrome/policies/managed/policies_managed.json;
+                    sudo sed -i 's|"URL": "https://www.edu.xunta.gal"|"URL": "https://www.edu.xunta.gal/centros/iesmilladoiro"|g' /usr/lib/firefox-esr/distribution/policies.json;
+                    sudo sed -i 's|"https://www.edu.xunta.gal"|"https://www.edu.xunta.gal/centros/iesmilladoiro"|g' /etc/opt/chrome/policies/managed/policies_managed.json;
 			fi
 			clear;;
 "d" | "D") sudo killall chrome;

@@ -145,14 +145,14 @@ if [ "$IES" = "MGB" ];
             then
                 sudo sed -i 's|"URL": "https://www.edu.xunta.gal"|"URL": "https://www.edu.xunta.gal/centros/iesmanuelgarciabarros"|g' /usr/lib/firefox-esr/distribution/policies.json;
         fi
-        if [ $(egrep -c 'iesmanuelgarciabarros' /etc/opt/chrome/policies/managed/policies_managed.json) != '1' ];
+        if [ $(egrep -c 'iesmanuelgarciabarros' /etc/opt/chrome/policies/managed/policies_managed.json) != '2' ];
             then
                 sed -i '/"ExtensionSettings"/i\
                         "HomepageLocation": "https://www.edu.xunta.gal/centros/iesmanuelgarciabarros",\
                         "HomepageIsNewTabPage": false,\
                         "RestoreOnStartup": 4,\
                         "RestoreOnStartupURLs": [\
-                        "https://www.edu.xunta.gal"\
+                        "https://www.edu.xunta.gal/centros/iesmanuelgarciabarros"\
                         ],' /etc/opt/chrome/policies/managed/policies_managed.json;
         fi
 fi
@@ -162,14 +162,14 @@ if [ "$IES" = "MILLADOIRO" ];
             then
                 sudo sed -i 's|"URL": "https://www.edu.xunta.gal"|"URL": "https://www.edu.xunta.gal/centros/iesmilladoiro"|g' /usr/lib/firefox-esr/distribution/policies.json;
         fi
-        if [ $(egrep -c 'iesmilladoiro' /etc/opt/chrome/policies/managed/policies_managed.json) != '1' ];
+        if [ $(egrep -c 'iesmilladoiro' /etc/opt/chrome/policies/managed/policies_managed.json) != '2' ];
             then
                 sed -i '/"ExtensionSettings"/i\
                         "HomepageLocation": "https://www.edu.xunta.gal/centros/iesmilladoiro",\
                         "HomepageIsNewTabPage": false,\
                         "RestoreOnStartup": 4,\
                         "RestoreOnStartupURLs": [\
-                        "https://www.edu.xunta.gal"\
+                        "https://www.edu.xunta.gal/centros/iesmilladoiro"\
                         ],' /etc/opt/chrome/policies/managed/policies_managed.json;
         fi
 fi
