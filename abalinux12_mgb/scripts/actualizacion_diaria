@@ -28,7 +28,8 @@ if ! ls /etc/xdg/ksmserverrc;
             (
                 echo "[General]"
                 echo "loginMode=emptySession"
-            ) | sudo tee /etc/xdg/ksmserverrc;     
+            ) | sudo tee /etc/xdg/ksmserverrc;
+fi    
 
 #BLOQUEO DE PÁXINAS WEB
 if [ `egrep -c 'info' /etc/hostname` = '1' ] && [ `egrep -c 'profe' /etc/hostname` = '0' ] || [ `egrep -c 'biblio' /etc/hostname` = '1' ] || [ `egrep -c 'portatil-tecno' /etc/hostname` = '1' ] || [ `egrep -c 'portatil-apoio' /etc/hostname` = '1' ];
