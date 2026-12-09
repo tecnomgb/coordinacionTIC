@@ -120,7 +120,7 @@ if [ "$GATEWAY_IP" = '10.55.96.1' ]; then IES="MGB"; elif [ "$GATEWAY_IP" = '10.
 #Personalización da páxina de inicio nos navegadores web
 if [ "$IES" = "MGB" ];
     then
-        if [ $(egrep -c 'iesmanuelgarciabarros' /usr/lib/firefox-esr/mozilla.cfg) != '1' ];
+        if [ $(egrep -c 'iesmanuelgarciabarros' /usr/lib/firefox-esr/distribution/policies.json) != '1' ];
             then
                 sudo sed -i '/browser.startup.homepage/d' /usr/lib/firefox-esr/mozilla.cfg;
                 sudo sed -i '$a lockPref("browser.startup.homepage", "https://www.edu.xunta.gal/centros/iesmanuelgarciabarros/");' /usr/lib/firefox-esr/mozilla.cfg;
