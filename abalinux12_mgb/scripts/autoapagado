@@ -1,0 +1,57 @@
+#!/bin/bash
+#
+#ver20261209
+clear
+
+# 1. Comprobar se as unidades están instaladas no sistema
+if [ ! -f /etc/systemd/system/autoapagado.timer ] || [ ! -f /etc/systemd/system/autoapagado.service ]; then
+    echo "Erro: O servizo de autoapagado non está instalado neste equipo."
+    exit 1
+fi
+
+# 2. Comprobación de se o temporizador está activo
+systemctl is-active --quiet autoapagado.timer
+estado=$?
+
+if [ "$estado" -eq 0 ]; then
+    echo "Agora mesmo o servizo de autoapagado do equipo está activado, escolle que desexas facer a continuación:"
+    echo "1) Desactivalo temporalmente (se estaba habilitado, volverá activarse ao reiniciar)"
+    echo "2) Desactivalo permanentemente"
+    echo "3) Saír deste script"
+    read -r pregunta_autoapagado1
+    case "$pregunta_autoapagado1" in
+        1)
+            sudo systemctl stop autoapagado.timer autoapagado.service
+            sudo shutdown -c 2>/dev/null || true
+            echo "Autoapagado desactivado temporalmente."
+            ;;
+        2)
+            sudo systemctl disable --now autoapagado.timer
+            sudo systemctl stop autoapagado.service
+            sudo shutdown -c 2>/dev/null || true
+            echo "Autoapagado desactivado permanentemente."
+            ;;
+        *)
+            echo "Saíndo sen facer cambios."
+            ;;
+    esac
+else
+    echo "Agora mesmo o servizo de autoapagado do equipo está desactivado, escolle que desexas facer a continuación:"
+    echo "1) Activalo permanentemente"
+    echo "2) Activalo só para esta sesión (ata o próximo reinicio)"
+    echo "3) Saír deste script"
+    read -r pregunta_autoapagado2
+    case "$pregunta_autoapagado2" in
+        1)
+            sudo systemctl enable --now autoapagado.timer
+            echo "Autoapagado activado permanentemente."
+            ;;
+        2)
+            sudo systemctl start autoapagado.timer
+            echo "Autoapagado activado ata o próximo reinicio."
+            ;;
+        *)
+            echo "Saíndo sen facer cambios."
+            ;;
+    esac
+fi

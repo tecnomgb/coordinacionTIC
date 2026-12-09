@@ -1,5 +1,5 @@
 #!/bin/bash
-#ver20261208
+#ver20261209
 
 clear;
 echo "Que acción queres realizar?";
@@ -13,9 +13,10 @@ echo "6) Habilitar/Deshabilitar inicio automático de usuario";
 echo "7) Bloqueo/Desbloqueo dos navegadores web";
 echo "8) Forzar a clonación pantalla_ordenador/panel_dixital nas aulas";
 echo "9) Instalación de epoptes nunha aula de informática";
-echo "10) Rematar a execución do actual script";
-echo "11) Apagar o equipo";
-echo "12) Reiniciar o equipo";
+echo "10) Activar/desactivar o autoapagado do equipo";
+echo "11) Rematar a execución do actual script";
+echo "12) Apagar o equipo";
+echo "13) Reiniciar o equipo";
 echo "";
 
 read final;
@@ -29,9 +30,10 @@ case $final in
     7) sudo bloqueoweb;;
     8) sudo setdisplaysclone;;
     9) sudo setupepoptes;;
-    10) exit;;
-    11) sudo poweroff;;
-    12) sudo reboot;;
+    10) sudo autoapagado;;
+    11) exit;;
+    12) sudo poweroff;;
+    13) sudo reboot;;
     *) sudo exit;; 
 esac
 clear;

@@ -1,0 +1,14 @@
+[Unit]
+Description=Executa o autoapagado
+
+[Timer]
+OnCalendar=Sat,Sun *-*-* 09:00:00
+OnCalendar=*-*-* 14:45:00
+OnCalendar=*-*-* 18:20:00
+OnCalendar=*-*-* 21:00:00
+OnCalendar=*-*-* 23:59:00
+Unit=autoapagado.service
+
+[Install]
+WantedBy=multi-user.target
+

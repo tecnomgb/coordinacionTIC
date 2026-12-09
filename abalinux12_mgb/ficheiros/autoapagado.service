@@ -1,0 +1,7 @@
+[Unit]
+Description=Autoapagado do equipo
+
+[Service]
+Type=simple
+ExecStart=/sbin/shutdown -h now
+

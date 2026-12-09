@@ -119,12 +119,25 @@ if ! ls /usr/bin/setupepoptes;
         sudo ln -sf /opt/github/abalinux12_mgb/scripts/setupepoptes /usr/bin/setupepoptes;
 fi
 
+#INSTALADOR DO SERVIZO DE AUTOAPAGADO DOS EQUIPOS
+if [ ! -f /etc/systemd/system/autoapagado.service ] || [ ! -f /etc/systemd/system/autoapagado.timer ];
+    then
+        sudo systemctl stop autoapagado.timer autoapagado.service 2>/dev/null || true;
+        sudo cp -f /opt/github/abalinux12_mgb/ficheiros/autoapagado.service /etc/systemd/system/autoapagado.service;
+        sudo cp -f /opt/github/abalinux12_mgb/ficheiros/autoapagado.timer /etc/systemd/system/autoapagado.timer;
+		sudo chmod 644 /etc/systemd/system/autoapagad*;
+        sudo systemctl daemon-reload;
+        sudo systemctl enable --now autoapagado.timer
+fi
+if ! ls /usr/bin/autoapagado;
+    then
+        sudo ln -sf /opt/github/abalinux12_mgb/scripts/autoapagado /usr/bin/autoapagado;
+fi
 
 #PERSONALIZACIÓN PÁXINA DE INICIO IES MILLADOIRO - IES MGB
 #Detecta en que instituto se está executando o script
 GATEWAY_IP=$(ip route | grep default | awk '{print $3}' | head -1);
 if [ "$GATEWAY_IP" = '10.55.96.1' ]; then IES="MGB"; elif [ "$GATEWAY_IP" = '10.51.92.1' ] || [ "$GATEWAY_IP" = '10.41.109.1' ]; then IES="MILLADOIRO"; fi
-#Personalización da páxina de inicio nos navegadores web
 if [ "$IES" = "MGB" ];
     then
         if [ $(egrep -c 'iesmanuelgarciabarros' /usr/lib/firefox-esr/distribution/policies.json) != '1' ];
@@ -159,6 +172,8 @@ if [ "$IES" = "MILLADOIRO" ];
                         ],' /etc/opt/chrome/policies/managed/policies_managed.json;
         fi
 fi
+
+
 
 #INSTALACIÓN DE PAQUETES EXTRA
 sudo apt-get update;
@@ -201,20 +216,7 @@ sudo rm -f /usr/share/applications/ventoy.desktop;
 #sudo rm -rf /opt/scratux;
 #sudo rm -f /usr/share/applications/scratux.desktop;
 
-#AUTOAPAGADO DOS EQUIPOS
-if [ ! -f /etc/systemd/system/autoapagado.timer ] || [ `egrep -c '45' /etc/systemd/system/autoapagado.timer` = '0' ];
-    then
-        sudo rm -f /var/tmp/*.servic*;
-        sudo rm -f /var/tmp/*.time*;
-        sudo /usr/bin/wget -O /var/tmp/autoapagado.timer https://boxabalar.edu.xunta.gal/index.php/s/CFHESY5LqwCTzoE/download/autoapagado.timer;
-        sudo /usr/bin/wget -O /var/tmp/autoapagado.service https://boxabalar.edu.xunta.gal/index.php/s/ZcrTnXz5snyRjE9/download/autoapagado.service;
-        sudo mv -f /var/tmp/*.service /etc/systemd/system;
-        sudo mv -f /var/tmp/*.timer /etc/systemd/system;
-        sudo chmod 755 /etc/systemd/system/autoapagado*;
-        sudo systemctl start autoapagado.timer;
-        sudo systemctl enable autoapagado.timer;
-        sudo systemctl daemon-reload;
-fi
+
 
 #ACTUALIZAR GIMP
 if [ ! -f /var/lib/flatpak/app/org.gimp.GIMP/current/active/export/share/applications/org.gimp.GIMP.desktop ];
