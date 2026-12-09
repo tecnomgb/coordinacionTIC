@@ -78,7 +78,6 @@ if ! ls /usr/bin/bateria;
 fi
 
 #COMPROBACIÓN SCRIPT BLOQUEOWEB
-
 if ! ls /usr/bin/bloqueoweb;
     then
         sudo ln -sf /opt/github/abalinux12_mgb/scripts/bloqueoweb /usr/bin/bloqueoweb;
@@ -126,15 +125,6 @@ sudo apt-get install -y gparted ktechlab logisim gnome-chess simplescreenrecorde
 
 exit 0
 
-
-
-#ACTUALIZACION SCRIPT SETDISPLAYSCLONE
-if [ `egrep -c '#ver20260311' /usr/bin/setdisplaysclone` = '0' ] || [ ! -f /usr/bin/setdisplaysclone ];
-    then
-        sudo /usr/bin/wget -O /var/tmp/setdisplaysclone https://boxabalar.edu.xunta.gal/index.php/s/H2dz3tBFsRCWFnZ/download/setdisplaysclone;
-        sudo mv -f /var/tmp/setdisplaysclone /usr/bin/setdisplaysclone;
-        sudo chmod 755 /usr/bin/setdisplaysclone;
-fi
 
 #ACTUALIZACION SCRIPT SETUPEPOPTES
 if [ `egrep -c '#ver20260206' /usr/bin/setupepoptes` = '0' ] || [ ! -f /usr/bin/setupepoptes ];

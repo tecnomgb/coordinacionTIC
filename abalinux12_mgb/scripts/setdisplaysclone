@@ -8,7 +8,6 @@ read respostadisplaysclone;
 case $respostadisplaysclone in
     "s" | "S") sudo ln -sf /opt/github/abalinux12_mgb/scripts/displaysclone /usr/bin/displaysclone;
                 sudo cp -f /opt/github/abalinux12_mgb/ficheiros/displaysclone.desktop /usr/share/applications/displaysclone.desktop;
-                sudo chmod 755 /usr/share/applications/displaysclone.desktop;                
                 sudo cp -f /usr/share/applications/displaysclone.desktop /etc/xdg/autostart/displaysclone.desktop;
 				sudo chown root:root /etc/xdg/autostart/displaysclone.desktop;
 				sudo chmod 644 /etc/xdg/autostart/displaysclone.desktop;
@@ -22,7 +21,7 @@ case $respostadisplaysclone in
                 echo "Preme calquera para continuar";
                 read preme_continuar;
                 case $preme_continuar in
-                    *) sudo krita /usr/bin/displaysclone;;
+                    *) sudo kwrite /usr/bin/displaysclone;;
                 esac;;
     *) ;;
 esac
