@@ -1,9 +1,9 @@
 {
-  "HomepageLocation": "https://www.edu.xunta.gal/centros/iesmanuelgarciabarros",
+  "HomepageLocation": "https://www.edu.xunta.gal",
   "HomepageIsNewTabPage": false,
   "RestoreOnStartup": 4,
   "RestoreOnStartupURLs": [
-    "https://www.edu.xunta.gal/centros/iesmanuelgarciabarros"
+    "https://www.edu.xunta.gal"
   ],
   "BookmarkBarEnabled": false,
   "PasswordManagerEnabled": false,

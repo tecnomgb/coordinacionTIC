@@ -1,7 +1,7 @@
 {
 	"policies": {
 		"Homepage": {
-			"URL": "https://www.edu.xunta.gal/centros/iesmanuelgarciabarros",
+			"URL": "https://www.edu.xunta.gal",
 			"Locked": true,
 			"StartPage": "homepage"
 		},

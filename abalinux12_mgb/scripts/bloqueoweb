@@ -11,66 +11,31 @@ sudo cp -f /opt/github/abalinux12_mgb/ficheiros/chrome.policies_managed.json.bac
 echo "Queres bloquear (b) ou desbloquear (d) os navegadores web?"
 read pregunta_bloqueo;
 case $pregunta_bloqueo in
-"b" | "B") clear;
-		#Detecta en que instituto se está executando o script
-		GATEWAY_IP=$(ip route | grep default | awk '{print $3}' | head -1);
-		if [ "$GATEWAY_IP" = '10.55.96.1' ];
-			then IES="MGB";
+"b" | "B") sudo killall firefox-esr;
+			sudo rm -rf /home/$USER/.mozilla;
+			sudo killall chrome;
+			sudo rm -rf /home/$USER/.config/google-chrome;
+			sudo cp -f /opt/github/abalinux12_mgb/ficheiros/mozilla.policies.json /usr/lib/firefox-esr/distribution/policies.json;
+			sudo chmod 755 /usr/lib/firefox-esr/distribution/policies.json;
+			sudo cp -f /opt/github/abalinux12_mgb/ficheiros/chrome.policies_managed.json /etc/opt/chrome/policies/managed/policies_managed.json;
+			sudo chmod 755 /etc/opt/chrome/policies/managed/policies_managed.json;
+			GATEWAY_IP=$(ip route | grep default | awk '{print $3}' | head -1);
+			if [ "$GATEWAY_IP" = '10.55.96.1' ];
+				then IES="MGB";
 				elif [ "$GATEWAY_IP" = '10.51.92.1' ] || [ "$GATEWAY_IP" = '10.41.109.1' ];
 					then IES="MILLADOIRO";
-					else IES="CALQUERA";
-		fi
-		if [ "$IES" = "MGB" ];
+			fi
+			if [ "$IES" = "MGB" ];
+				then
+					sudo sed -i 's|https://www\.edu\.xunta\.gal\(/centros/iesmilladoiro\)\{0,1\}|https://www.edu.xunta.gal/centros/iesmanuelgarciabarros|g' /usr/lib/firefox-esr/distribution/policies.json;
+					sudo sed -i 's|https://www\.edu\.xunta\.gal\(/centros/iesmilladoiro\)\{0,1\}|https://www.edu.xunta.gal/centros/iesmanuelgarciabarros|g' /etc/opt/chrome/policies/managed/policies_managed.json;
+			fi
+			if [ "$IES" = "MILLADOIRO" ];
 			then
-				sudo killall firefox-esr;
-				sudo rm -rf /home/$USER/.mozilla;
-				sudo killall chrome;
-				sudo rm -rf /home/$USER/.config/google-chrome;
-				sudo cp -f /opt/github/abalinux12_mgb/ficheiros/mozilla.policies.json /usr/lib/firefox-esr/distribution/policies.json;
-				sudo chmod 755 /usr/lib/firefox-esr/distribution/policies.json;
-				sudo cp -f /opt/github/abalinux12_mgb/ficheiros/chrome.policies_managed.json /etc/opt/chrome/policies/managed/policies_managed.json;
-				sudo chmod 755 /etc/opt/chrome/policies/managed/policies_managed.json;
-		fi
-		if [ "$IES" = "MILLADOIRO" ];
-			then
-				sudo killall firefox-esr;
-				sudo rm -rf /home/$USER/.mozilla;
-				sudo killall chrome;
-				sudo rm -rf /home/$USER/.config/google-chrome;
-				sudo cp -f /opt/github/abalinux12_mgb/ficheiros/mozilla.policies.json /usr/lib/firefox-esr/distribution/policies.json;
-				sudo chmod 755 /usr/lib/firefox-esr/distribution/policies.json;
-				sudo cp -f /opt/github/abalinux12_mgb/ficheiros/chrome.policies_managed.json /etc/opt/chrome/policies/managed/policies_managed.json;
-				sudo chmod 755 /etc/opt/chrome/policies/managed/policies_managed.json;
-				sudo sed -i 's/iesmanuelgarciabarros/iesmilladoiro/g' /usr/lib/firefox-esr/distribution/policies.json;
-				sudo sed -i 's/iesmanuelgarciabarros/iesmilladoiro/g' /etc/opt/chrome/policies/managed/policies_managed.json;
-		fi
-
-
-
-echo "Para que instituto?";
-    echo "Escolle: IES Manuel García Barros (1) ou IES do Milladoiro (2)";
-    read escollaies;
-    case $escollaies in
-    1) sudo killall firefox-esr;
-        sudo rm -rf /home/$USER/.mozilla;
-        sudo killall chrome;
-        sudo rm -rf /home/$USER/.config/google-chrome;
-        sudo cp -f /opt/github/abalinux12_mgb/ficheiros/mozilla.policies.json /usr/lib/firefox-esr/distribution/policies.json;
-        sudo chmod 755 /usr/lib/firefox-esr/distribution/policies.json;
-        sudo cp -f /opt/github/abalinux12_mgb/ficheiros/chrome.policies_managed.json /etc/opt/chrome/policies/managed/policies_managed.json;
-        sudo chmod 755 /etc/opt/chrome/policies/managed/policies_managed.json;;
-    2) sudo killall firefox-esr;
-        sudo rm -rf /home/$USER/.mozilla;
-        sudo killall chrome;
-        sudo rm -rf /home/$USER/.config/google-chrome;
-        sudo cp -f /opt/github/abalinux12_mgb/ficheiros/mozilla.policies.json /usr/lib/firefox-esr/distribution/policies.json;
-        sudo chmod 755 /usr/lib/firefox-esr/distribution/policies.json;
-        sudo cp -f /opt/github/abalinux12_mgb/ficheiros/chrome.policies_managed.json /etc/opt/chrome/policies/managed/policies_managed.json;
-        sudo chmod 755 /etc/opt/chrome/policies/managed/policies_managed.json;
-        sudo sed -i 's/iesmanuelgarciabarros/iesmilladoiro/g' /usr/lib/firefox-esr/distribution/policies.json;
-        sudo sed -i 's/iesmanuelgarciabarros/iesmilladoiro/g' /etc/opt/chrome/policies/managed/policies_managed.json;;
-    *) ;;
-    esac;;
+					sudo sed -i 's|https://www\.edu\.xunta\.gal\(/centros/iesmilladoiro\)\{0,1\}|https://www.edu.xunta.gal/centros/iesmilladoiro|g' /usr/lib/firefox-esr/distribution/policies.json;
+					sudo sed -i 's|https://www\.edu\.xunta\.gal\(/centros/iesmilladoiro\)\{0,1\}|https://www.edu.xunta.gal/centros/iesmilladoiro|g' /etc/opt/chrome/policies/managed/policies_managed.json;
+			fi
+			clear;;
 "d" | "D") sudo killall chrome;
             sudo rm -rf /home/$USER/.config/google-chrome;
             sudo cp -f /opt/github/abalinux12_mgb/ficheiros/chrome.policies_managed.json.backup /etc/opt/chrome/policies/managed/policies_managed.json;
