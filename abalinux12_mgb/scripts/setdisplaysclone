@@ -18,10 +18,10 @@ case $respostadisplaysclone in
                 xrandr;
                 echo "#################################################";                
                 echo "A continuación abrirase o ficheiro /usr/bin/displaysclone para que na variable RESOLUTION poñas o valor axeitado";
-                echo "Preme calquera para continuar";
+                echo "Copia a resolución axeitada na saída de pantalla anterior e preme calquera para continuar";
                 read preme_continuar;
                 case $preme_continuar in
-                    *) sudo kwrite /usr/bin/displaysclone;;
+                    *) sudo nano /usr/bin/displaysclone;;
                 esac;;
     *) ;;
 esac
