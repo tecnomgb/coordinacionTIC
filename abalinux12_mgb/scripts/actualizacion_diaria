@@ -1,6 +1,6 @@
 #!/bin/bash   
 #
-#ver20261207
+#ver20261209
 
 #COMPROBACIÓN DO SCRIPT ACTUALIZAR
 if ! ls /usr/bin/actualizar;
@@ -107,6 +107,13 @@ if ! ls /usr/bin/tmux-cssh;
     then
         sudo ln -sf /opt/github/abalinux12_mgb/scripts/tmux-cssh /usr/bin/tmux-cssh;
 fi
+
+#COMPROBACIÓN SCRIPT SETDISPLAYSCLONE
+if ! ls /usr/bin/setdisplaysclone;
+    then
+        sudo ln -sf /opt/github/abalinux12_mgb/scripts/setdisplaysclone /usr/bin/setdisplaysclone;
+fi
+
 
 
 #INSTALACIÓN DE PAQUETES EXTRA

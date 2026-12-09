@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Displaysclone
+Exec=/usr/bin/displaysclone
+Terminal=false
+Comment=Aplica la configuración de doble pantalla en modo clonación con xrandr.
+StartupNotify=false
