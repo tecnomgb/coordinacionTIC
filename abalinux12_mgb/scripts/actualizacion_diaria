@@ -113,6 +113,13 @@ if ! ls /usr/bin/setdisplaysclone;
         sudo ln -sf /opt/github/abalinux12_mgb/scripts/setdisplaysclone /usr/bin/setdisplaysclone;
 fi
 
+#COMPROBACIÓN SCRIPT SETUPEPOPTES
+if ! ls /usr/bin/setupepoptes;
+    then
+        sudo ln -sf /opt/github/abalinux12_mgb/scripts/setupepoptes /usr/bin/setupepoptes;
+fi
+
+
 #PERSONALIZACIÓN PÁXINA DE INICIO IES MILLADOIRO - IES MGB
 #Detecta en que instituto se está executando o script
 GATEWAY_IP=$(ip route | grep default | awk '{print $3}' | head -1);
@@ -122,62 +129,36 @@ if [ "$IES" = "MGB" ];
     then
         if [ $(egrep -c 'iesmanuelgarciabarros' /usr/lib/firefox-esr/distribution/policies.json) != '1' ];
             then
-                sudo sed -i '/browser.startup.homepage/d' /usr/lib/firefox-esr/mozilla.cfg;
-                sudo sed -i '$a lockPref("browser.startup.homepage", "https://www.edu.xunta.gal/centros/iesmanuelgarciabarros/");' /usr/lib/firefox-esr/mozilla.cfg;
-                sed -i '/^$/d' /usr/lib/firefox-esr/mozilla.cfg;
+                sudo sed -i 's|"URL": "https://www.edu.xunta.gal"|"URL": "https://www.edu.xunta.gal/centros/iesmanuelgarciabarros"|g' /usr/lib/firefox-esr/distribution/policies.json;
         fi
-        if [ $(egrep -c 'iesmanuelgarciabarros' /etc/opt/chrome/policies/managed/m11_policies.json) != '2' ];
+        if [ $(egrep -c 'iesmanuelgarciabarros' /etc/opt/chrome/policies/managed/policies_managed.json) != '1' ];
             then
-                sudo sed -i '/HomepageLocation/d' /etc/opt/chrome/policies/managed/m11_policies.json;
-                sudo sed -i '/RestoreOnStartupURLs/d' /etc/opt/chrome/policies/managed/m11_policies.json;
-                sudo sed -i '/BrowserSignin/d' /etc/opt/chrome/policies/managed/m11_policies.json;
-                sudo sed -i '/}/d' /etc/opt/chrome/policies/managed/m11_policies.json;
-                sudo sed -i '$a "HomepageLocation": "https://www.edu.xunta.gal/centros/iesmanuelgarciabarros/" ,' /etc/opt/chrome/policies/managed/m11_policies.json;
-                sudo sed -i '$a "RestoreOnStartupURLs": ["https://www.edu.xunta.gal/centros/iesmanuelgarciabarros/"] ,' /etc/opt/chrome/policies/managed/m11_policies.json;
-                sudo sed -i '$a "BrowserSignin": 0 ' /etc/opt/chrome/policies/managed/m11_policies.json;
-                sudo sed -i '$a }' /etc/opt/chrome/policies/managed/m11_policies.json;
+                sed -i '/"ExtensionSettings"/i\
+                        "HomepageLocation": "https://www.edu.xunta.gal/centros/iesmanuelgarciabarros",\
+                        "HomepageIsNewTabPage": false,\
+                        "RestoreOnStartup": 4,\
+                        "RestoreOnStartupURLs": [\
+                        "https://www.edu.xunta.gal"\
+                        ],' /etc/opt/chrome/policies/managed/policies_managed.json;
         fi
-        if [ $(egrep -c '"RestoreOnStartupURLs": "https' /etc/opt/chrome/policies/managed/m11_policies.json) = '1' ];
-            then
-                sudo sed -i '/RestoreOnStartupURLs/d' /etc/opt/chrome/policies/managed/m11_policies.json;
-                sudo sed -i '/BrowserSignin/d' /etc/opt/chrome/policies/managed/m11_policies.json;
-                sudo sed -i '/}/d' /etc/opt/chrome/policies/managed/m11_policies.json;
-                sudo sed -i '$a "RestoreOnStartupURLs": ["https://www.edu.xunta.gal/centros/iesmanuelgarciabarros/"] ,' /etc/opt/chrome/policies/managed/m11_policies.json;
-                sudo sed -i '$a "BrowserSignin": 0 ' /etc/opt/chrome/policies/managed/m11_policies.json;
-                sudo sed -i '$a }' /etc/opt/chrome/policies/managed/m11_policies.json;
-        fi                                
 fi
 if [ "$IES" = "MILLADOIRO" ];
     then
-        sudo apt-get install -y scratux; 
-        if [ $(egrep -c 'iesmilladoiro' /usr/lib/firefox-esr/mozilla.cfg) != '1' ];
+        if [ $(egrep -c 'iesmilladoiro' /usr/lib/firefox-esr/distribution/policies.json) != '1' ];
             then
-                sudo sed -i '/browser.startup.homepage/d' /usr/lib/firefox-esr/mozilla.cfg;
-                sudo sed -i '$a lockPref("browser.startup.homepage", "https://www.edu.xunta.gal/centros/iesmilladoiro/");' /usr/lib/firefox-esr/mozilla.cfg;
-                sed -i '/^$/d' /usr/lib/firefox-esr/mozilla.cfg;
+                sudo sed -i 's|"URL": "https://www.edu.xunta.gal"|"URL": "https://www.edu.xunta.gal/centros/iesmilladoiro"|g' /usr/lib/firefox-esr/distribution/policies.json;
         fi
-        if [ $(egrep -c 'iesmilladoiro' /etc/opt/chrome/policies/managed/m11_policies.json) != '2' ];
+        if [ $(egrep -c 'iesmilladoiro' /etc/opt/chrome/policies/managed/policies_managed.json) != '1' ];
             then
-                sudo sed -i '/HomepageLocation/d' /etc/opt/chrome/policies/managed/m11_policies.json;
-                sudo sed -i '/RestoreOnStartupURLs/d' /etc/opt/chrome/policies/managed/m11_policies.json;
-                sudo sed -i '/BrowserSignin/d' /etc/opt/chrome/policies/managed/m11_policies.json;
-                sudo sed -i '/}/d' /etc/opt/chrome/policies/managed/m11_policies.json;
-                sudo sed -i '$a "HomepageLocation": "https://www.edu.xunta.gal/centros/iesmilladoiro/" ,' /etc/opt/chrome/policies/managed/m11_policies.json;
-                sudo sed -i '$a "RestoreOnStartupURLs": "https://www.edu.xunta.gal/centros/iesmilladoiro/" ,' /etc/opt/chrome/policies/managed/m11_policies.json;
-                sudo sed -i '$a "BrowserSignin": 0 ' /etc/opt/chrome/policies/managed/m11_policies.json;
-                sudo sed -i '$a }' /etc/opt/chrome/policies/managed/m11_policies.json;
-        fi
-        if [ $(egrep -c '"RestoreOnStartupURLs": "https' /etc/opt/chrome/policies/managed/m11_policies.json) = '1' ];
-            then
-                sudo sed -i '/RestoreOnStartupURLs/d' /etc/opt/chrome/policies/managed/m11_policies.json;
-                sudo sed -i '/BrowserSignin/d' /etc/opt/chrome/policies/managed/m11_policies.json;
-                sudo sed -i '/}/d' /etc/opt/chrome/policies/managed/m11_policies.json;
-                sudo sed -i '$a "RestoreOnStartupURLs": ["https://www.edu.xunta.gal/centros/iesmilladoiro/"] ,' /etc/opt/chrome/policies/managed/m11_policies.json;
-                sudo sed -i '$a "BrowserSignin": 0 ' /etc/opt/chrome/policies/managed/m11_policies.json;
-                sudo sed -i '$a }' /etc/opt/chrome/policies/managed/m11_policies.json;
+                sed -i '/"ExtensionSettings"/i\
+                        "HomepageLocation": "https://www.edu.xunta.gal/centros/iesmilladoiro",\
+                        "HomepageIsNewTabPage": false,\
+                        "RestoreOnStartup": 4,\
+                        "RestoreOnStartupURLs": [\
+                        "https://www.edu.xunta.gal"\
+                        ],' /etc/opt/chrome/policies/managed/policies_managed.json;
         fi
 fi
-
 
 #INSTALACIÓN DE PAQUETES EXTRA
 sudo apt-get update;
@@ -190,13 +171,7 @@ sudo apt-get install -y gparted ktechlab logisim gnome-chess simplescreenrecorde
 exit 0
 
 
-#ACTUALIZACION SCRIPT SETUPEPOPTES
-if [ `egrep -c '#ver20260206' /usr/bin/setupepoptes` = '0' ] || [ ! -f /usr/bin/setupepoptes ];
-    then
-        sudo /usr/bin/wget -O /var/tmp/setupepoptes https://boxabalar.edu.xunta.gal/index.php/s/jMtRGALKc82mCC9/download/setupepoptes;
-        sudo mv -f /var/tmp/setupepoptes /usr/bin/setupepoptes;
-        sudo chmod 755 /usr/bin/setupepoptes;
-fi
+
 
 
 
@@ -225,71 +200,6 @@ sudo rm -rf /opt/ventoy;
 sudo rm -f /usr/share/applications/ventoy.desktop;
 #sudo rm -rf /opt/scratux;
 #sudo rm -f /usr/share/applications/scratux.desktop;
-
-#PERSONALIZACIÓNS IES MILLADOIRO - IES MGB
-#Detecta en que instituto se está executando o script
-GATEWAY_IP=$(ip route | grep default | awk '{print $3}' | head -1);
-if [ "$GATEWAY_IP" = '10.55.96.1' ]; then IES="MGB"; elif [ "$GATEWAY_IP" = '10.51.92.1' ] || [ "$GATEWAY_IP" = '10.41.109.1' ]; then IES="MILLADOIRO"; fi
-#Personalización da páxina de inicio nos navegadores web
-if [ "$IES" = "MGB" ];
-    then
-        if [ $(egrep -c 'iesmanuelgarciabarros' /usr/lib/firefox-esr/mozilla.cfg) != '1' ];
-            then
-                sudo sed -i '/browser.startup.homepage/d' /usr/lib/firefox-esr/mozilla.cfg;
-                sudo sed -i '$a lockPref("browser.startup.homepage", "https://www.edu.xunta.gal/centros/iesmanuelgarciabarros/");' /usr/lib/firefox-esr/mozilla.cfg;
-                sed -i '/^$/d' /usr/lib/firefox-esr/mozilla.cfg;
-        fi
-        if [ $(egrep -c 'iesmanuelgarciabarros' /etc/opt/chrome/policies/managed/m11_policies.json) != '2' ];
-            then
-                sudo sed -i '/HomepageLocation/d' /etc/opt/chrome/policies/managed/m11_policies.json;
-                sudo sed -i '/RestoreOnStartupURLs/d' /etc/opt/chrome/policies/managed/m11_policies.json;
-                sudo sed -i '/BrowserSignin/d' /etc/opt/chrome/policies/managed/m11_policies.json;
-                sudo sed -i '/}/d' /etc/opt/chrome/policies/managed/m11_policies.json;
-                sudo sed -i '$a "HomepageLocation": "https://www.edu.xunta.gal/centros/iesmanuelgarciabarros/" ,' /etc/opt/chrome/policies/managed/m11_policies.json;
-                sudo sed -i '$a "RestoreOnStartupURLs": ["https://www.edu.xunta.gal/centros/iesmanuelgarciabarros/"] ,' /etc/opt/chrome/policies/managed/m11_policies.json;
-                sudo sed -i '$a "BrowserSignin": 0 ' /etc/opt/chrome/policies/managed/m11_policies.json;
-                sudo sed -i '$a }' /etc/opt/chrome/policies/managed/m11_policies.json;
-        fi
-        if [ $(egrep -c '"RestoreOnStartupURLs": "https' /etc/opt/chrome/policies/managed/m11_policies.json) = '1' ];
-            then
-                sudo sed -i '/RestoreOnStartupURLs/d' /etc/opt/chrome/policies/managed/m11_policies.json;
-                sudo sed -i '/BrowserSignin/d' /etc/opt/chrome/policies/managed/m11_policies.json;
-                sudo sed -i '/}/d' /etc/opt/chrome/policies/managed/m11_policies.json;
-                sudo sed -i '$a "RestoreOnStartupURLs": ["https://www.edu.xunta.gal/centros/iesmanuelgarciabarros/"] ,' /etc/opt/chrome/policies/managed/m11_policies.json;
-                sudo sed -i '$a "BrowserSignin": 0 ' /etc/opt/chrome/policies/managed/m11_policies.json;
-                sudo sed -i '$a }' /etc/opt/chrome/policies/managed/m11_policies.json;
-        fi                                
-fi
-if [ "$IES" = "MILLADOIRO" ];
-    then
-        sudo apt-get install -y scratux; 
-        if [ $(egrep -c 'iesmilladoiro' /usr/lib/firefox-esr/mozilla.cfg) != '1' ];
-            then
-                sudo sed -i '/browser.startup.homepage/d' /usr/lib/firefox-esr/mozilla.cfg;
-                sudo sed -i '$a lockPref("browser.startup.homepage", "https://www.edu.xunta.gal/centros/iesmilladoiro/");' /usr/lib/firefox-esr/mozilla.cfg;
-                sed -i '/^$/d' /usr/lib/firefox-esr/mozilla.cfg;
-        fi
-        if [ $(egrep -c 'iesmilladoiro' /etc/opt/chrome/policies/managed/m11_policies.json) != '2' ];
-            then
-                sudo sed -i '/HomepageLocation/d' /etc/opt/chrome/policies/managed/m11_policies.json;
-                sudo sed -i '/RestoreOnStartupURLs/d' /etc/opt/chrome/policies/managed/m11_policies.json;
-                sudo sed -i '/BrowserSignin/d' /etc/opt/chrome/policies/managed/m11_policies.json;
-                sudo sed -i '/}/d' /etc/opt/chrome/policies/managed/m11_policies.json;
-                sudo sed -i '$a "HomepageLocation": "https://www.edu.xunta.gal/centros/iesmilladoiro/" ,' /etc/opt/chrome/policies/managed/m11_policies.json;
-                sudo sed -i '$a "RestoreOnStartupURLs": "https://www.edu.xunta.gal/centros/iesmilladoiro/" ,' /etc/opt/chrome/policies/managed/m11_policies.json;
-                sudo sed -i '$a "BrowserSignin": 0 ' /etc/opt/chrome/policies/managed/m11_policies.json;
-                sudo sed -i '$a }' /etc/opt/chrome/policies/managed/m11_policies.json;
-        fi
-        if [ $(egrep -c '"RestoreOnStartupURLs": "https' /etc/opt/chrome/policies/managed/m11_policies.json) = '1' ];
-            then
-                sudo sed -i '/RestoreOnStartupURLs/d' /etc/opt/chrome/policies/managed/m11_policies.json;
-                sudo sed -i '/BrowserSignin/d' /etc/opt/chrome/policies/managed/m11_policies.json;
-                sudo sed -i '/}/d' /etc/opt/chrome/policies/managed/m11_policies.json;
-                sudo sed -i '$a "RestoreOnStartupURLs": ["https://www.edu.xunta.gal/centros/iesmilladoiro/"] ,' /etc/opt/chrome/policies/managed/m11_policies.json;
-                sudo sed -i '$a "BrowserSignin": 0 ' /etc/opt/chrome/policies/managed/m11_policies.json;
-                sudo sed -i '$a }' /etc/opt/chrome/policies/managed/m11_policies.json;
-        fi
-fi
 
 #AUTOAPAGADO DOS EQUIPOS
 if [ ! -f /etc/systemd/system/autoapagado.timer ] || [ `egrep -c '45' /etc/systemd/system/autoapagado.timer` = '0' ];
