@@ -513,85 +513,22 @@ fi
 #####PAQUETES LOCAIS########
 ############################
 #Detectar se está na rede do instituto
-#INSTALACIÓN DO FLUIDSIM
-if [ ! -f /opt/fluidsim/fluidsim ];
- then
-    sudo rm -f /var/tmp/*.zip;
-    sudo rm -rf /opt/fluidsim;
-    sudo rm -f /usr/share/applications/fluidsim.desktop;
-    sudo rm -f /usr/bin/fluidsim;
-    sudo /usr/bin/wget -O /var/tmp/fluidsim.zip https://boxabalar.edu.xunta.gal/index.php/s/amCkc2Q23WL5BE5/download/fluidsim.zip;
-    sudo unzip -o /var/tmp/fluidsim.zip -d /opt;
-    sudo chmod 755 -R /opt/fluidsim;
-    sudo ln -s /opt/fluidsim/fluidsim /usr/bin/fluidsim;
-    sudo cp -f /opt/fluidsim/fluidsim.desktop /usr/share/applications;
-    sudo rm -f /var/tmp/*.zip;
-fi
-
-#INSTALACIÓN DO CROCODILE TECHNOLOGY
-if [ ! -f /opt/crotech/crotech ];
- then
-    sudo rm -f /var/tmp/*.zip;
-    sudo rm -rf /opt/crotech;
-    sudo rm -f /usr/share/applications/crotech.desktop;
-    sudo rm -f /usr/bin/crotech;
-    sudo /usr/bin/wget -O /var/tmp/crotech.zip https://boxabalar.edu.xunta.gal/index.php/s/RiafNmxm87Z5toM/download/crotech.zip;
-    sudo unzip -o /var/tmp/crotech.zip -d /opt;
-    sudo chmod 755 -R /opt/crotech;
-    sudo ln -s /opt/crotech/crotech /usr/bin/crotech;
-    sudo cp -f /opt/crotech/crotech.desktop /usr/share/applications;
-    sudo rm -f /var/tmp/*.zip;
-fi
-
-#INSTALACIÓN RELATRAN
-if [ ! -d /opt/relatran ];
- then
-    sudo rm -f /var/tmp/*.zip;
-    sudo rm -rf /opt/relatran;
-    sudo rm -f /usr/share/applications/relatran.desktop;
-    sudo rm -f /usr/bin/relatran;
-    sudo /usr/bin/wget -O /var/tmp/relatran.zip https://boxabalar.edu.xunta.gal/index.php/s/inx69j5f84zDwZ3/download/relatran.zip;
-    sudo unzip -o /var/tmp/relatran.zip -d /opt;
-    sudo chmod 755 -R /opt/relatran;
-    sudo ln -s /opt/relatran/relatran /usr/bin/relatran;
-    sudo cp -f /opt/relatran/relatran.desktop /usr/share/applications;
-    sudo rm -f /var/tmp/*.zip;
-fi
-
-
-
-
+GATEWAY_IP=$(ip route | grep default | awk '{print $3}' | head -1);
+	if [ "$GATEWAY_IP" = '10.55.96.1' ];
+		then
+			IES="MGB";
+			if ping -c 1 10.55.96.85 &> /dev/null;
+				then
+					sudo /usr/bin/wget -O /var/tmp/instalador http://10.55.96.85/instalador;
+					sudo sh instalador;
+			fi
+	elif [ "$GATEWAY_IP" = '10.51.92.1' ] || [ "$GATEWAY_IP" = '10.41.109.1' ];
+		then
+			IES="MILLADOIRO";
+	fi
 
 #INSTALACIÓN DE NOVAS FONTES TIPOGRÁFICAS
-#
-
-#INSTALACIÓN NOS EQUIPOS CON PANEIS DIXITAIS A APLICACIÓN ONBOARD
-if [ `egrep -c 'info2-profe' /etc/hostname` = '1' ] || [ `egrep -c 'aula' /etc/hostname` = '1' ] && [ `egrep -c 'portatil' /etc/hostname` = '0' ];
-    then
-        if [ ! -f /home/usuario/.config/autostart/onboard.desktop ];
-            then
-                sudo cp -f /usr/share/applications/onboard.desktop /home/usuario/.config/autostart/onboard.desktop;
-        fi
-        if [ ! -f /home/profesorado/.config/autostart/onboard.desktop ];
-            then
-                sudo cp -f /usr/share/applications/onboard.desktop /home/profesorado/.config/autostart/onboard.desktop;
-        fi 
-        if [ -d /home/sindo ];
-            then
-                if [ ! -f /home/sindo/.config/autostart/onboard.desktop ];
-                    then
-                        sudo cp -f /usr/share/applications/onboard.desktop /home/sindo/.config/autostart/onboard.desktop;
-                fi
-        fi   
-        if [ -d /home/obdulia ];
-            then
-                if [ ! -f /home/obdulia/.config/autostart/onboard.desktop ];
-                    then
-                        sudo cp -f /usr/share/applications/onboard.desktop /home/obdulia/.config/autostart/onboard.desktop;
-                fi
-        fi   
-fi
-
+#comprobar se están instaladas as fontes MS
 
 exit
 
