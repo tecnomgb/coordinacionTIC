@@ -1,9 +1,11 @@
 #!/bin/bash
-if [ ! -f /opt/pseint/version ] || [ `egrep -c '20250314' /opt/pseint/version` != '1' ];
+#crear lanzador para bridge designer
+if [ ! -d /opt/bridgedesigner ];
     then
-        sudo rm -rf /opt/pseint;
-        sudo rm -f *.tgz;
-        sudo /usr/bin/wget -O /var/tmp/pseint-l64-20250314.tgz https://altushost-bul.dl.sourceforge.net/project/pseint/20250314/pseint-l64-20250314.tgz;
-        sudo tar -xzvf /var/tmp/pseint-l64-20250314.tgz -C /opt;
-        sudo rm -f *.tgz;
+        sudo mkdir /opt/bridgedesigner;
+        sudo curl -L -o /var/tmp/wpbdc_icon "https://a.fsdn.com/allura/p/wpbdc/icon?1782918061";
+        sudo mv -f /var/tmp/wpbdc_icon /opt/bridgedesigner/wpbdc_icon;
+        sudo cp -f /opt/github/abalinux12_mgb/ficheiros/bridgedesigner.desktop /opt/bridgedesigner/bridgedesigner.desktop;
+        sudo cp -f /opt/github/abalinux12_mgb/ficheiros/bridgedesigner.desktop /usr/share/applications/bridgedesigner.desktop;
 fi
+   
