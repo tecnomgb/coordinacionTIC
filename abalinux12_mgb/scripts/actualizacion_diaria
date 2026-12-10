@@ -174,19 +174,19 @@ if [ "$IES" = "MILLADOIRO" ];
         fi
 fi
 
-
-
 #INSTALACIÓN DE PAQUETES EXTRA
 sudo apt-get update;
 sudo apt-get install -y gparted ktechlab logisim gnome-chess simplescreenrecorder blender scribus cheese quadrapassel ssh font-manager meshlab tmux grub-customizer hardinfo synaptic solaar;
 
+#PAQUETES A DESINSTALAR
+sudo apt-get purge -y ventoy-abalar lumi codium edebeonplusoffline-client tuxpaint-stamps-default echidnalink-abalar anki evaoffline lepton-* aulaplaneta-offline ardora-abalar gcompris-* s4a-abalar ventoy-abalar visualino ktuberling vokoscreen-ng gaupol ardora-abalar edilim-abalar;
 
 
 
 
 exit 0
 
-#instalar o balena etcher dende o .deb propio
+
 
 #crear lanzador para bridge designer
 
@@ -195,11 +195,9 @@ exit 0
 sudo dpkg --add-architecture i386 && apt-get update && apt-get install -y wine32; #PENDENTE
 
 
-sudo apt-get purge -y ventoy-abalar lumi codium edebeonplusoffline-client tuxpaint-stamps-default echidnalink-abalar;
 
 
-#PAQUETES A DESINSTALAR
-sudo apt-get purge -y anki evaoffline lepton-* aulaplaneta-offline ardora-abalar gcompris-* s4a-abalar ventoy-abalar visualino ktuberling vokoscreen-ng gaupol ardora-abalar edilim-abalar;
+sudo apt-get purge -y ;
 #COMPROBAR SE É NECESARIO BORRAR O QUE VAI A CONTINUACIÓN
 sudo rm -rf /opt/ardora64;
 sudo rm -f /usr/share/applications/ardora.desktop;
@@ -403,6 +401,9 @@ case $VERSION_GANTTPROJECT in
         sudo rm -f /var/tmp/*.deb;;
 esac
 sudo sed -i '/OnlyShowIn/d' /usr/share/applications/ganttproject.desktop;
+
+#ACTUALIZAR BALENA-ETCHER
+
 
 #ACTUALIZAR AFIRMA
 VERSION_AUTOFIRMA=$(dpkg-query --showformat='${Version}' --show autofirma);
