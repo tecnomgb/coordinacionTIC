@@ -381,8 +381,6 @@ if [ ! -f /var/lib/flatpak/app/org.inkscape.Inkscape/current/active/export/share
 		sudo flatpak install --system -y flathub org.inkscape.Inkscape;
 fi
 
-
-
 #ACTUALIZAR THONNY
 if [ ! -f /var/lib/flatpak/app/org.thonny.Thonny/current/active/export/share/applications/org.thonny.Thonny.desktop ];
 	then
@@ -451,7 +449,9 @@ if [ ! -f /var/lib/flatpak/app/org.avidemux.Avidemux/current/active/export/share
 fi
 
 
-
+#####PAQUETES LOCAIS########
+############################
+#Detectar se está na rede do instituto
 #INSTALACIÓN DO FLUIDSIM
 if [ ! -f /opt/fluidsim/fluidsim ];
  then
