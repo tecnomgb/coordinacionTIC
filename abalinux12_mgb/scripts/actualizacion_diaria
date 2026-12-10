@@ -31,6 +31,13 @@ if ! ls /etc/xdg/ksmserverrc;
             ) | sudo tee /etc/xdg/ksmserverrc;
 fi    
 
+#AXUSTE DA SWAPPINESS
+cantidade_ram=`cat /proc/sys/vm/swappiness`;
+case $cantidade_ram in
+10) ;;
+*) sudo sed -i '/vm.swappiness=/ d' /etc/sysctl.conf; echo "vm.swappiness=10" | sudo tee -a /etc/sysctl.conf; sudo sed -i '/vm.vfs_cache_pressure=/ d' /etc/sysctl.conf; echo "vm.vfs_cache_pressure=50" | sudo tee -a /etc/sysctl.conf;;
+esac
+
 #BLOQUEO DE PÁXINAS WEB
 if [ `egrep -c 'info' /etc/hostname` = '1' ] && [ `egrep -c 'profe' /etc/hostname` = '0' ] || [ `egrep -c 'biblio' /etc/hostname` = '1' ] || [ `egrep -c 'portatil-tecno' /etc/hostname` = '1' ] || [ `egrep -c 'portatil-apoio' /etc/hostname` = '1' ];
     then
@@ -197,7 +204,6 @@ sudo dpkg --add-architecture i386 && apt-get update && apt-get install -y wine32
 
 
 
-sudo apt-get purge -y ;
 #COMPROBAR SE É NECESARIO BORRAR O QUE VAI A CONTINUACIÓN
 sudo rm -rf /opt/ardora64;
 sudo rm -f /usr/share/applications/ardora.desktop;
@@ -211,6 +217,146 @@ sudo rm -f /usr/share/applications/ventoy.desktop;
 
 
 
+
+
+#ACTUALIZAR AUDACITY
+#valorar actualizar mediante flatpak ou deixar a versión do repositorio abalar
+
+
+#ARRANXAR MENÚ APLICACIÓNS
+#Corrixir nome de Pizarra Dixital e engadir Impresión 3D
+if [ ! -f /usr/share/icons/Tango/16x16/categories/encerado-dixital.png ];
+	then
+        sudo cp -f /usr/share/icons/Tango/16x16/categories/pizarra-dixital.png /usr/share/icons/Tango/16x16/categories/encerado-dixital.png;     		
+fi
+if [ `egrep -c 'encerado' /etc/xdg/menus/xfce-applications.menu` = '0' ] || [ `egrep -c '3dprinting' /etc/xdg/menus/xfce-applications.menu` = '0' ];
+	then
+        sudo /usr/bin/wget -O /var/tmp/xfce-applications.menu https://boxabalar.edu.xunta.gal/index.php/s/F5K3an36W8M6xsq/download/xfce-applications.menu;
+        sudo mv -f /var/tmp/xfce-applications.menu /etc/xdg/menus/xfce-applications.menu;
+        sudo chmod 755 /etc/xdg/menus/xfce-applications.menu;
+        sudo /usr/bin/wget -O /var/tmp/xfce-encerado.directory https://boxabalar.edu.xunta.gal/index.php/s/SygLcpe6zc4pjEp/download/xfce-encerado.directory;
+        sudo mv -f /usr/share/desktop-directories/xfce-pizarra.directory /usr/share/desktop-directories/xfce-pizarra.directory.backup;
+        sudo mv -f /var/tmp/xfce-encerado.directory /usr/share/desktop-directories/xfce-encerado.directory;
+        sudo chmod 755 /usr/share/desktop-directories/xfce-encerado.directory;
+        sudo sed -i 's/Pizarra Dixital/Encerado Dixital/g' /usr/share/applications/openboard.desktop;
+        sudo /usr/bin/wget -O /var/tmp/xfce-3dprinting.directory https://boxabalar.edu.xunta.gal/index.php/s/iEc48zy6yJ6izGR/download/xfce-3dprinting.directory;
+        sudo mv -f /var/tmp/xfce-3dprinting.directory /usr/share/desktop-directories/xfce-3dprinting.directory;
+        sudo chmod 755 /usr/share/desktop-directories/xfce-3dprinting.directory;
+        sudo /usr/bin/wget -O /var/tmp/3dprinting.png https://boxabalar.edu.xunta.gal/index.php/s/QRdoxE3Pb75se5H/download/3dprinting.png;
+        sudo mv -f /var/tmp/3dprinting.png /usr/share/icons/Tango/16x16/categories/3dprinting.png;
+        sudo chmod 755 /usr/share/icons/Tango/16x16/categories/3dprinting.png;
+fi
+#Corrixir localización de Xournal
+if [ `egrep -c 'GTK' /usr/share/applications/xournalpp.desktop` = '1' ];
+	then
+		sudo sed -i 's/GTK/Encerado Dixital/g' /usr/share/applications/xournalpp.desktop;
+fi
+#Corrixir nome do ImageMagick
+if [ `egrep -c 'depth=q16' /usr/share/applications/display-im6.q16.desktop` != '0' ];
+	then
+		sudo sed -i 's/ImageMagick (color depth=q16)/ImageMagick/g' /usr/share/applications/display-im6.q16.desktop;
+fi
+
+
+
+if [ `egrep -c '# pt_PT.UTF-8' /etc/locale.gen` = '1' ];
+	then
+	    sudo sed -i '/ru_UA.UTF-8/s/^/# /' /etc/locale.gen;
+	    sudo sed -i '/uk_UA.UTF-8/s/^/# /' /etc/locale.gen;
+	    sudo sed -i '/en_GB.UTF-8/s/^# //' /etc/locale.gen;
+	    sudo sed -i '/pt_PT.UTF-8/s/^# //' /etc/locale.gen;
+	    sudo locale-gen;
+fi
+
+#INSTALADOR CREALITY PRINT
+if [ ! -f /opt/crealityprint/CrealityPrint_Ubuntu2004-V6.3.0.3420-x86_64-Release.AppImage ];
+	then
+        sudo rm -f /var/tmp/*.zip;
+        sudo rm -rf /opt/crealityprint;
+        sudo rm -f /usr/share/applications/crealityprint.desktop;
+        sudo rm -f /usr/bin/crealityprint;
+        sudo /usr/bin/wget -O /var/tmp/crealityprint.zip https://boxabalar.edu.xunta.gal/index.php/s/dmcgiCXwXgGWLJH/download/crealityprint.zip;
+        sudo unzip -o /var/tmp/crealityprint.zip -d /opt;
+        sudo chmod 755 -R /opt/crealityprint;
+        sudo ln -s /opt/crealityprint/CrealityPrint_Ubuntu2004-V6.3.0.3420-x86_64-Release.AppImage /usr/bin/crealityprint;
+        sudo cp -f /opt/crealityprint/crealityprint.desktop /usr/share/applications;
+        sudo rm -f /var/tmp/*.zip;
+        sudo locale-gen;
+fi
+
+#INSTALADOR DO ARDUINO IDE2
+if [ ! -f /opt/arduinoide2/arduino-ide_2.3.7_Linux_64bit.AppImage ];
+	then
+        sudo rm -f /var/tmp/*.zip;
+        sudo rm -rf /opt/arduinoide2;
+        sudo rm -f /usr/share/applications/arduinoide2.desktop;
+        sudo rm -f /usr/bin/arduinoide2;
+        sudo /usr/bin/wget -O /var/tmp/arduinoide2.zip https://boxabalar.edu.xunta.gal/index.php/s/aDC9ffcixtwXb9Z/download/arduinoide2.zip;
+        sudo unzip -o /var/tmp/arduinoide2.zip -d /opt;
+        sudo chmod 755 -R /opt/arduinoide2;
+        sudo ln -s /opt/arduinoide2/arduino-ide_2.3.7_Linux_64bit.AppImage /usr/bin/arduinoide2;
+        sudo cp -f /opt/arduinoide2/arduinoide2.desktop /usr/share/applications;
+        sudo rm -f /var/tmp/*.zip;	
+fi
+
+#####PAQUETES .DEB########
+#############################
+
+#ACTUALIZAR GANTTPROJECT
+VERSION_GANTTPROJECT=$(dpkg-query --showformat='${Version}' --show ganttproject);
+case $VERSION_GANTTPROJECT in
+    3.3.3316-1) ;;
+    *) sudo rm -f /var/tmp/*.deb;
+        sudo /usr/bin/wget -O /var/tmp/ganttproject_3.3.3316-1_all.deb https://boxabalar.edu.xunta.gal/index.php/s/ADeRPYLfHR96rmZ/download/ganttproject_3.3.3316-1_all.deb;
+        sudo gdebi --non-interactive /var/tmp/*.deb;
+        sudo rm -f /var/tmp/*.deb;;
+esac
+sudo sed -i '/OnlyShowIn/d' /usr/share/applications/ganttproject.desktop;
+
+#ACTUALIZAR BALENA-ETCHER
+#instalar a partir do seu .deb
+
+#ACTUALIZAR PROCESSING
+#instalar a partir do seu .deb
+
+#ACTUALIZAR AFIRMA
+VERSION_AUTOFIRMA=$(dpkg-query --showformat='${Version}' --show autofirma);
+case $VERSION_AUTOFIRMA in
+    1.9.0) ;;
+    *) sudo rm -f /var/tmp/*.deb;
+        sudo /usr/bin/wget -O /var/tmp/autofirma_1_9.deb https://boxabalar.edu.xunta.gal/index.php/s/e6yeJ6B69nWNMqy/download/autofirma_1_9.deb;
+        sudo gdebi --non-interactive /var/tmp/*.deb;
+        sudo rm -f /var/tmp/*.deb;;
+esac
+
+#INSTALACIÓN RELATRAN
+if [ ! -d /opt/relatran ];
+ then
+    sudo rm -f /var/tmp/*.zip;
+    sudo rm -rf /opt/relatran;
+    sudo rm -f /usr/share/applications/relatran.desktop;
+    sudo rm -f /usr/bin/relatran;
+    sudo /usr/bin/wget -O /var/tmp/relatran.zip https://boxabalar.edu.xunta.gal/index.php/s/inx69j5f84zDwZ3/download/relatran.zip;
+    sudo unzip -o /var/tmp/relatran.zip -d /opt;
+    sudo chmod 755 -R /opt/relatran;
+    sudo ln -s /opt/relatran/relatran /usr/bin/relatran;
+    sudo cp -f /opt/relatran/relatran.desktop /usr/share/applications;
+    sudo rm -f /var/tmp/*.zip;
+fi
+
+#ACTUALIZAR PSEINT
+if [ ! -f /opt/pseint/version ] || [ `egrep -c '20250314' /opt/pseint/version` != '1' ];
+    then
+        sudo rm -rf /opt/pseint;
+        sudo rm -f *.tgz;
+        sudo /usr/bin/wget -O /var/tmp/pseint-l64-20250314.tgz https://boxabalar.edu.xunta.gal/index.php/s/orwS5eXW4tJjPZr/download/pseint-l64-20250314.tgz;
+        sudo tar -xzvf /var/tmp/pseint-l64-20250314.tgz -C /opt;
+        sudo rm -f *.tgz;
+fi
+
+
+#####PAQUETES FLATPAK########
+#############################
 #ACTUALIZAR GIMP
 if [ ! -f /var/lib/flatpak/app/org.gimp.GIMP/current/active/export/share/applications/org.gimp.GIMP.desktop ];
 	then
@@ -235,26 +381,7 @@ if [ ! -f /var/lib/flatpak/app/org.inkscape.Inkscape/current/active/export/share
 		sudo flatpak install --system -y flathub org.inkscape.Inkscape;
 fi
 
-#ACTUALIZAR PROCESSING
-if [ -d /opt/processin* ];
-    then
-	    sudo sh /opt/processing-*/uninstall.sh;
-	    sudo rm -rf /opt/processin*;
-fi
-if [ ! -f /var/lib/snapd/desktop/applications/processing_processing.desktop ];
-    then
-        sudo apt-get install snapd;
-        sudo snap install processing --classic;
-        sudo rm -f /usr/share/applications/processing_processing.desktop;
-        sudo rm -f /usr/bin/processing;
-        sudo ln -s /snap/bin/processing /usr/bin/processing;
-        sudo cp -f /var/lib/snapd/desktop/applications/processing_processing.desktop /usr/share/applications;
-fi
-if [ $(egrep -c '/snap/processing/current/opt/processing/lib' /usr/share/applications/processing_processing.desktop) != '1' ];
-	then
-		sudo sed -i '/Icon/d' /usr/share/applications/processing_processing.desktop;
-		sudo sed -i '$a Icon=/snap/processing/current/opt/processing/lib/Processing.png' /usr/share/applications/processing_processing.desktop;        
-fi
+
 
 #ACTUALIZAR THONNY
 if [ ! -f /var/lib/flatpak/app/org.thonny.Thonny/current/active/export/share/applications/org.thonny.Thonny.desktop ];
@@ -297,43 +424,6 @@ if [ ! -f /var/lib/flatpak/app/io.github.shiftey.Desktop/current/active/export/s
 		sudo flatpak install --system -y flathub io.github.shiftey.Desktop;
 fi
 
-#ACTUALIZAR AUDACITY
-#valorar actualizar mediante flatpak ou deixar a versión do repositorio abalar
-
-#ARRANXAR MENÚ APLICACIÓNS
-#Corrixir nome de Pizarra Dixital e engadir Impresión 3D
-if [ ! -f /usr/share/icons/Tango/16x16/categories/encerado-dixital.png ];
-	then
-        sudo cp -f /usr/share/icons/Tango/16x16/categories/pizarra-dixital.png /usr/share/icons/Tango/16x16/categories/encerado-dixital.png;     		
-fi
-if [ `egrep -c 'encerado' /etc/xdg/menus/xfce-applications.menu` = '0' ] || [ `egrep -c '3dprinting' /etc/xdg/menus/xfce-applications.menu` = '0' ];
-	then
-        sudo /usr/bin/wget -O /var/tmp/xfce-applications.menu https://boxabalar.edu.xunta.gal/index.php/s/F5K3an36W8M6xsq/download/xfce-applications.menu;
-        sudo mv -f /var/tmp/xfce-applications.menu /etc/xdg/menus/xfce-applications.menu;
-        sudo chmod 755 /etc/xdg/menus/xfce-applications.menu;
-        sudo /usr/bin/wget -O /var/tmp/xfce-encerado.directory https://boxabalar.edu.xunta.gal/index.php/s/SygLcpe6zc4pjEp/download/xfce-encerado.directory;
-        sudo mv -f /usr/share/desktop-directories/xfce-pizarra.directory /usr/share/desktop-directories/xfce-pizarra.directory.backup;
-        sudo mv -f /var/tmp/xfce-encerado.directory /usr/share/desktop-directories/xfce-encerado.directory;
-        sudo chmod 755 /usr/share/desktop-directories/xfce-encerado.directory;
-        sudo sed -i 's/Pizarra Dixital/Encerado Dixital/g' /usr/share/applications/openboard.desktop;
-        sudo /usr/bin/wget -O /var/tmp/xfce-3dprinting.directory https://boxabalar.edu.xunta.gal/index.php/s/iEc48zy6yJ6izGR/download/xfce-3dprinting.directory;
-        sudo mv -f /var/tmp/xfce-3dprinting.directory /usr/share/desktop-directories/xfce-3dprinting.directory;
-        sudo chmod 755 /usr/share/desktop-directories/xfce-3dprinting.directory;
-        sudo /usr/bin/wget -O /var/tmp/3dprinting.png https://boxabalar.edu.xunta.gal/index.php/s/QRdoxE3Pb75se5H/download/3dprinting.png;
-        sudo mv -f /var/tmp/3dprinting.png /usr/share/icons/Tango/16x16/categories/3dprinting.png;
-        sudo chmod 755 /usr/share/icons/Tango/16x16/categories/3dprinting.png;
-fi
-#Corrixir localización de Xournal
-if [ `egrep -c 'GTK' /usr/share/applications/xournalpp.desktop` = '1' ];
-	then
-		sudo sed -i 's/GTK/Encerado Dixital/g' /usr/share/applications/xournalpp.desktop;
-fi
-#Corrixir nome do ImageMagick
-if [ `egrep -c 'depth=q16' /usr/share/applications/display-im6.q16.desktop` != '0' ];
-	then
-		sudo sed -i 's/ImageMagick (color depth=q16)/ImageMagick/g' /usr/share/applications/display-im6.q16.desktop;
-fi
-
 #INSTALADOR PRUSASLICER
 if [ ! -f /var/lib/flatpak/app/com.prusa3d.PrusaSlicer/current/active/export/share/applications/com.prusa3d.PrusaSlicer.desktop ];
 	then
@@ -351,95 +441,6 @@ if [ `egrep -c '3DGraphics' /var/lib/flatpak/app/com.prusa3d.PrusaSlicer/current
 		sudo sed -i 's/3DGraphics/Impresión 3D/g' /var/lib/flatpak/app/com.prusa3d.PrusaSlicer/current/active/export/share/applications/com.prusa3d.PrusaSlicer.GCodeViewer.desktop;
 fi
 
-if [ `egrep -c '# pt_PT.UTF-8' /etc/locale.gen` = '1' ];
-	then
-	    sudo sed -i '/ru_UA.UTF-8/s/^/# /' /etc/locale.gen;
-	    sudo sed -i '/uk_UA.UTF-8/s/^/# /' /etc/locale.gen;
-	    sudo sed -i '/en_GB.UTF-8/s/^# //' /etc/locale.gen;
-	    sudo sed -i '/pt_PT.UTF-8/s/^# //' /etc/locale.gen;
-	    sudo locale-gen;
-fi
-
-#INSTALADOR CREALITY PRINT
-if [ ! -f /opt/crealityprint/CrealityPrint_Ubuntu2004-V6.3.0.3420-x86_64-Release.AppImage ];
-	then
-        sudo rm -f /var/tmp/*.zip;
-        sudo rm -rf /opt/crealityprint;
-        sudo rm -f /usr/share/applications/crealityprint.desktop;
-        sudo rm -f /usr/bin/crealityprint;
-        sudo /usr/bin/wget -O /var/tmp/crealityprint.zip https://boxabalar.edu.xunta.gal/index.php/s/dmcgiCXwXgGWLJH/download/crealityprint.zip;
-        sudo unzip -o /var/tmp/crealityprint.zip -d /opt;
-        sudo chmod 755 -R /opt/crealityprint;
-        sudo ln -s /opt/crealityprint/CrealityPrint_Ubuntu2004-V6.3.0.3420-x86_64-Release.AppImage /usr/bin/crealityprint;
-        sudo cp -f /opt/crealityprint/crealityprint.desktop /usr/share/applications;
-        sudo rm -f /var/tmp/*.zip;
-        sudo locale-gen;
-fi
-
-#INSTALADOR DO ARDUINO IDE2
-if [ ! -f /opt/arduinoide2/arduino-ide_2.3.7_Linux_64bit.AppImage ];
-	then
-        sudo rm -f /var/tmp/*.zip;
-        sudo rm -rf /opt/arduinoide2;
-        sudo rm -f /usr/share/applications/arduinoide2.desktop;
-        sudo rm -f /usr/bin/arduinoide2;
-        sudo /usr/bin/wget -O /var/tmp/arduinoide2.zip https://boxabalar.edu.xunta.gal/index.php/s/aDC9ffcixtwXb9Z/download/arduinoide2.zip;
-        sudo unzip -o /var/tmp/arduinoide2.zip -d /opt;
-        sudo chmod 755 -R /opt/arduinoide2;
-        sudo ln -s /opt/arduinoide2/arduino-ide_2.3.7_Linux_64bit.AppImage /usr/bin/arduinoide2;
-        sudo cp -f /opt/arduinoide2/arduinoide2.desktop /usr/share/applications;
-        sudo rm -f /var/tmp/*.zip;	
-fi
-
-#ACTUALIZAR GANTTPROJECT
-VERSION_GANTTPROJECT=$(dpkg-query --showformat='${Version}' --show ganttproject);
-case $VERSION_GANTTPROJECT in
-    3.3.3316-1) ;;
-    *) sudo rm -f /var/tmp/*.deb;
-        sudo /usr/bin/wget -O /var/tmp/ganttproject_3.3.3316-1_all.deb https://boxabalar.edu.xunta.gal/index.php/s/ADeRPYLfHR96rmZ/download/ganttproject_3.3.3316-1_all.deb;
-        sudo gdebi --non-interactive /var/tmp/*.deb;
-        sudo rm -f /var/tmp/*.deb;;
-esac
-sudo sed -i '/OnlyShowIn/d' /usr/share/applications/ganttproject.desktop;
-
-#ACTUALIZAR BALENA-ETCHER
-
-
-#ACTUALIZAR AFIRMA
-VERSION_AUTOFIRMA=$(dpkg-query --showformat='${Version}' --show autofirma);
-case $VERSION_AUTOFIRMA in
-    1.9.0) ;;
-    *) sudo rm -f /var/tmp/*.deb;
-        sudo /usr/bin/wget -O /var/tmp/autofirma_1_9.deb https://boxabalar.edu.xunta.gal/index.php/s/e6yeJ6B69nWNMqy/download/autofirma_1_9.deb;
-        sudo gdebi --non-interactive /var/tmp/*.deb;
-        sudo rm -f /var/tmp/*.deb;;
-esac
-
-#INSTALACIÓN RELATRAN
-if [ ! -d /opt/relatran ];
- then
-    sudo rm -f /var/tmp/*.zip;
-    sudo rm -rf /opt/relatran;
-    sudo rm -f /usr/share/applications/relatran.desktop;
-    sudo rm -f /usr/bin/relatran;
-    sudo /usr/bin/wget -O /var/tmp/relatran.zip https://boxabalar.edu.xunta.gal/index.php/s/inx69j5f84zDwZ3/download/relatran.zip;
-    sudo unzip -o /var/tmp/relatran.zip -d /opt;
-    sudo chmod 755 -R /opt/relatran;
-    sudo ln -s /opt/relatran/relatran /usr/bin/relatran;
-    sudo cp -f /opt/relatran/relatran.desktop /usr/share/applications;
-    sudo rm -f /var/tmp/*.zip;
-fi
-
-#ACTUALIZAR PSEINT
-if [ ! -f /opt/pseint/version ] || [ `egrep -c '20250314' /opt/pseint/version` != '1' ];
-    then
-        sudo rm -rf /opt/pseint;
-        sudo rm -f *.tgz;
-        sudo /usr/bin/wget -O /var/tmp/pseint-l64-20250314.tgz https://boxabalar.edu.xunta.gal/index.php/s/orwS5eXW4tJjPZr/download/pseint-l64-20250314.tgz;
-        sudo tar -xzvf /var/tmp/pseint-l64-20250314.tgz -C /opt;
-        sudo rm -f *.tgz;
-fi
-
 #ACTUALIZAR AVIDEMUX
 if [ ! -f /var/lib/flatpak/app/org.avidemux.Avidemux/current/active/export/share/applications/org.avidemux.Avidemux.desktop ];
     then
@@ -449,12 +450,7 @@ if [ ! -f /var/lib/flatpak/app/org.avidemux.Avidemux/current/active/export/share
         sudo flatpak install --system -y flathub org.avidemux.Avidemux;
 fi
 
-#AXUSTE DA SWAPPINESS
-cantidade_ram=`cat /proc/sys/vm/swappiness`;
-case $cantidade_ram in
-10) ;;
-*) sudo sed -i '/vm.swappiness=/ d' /etc/sysctl.conf; echo "vm.swappiness=10" | sudo tee -a /etc/sysctl.conf; sudo sed -i '/vm.vfs_cache_pressure=/ d' /etc/sysctl.conf; echo "vm.vfs_cache_pressure=50" | sudo tee -a /etc/sysctl.conf;;
-esac
+
 
 #INSTALACIÓN DO FLUIDSIM
 if [ ! -f /opt/fluidsim/fluidsim ];
