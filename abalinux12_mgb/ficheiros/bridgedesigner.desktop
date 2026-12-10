@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Bridge Designer Online
+Comment=ASCE Bridge Designer, Cloud Edition
+Exec=xdg-open https://app.asce.org/bridge-designer/app/
+Icon=/opt/bridgedesigner/wpbdc_icon
+Terminal=false
+Categories=Education;
+StartupNotify=true
+

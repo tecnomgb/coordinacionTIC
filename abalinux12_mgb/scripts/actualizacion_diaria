@@ -259,7 +259,20 @@ sudo apt-get update;
 sudo apt-get install -y gparted ktechlab logisim gnome-chess simplescreenrecorder blender scribus cheese quadrapassel ssh font-manager meshlab tmux grub-customizer hardinfo synaptic solaar;
 
 #PAQUETES A DESINSTALAR
-sudo apt-get purge -y ventoy-abalar lumi codium edebeonplusoffline-client tuxpaint-stamps-default echidnalink-abalar anki evaoffline lepton-* aulaplaneta-offline ardora-abalar gcompris-* s4a-abalar ventoy-abalar visualino ktuberling vokoscreen-ng gaupol ardora-abalar edilim-abalar;
+sudo apt-get purge -y ventoy-abalar lumi codium edebeonplusoffline-client tuxpaint-stamps-default echidnalink-abalar anki evaoffline lepton-* aulaplaneta-offline ardora-abalar gcompris-* s4a-abalar ventoy-abalar visualino ktuberling vokoscreen-ng gaupol ardora-abalar edilim-abalar slic3r cura;
+sudo apt autoremove -y;
+
+#ACTUALIZAR PSEINT
+if [ ! -f /opt/pseint/version ] || [ `egrep -c '20250314' /opt/pseint/version` != '1' ];
+    then
+        sudo rm -rf /opt/pseint;
+        sudo rm -f *.tgz;
+        sudo /usr/bin/wget -O /var/tmp/pseint-l64-20250314.tgz https://altushost-bul.dl.sourceforge.net/project/pseint/20250314/pseint-l64-20250314.tgz;
+        sudo tar -xzvf /var/tmp/pseint-l64-20250314.tgz -C /opt;
+        sudo rm -f *.tgz;
+fi
+
+
 
 
 
@@ -269,31 +282,24 @@ exit 0
 
 
 #crear lanzador para bridge designer
+if [ ! -d /opt/bridgedesigner ];
+    then
+        sudo mkdir /opt/bridgedesigner;
+        sudo curl -L -o /var/tmp/wpbdc_icon "https://a.fsdn.com/allura/p/wpbdc/icon?1782918061";
+        sudo mv -f /var/tmp/wpbdc_icon /opt/bridgedesigner/wpbdc_icon;
+        sudo cp -f /opt/github/abalinux12_mgb/ficheiros/bridgedesigner.desktop /opt/bridgedesigner/bridgedesigner.desktop;
+        sudo cp -f /opt/github/abalinux12_mgb/ficheiros/bridgedesigner.desktop /usr/share/applications/bridgedesigner.desktop;
+fi
+        
+
+
 
 
 #ACTUALIZACIÓN DE PAQUETES E LIMPEZA
 sudo dpkg --add-architecture i386 && apt-get update && apt-get install -y wine32; #PENDENTE
 
-#COMPROBAR SE É NECESARIO BORRAR O QUE VAI A CONTINUACIÓN
-sudo rm -rf /opt/ardora64;
-sudo rm -f /usr/share/applications/ardora.desktop;
-sudo rm -rf /opt/gcompris*;
-sudo rm -f /usr/share/applications/gcompris.desktop;
-sudo rm -rf /opt/Lumi;
-sudo rm -f /usr/share/applications/lumi.desktop;
-sudo rm -f /opt/openboard/mgb.zip;
-sudo rm -rf /opt/ventoy;
-sudo rm -f /usr/share/applications/ventoy.desktop;
 
-#ACTUALIZAR PSEINT
-if [ ! -f /opt/pseint/version ] || [ `egrep -c '20250314' /opt/pseint/version` != '1' ];
-    then
-        sudo rm -rf /opt/pseint;
-        sudo rm -f *.tgz;
-        sudo /usr/bin/wget -O /var/tmp/pseint-l64-20250314.tgz https://boxabalar.edu.xunta.gal/index.php/s/orwS5eXW4tJjPZr/download/pseint-l64-20250314.tgz;
-        sudo tar -xzvf /var/tmp/pseint-l64-20250314.tgz -C /opt;
-        sudo rm -f *.tgz;
-fi
+
 
 #ARRANXAR MENÚ APLICACIÓNS
 #Corrixir nome de Pizarra Dixital e engadir Impresión 3D
@@ -335,6 +341,10 @@ fi
 
 #####PAQUETES .APPIMAGE########
 ###############################
+#INSTALADOR AUDACITY
+sudo apt purge -y audacity-abalar;
+
+
 #INSTALADOR CREALITY PRINT
 if [ ! -f /opt/crealityprint/CrealityPrint_Ubuntu2004-V6.3.0.3420-x86_64-Release.AppImage ];
 	then
@@ -366,13 +376,17 @@ if [ ! -f /opt/arduinoide2/arduino-ide_2.3.7_Linux_64bit.AppImage ];
         sudo rm -f /var/tmp/*.zip;	
 fi
 
-#INSTALADOR AUDACITY
+
 
 
 
 
 #####PAQUETES .DEB########
 ##########################
+
+
+#ACTUALIZAR EXELEARNING
+
 
 #ACTUALIZAR GANTTPROJECT
 VERSION_GANTTPROJECT=$(dpkg-query --showformat='${Version}' --show ganttproject);
