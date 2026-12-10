@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Audacity (AppImage)
+Comment=Editor de audio multipista
+Exec=/home/TU_USUARIO/Aplicaciones/audacity.AppImage %F
+Type=Application
+Categories=AudioVideo;Audio;
+MimeType=application/x-audacity-project;application/x-audacity-project+sqlite3;
+Terminal=false
