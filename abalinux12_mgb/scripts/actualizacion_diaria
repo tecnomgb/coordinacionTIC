@@ -38,6 +38,79 @@ case $cantidade_ram in
 *) sudo sed -i '/vm.swappiness=/ d' /etc/sysctl.conf; echo "vm.swappiness=10" | sudo tee -a /etc/sysctl.conf; sudo sed -i '/vm.vfs_cache_pressure=/ d' /etc/sysctl.conf; echo "vm.vfs_cache_pressure=50" | sudo tee -a /etc/sysctl.conf;;
 esac
 
+#DETECTAR SE O DISCO DURO RAÍZ É SSD OU EMMC E ESTABLECER UN TRIM NEL EN TAL CASO
+ROOT_PARTITION=$(df -P / | awk 'NR==2 {print $1}')
+# Usamos 'echo' e 'sed' para extraer o nome do disco base (sda, mmcblk0, nvme0n1)
+if echo "$ROOT_PARTITION" | grep -q '/dev/mmcblk'; then
+    # Se é eMMC, o nome do disco é 'mmcblk0' (eliminamos 'p1' ou o que sexa)
+    PRIMARY_DISK=$(echo "$ROOT_PARTITION" | sed 's/[0-9]*$//' | sed 's/\/dev\///')
+elif echo "$ROOT_PARTITION" | grep -q '/dev/nvme'; then
+    # Se é NVMe, o nome do disco é 'nvme0n1' (eliminamos 'p1' ou o que sexa)
+    PRIMARY_DISK=$(echo "$ROOT_PARTITION" | sed 's/p[0-9]*$//' | sed 's/\/dev\///')
+else
+    # Para discos tradicionais (sda, sdb), o nome é 'sda' (eliminamos '1', '2', etc.)
+    PRIMARY_DISK=$(echo "$ROOT_PARTITION" | sed 's/[0-9]*$//' | sed 's/\/dev\///')
+fi
+# 2. Executar blkid e gardar a saída para a comprobación (non se usa neste script, pero mantense por consistencia)
+sudo blkid > /tmp/particions
+# 3. Lóxica de identificación e configuración do TRIM
+# Comprobación A: É eMMC? (O nome do disco contén 'mmcblk')
+# Usamos 'echo' e 'grep -q' (quiet) para emular o [[ ... == *patrón* ]] de Bash
+if echo "$PRIMARY_DISK" | grep -q 'mmcblk';
+then
+    echo "O disco SSD é tipo eMMC ($PRIMARY_DISK)";
+    # Procedemos directamente á configuración do TRIM (Bloque D)
+    # Bloque D: Configuración do TRIM
+    # Usamos 'grep -c' en lugar de 'egrep -c'
+    if [ -f /etc/systemd/system/fstrim.timer.d/override.conf ] && [ "$(grep -c 'daily' /etc/systemd/system/fstrim.timer.d/override.conf)" = '1' ];
+        then
+            echo "Disco SSD con TRIM xa programado diariamente";
+        else
+            sudo mkdir -p /etc/systemd/system/fstrim.timer.d;
+            sudo rm -f /etc/systemd/system/fstrim.timer.d/override.conf;
+            sudo touch /etc/systemd/system/fstrim.timer.d/override.conf;
+            
+            # NOTA: En SH non podemos usar múltiples 'echo' nunha liña con 'tee'.
+            # Usamos un bloque de código para facelo máis limpo.
+            (
+                echo "[Timer]"
+                echo "OnCalendar="
+                echo "OnCalendar=daily"
+            ) | sudo tee /etc/systemd/system/fstrim.timer.d/override.conf;
+            
+            sudo chmod 755 /etc/systemd/system/fstrim.timer.d/override.conf;
+            echo "Configuración de TRIM diario aplicada."
+    fi
+else
+    # Non é eMMC. Comprobación B: É HDD ou SSD tradicional/NVMe?
+    # Comprobamos se o disco é rotacional usando o nome do disco atopado
+    if [ "$(cat "/sys/block/$PRIMARY_DISK/queue/rotational")" = '1' ];
+        then
+            echo "O disco duro principal é tipo HDD ($PRIMARY_DISK)";
+        else
+            # É un SSD estándar ou NVMe
+            
+            # Bloque D: Configuración do TRIM
+            if [ -f /etc/systemd/system/fstrim.timer.d/override.conf ] && [ "$(grep -c 'daily' /etc/systemd/system/fstrim.timer.d/override.conf)" = '1' ];
+                then
+                    echo "Disco SSD con TRIM xa programado diariamente";
+                else
+                    sudo mkdir -p /etc/systemd/system/fstrim.timer.d;
+                    sudo rm -f /etc/systemd/system/fstrim.timer.d/override.conf;
+                    sudo touch /etc/systemd/system/fstrim.timer.d/override.conf;
+                    
+                    (
+                        echo "[Timer]"
+                        echo "OnCalendar="
+                        echo "OnCalendar=daily"
+                    ) | sudo tee /etc/systemd/system/fstrim.timer.d/override.conf;
+                    
+                    sudo chmod 755 /etc/systemd/system/fstrim.timer.d/override.conf;
+                    echo "Configuración de TRIM diario aplicada."
+            fi
+    fi
+fi
+
 #BLOQUEO DE PÁXINAS WEB
 if [ `egrep -c 'info' /etc/hostname` = '1' ] && [ `egrep -c 'profe' /etc/hostname` = '0' ] || [ `egrep -c 'biblio' /etc/hostname` = '1' ] || [ `egrep -c 'portatil-tecno' /etc/hostname` = '1' ] || [ `egrep -c 'portatil-apoio' /etc/hostname` = '1' ];
     then
@@ -201,9 +274,6 @@ exit 0
 #ACTUALIZACIÓN DE PAQUETES E LIMPEZA
 sudo dpkg --add-architecture i386 && apt-get update && apt-get install -y wine32; #PENDENTE
 
-
-
-
 #COMPROBAR SE É NECESARIO BORRAR O QUE VAI A CONTINUACIÓN
 sudo rm -rf /opt/ardora64;
 sudo rm -f /usr/share/applications/ardora.desktop;
@@ -215,13 +285,15 @@ sudo rm -f /opt/openboard/mgb.zip;
 sudo rm -rf /opt/ventoy;
 sudo rm -f /usr/share/applications/ventoy.desktop;
 
-
-
-
-
-#ACTUALIZAR AUDACITY
-#valorar actualizar mediante flatpak ou deixar a versión do repositorio abalar
-
+#ACTUALIZAR PSEINT
+if [ ! -f /opt/pseint/version ] || [ `egrep -c '20250314' /opt/pseint/version` != '1' ];
+    then
+        sudo rm -rf /opt/pseint;
+        sudo rm -f *.tgz;
+        sudo /usr/bin/wget -O /var/tmp/pseint-l64-20250314.tgz https://boxabalar.edu.xunta.gal/index.php/s/orwS5eXW4tJjPZr/download/pseint-l64-20250314.tgz;
+        sudo tar -xzvf /var/tmp/pseint-l64-20250314.tgz -C /opt;
+        sudo rm -f *.tgz;
+fi
 
 #ARRANXAR MENÚ APLICACIÓNS
 #Corrixir nome de Pizarra Dixital e engadir Impresión 3D
@@ -259,15 +331,10 @@ fi
 
 
 
-if [ `egrep -c '# pt_PT.UTF-8' /etc/locale.gen` = '1' ];
-	then
-	    sudo sed -i '/ru_UA.UTF-8/s/^/# /' /etc/locale.gen;
-	    sudo sed -i '/uk_UA.UTF-8/s/^/# /' /etc/locale.gen;
-	    sudo sed -i '/en_GB.UTF-8/s/^# //' /etc/locale.gen;
-	    sudo sed -i '/pt_PT.UTF-8/s/^# //' /etc/locale.gen;
-	    sudo locale-gen;
-fi
 
+
+#####PAQUETES .APPIMAGE########
+###############################
 #INSTALADOR CREALITY PRINT
 if [ ! -f /opt/crealityprint/CrealityPrint_Ubuntu2004-V6.3.0.3420-x86_64-Release.AppImage ];
 	then
@@ -299,8 +366,13 @@ if [ ! -f /opt/arduinoide2/arduino-ide_2.3.7_Linux_64bit.AppImage ];
         sudo rm -f /var/tmp/*.zip;	
 fi
 
+#INSTALADOR AUDACITY
+
+
+
+
 #####PAQUETES .DEB########
-#############################
+##########################
 
 #ACTUALIZAR GANTTPROJECT
 VERSION_GANTTPROJECT=$(dpkg-query --showformat='${Version}' --show ganttproject);
@@ -329,30 +401,9 @@ case $VERSION_AUTOFIRMA in
         sudo rm -f /var/tmp/*.deb;;
 esac
 
-#INSTALACIÓN RELATRAN
-if [ ! -d /opt/relatran ];
- then
-    sudo rm -f /var/tmp/*.zip;
-    sudo rm -rf /opt/relatran;
-    sudo rm -f /usr/share/applications/relatran.desktop;
-    sudo rm -f /usr/bin/relatran;
-    sudo /usr/bin/wget -O /var/tmp/relatran.zip https://boxabalar.edu.xunta.gal/index.php/s/inx69j5f84zDwZ3/download/relatran.zip;
-    sudo unzip -o /var/tmp/relatran.zip -d /opt;
-    sudo chmod 755 -R /opt/relatran;
-    sudo ln -s /opt/relatran/relatran /usr/bin/relatran;
-    sudo cp -f /opt/relatran/relatran.desktop /usr/share/applications;
-    sudo rm -f /var/tmp/*.zip;
-fi
 
-#ACTUALIZAR PSEINT
-if [ ! -f /opt/pseint/version ] || [ `egrep -c '20250314' /opt/pseint/version` != '1' ];
-    then
-        sudo rm -rf /opt/pseint;
-        sudo rm -f *.tgz;
-        sudo /usr/bin/wget -O /var/tmp/pseint-l64-20250314.tgz https://boxabalar.edu.xunta.gal/index.php/s/orwS5eXW4tJjPZr/download/pseint-l64-20250314.tgz;
-        sudo tar -xzvf /var/tmp/pseint-l64-20250314.tgz -C /opt;
-        sudo rm -f *.tgz;
-fi
+
+
 
 
 #####PAQUETES FLATPAK########
@@ -439,6 +490,16 @@ if [ `egrep -c '3DGraphics' /var/lib/flatpak/app/com.prusa3d.PrusaSlicer/current
 		sudo sed -i 's/3DGraphics/Impresión 3D/g' /var/lib/flatpak/app/com.prusa3d.PrusaSlicer/current/active/export/share/applications/com.prusa3d.PrusaSlicer.GCodeViewer.desktop;
 fi
 
+
+if [ `egrep -c '# pt_PT.UTF-8' /etc/locale.gen` = '1' ];
+	then
+	    sudo sed -i '/ru_UA.UTF-8/s/^/# /' /etc/locale.gen;
+	    sudo sed -i '/uk_UA.UTF-8/s/^/# /' /etc/locale.gen;
+	    sudo sed -i '/en_GB.UTF-8/s/^# //' /etc/locale.gen;
+	    sudo sed -i '/pt_PT.UTF-8/s/^# //' /etc/locale.gen;
+	    sudo locale-gen;
+fi
+
 #ACTUALIZAR AVIDEMUX
 if [ ! -f /var/lib/flatpak/app/org.avidemux.Avidemux/current/active/export/share/applications/org.avidemux.Avidemux.desktop ];
     then
@@ -482,140 +543,24 @@ if [ ! -f /opt/crotech/crotech ];
     sudo rm -f /var/tmp/*.zip;
 fi
 
-
-
-#SCRIPT PARA A PREINSTALACIÓN DE EPOPTES NOS EQUIPOS DE ALUMNOS DE AULAS INFO
-if [ `egrep -c 'info' /etc/hostname` = '1' ] && [ `egrep -c 'profe' /etc/hostname` = '0' ];
-    then
-        sudo apt-get install -y epoptes-client;
-        #COMPROBACIÓN DE INFO1
-        if [ `egrep -c 'info1' /etc/hostname` = '1' ];
-            then
-                ping -q -c2 10.55.96.100 > /dev/null;
-                if [ $? -eq 0 ] && [ `egrep -c '10.55.96.100' /etc/hosts` = '0' ];
-                    then
-                        sudo sed -i '$a\10.55.96.100	server' /etc/hosts;
-                        sudo epoptes-client -c;
-                fi
-		fi
-		#COMPROBACIÓN DE INFO2
-		if [ `egrep -c 'info2' /etc/hostname` = '1' ];
-           then
-               ping -q -c2 10.55.96.140 > /dev/null;
-               if [ $? -eq 0 ] && [ `egrep -c '10.55.96.140' /etc/hosts` = '0' ];
-                   then
-                       sudo sed -i '$a\10.55.96.140	server' /etc/hosts;
-                       sudo epoptes-client -c;
-               fi
-        fi
-        #COMPROBACIÓN DE INFO3
-		if [ `egrep -c 'info3' /etc/hostname` = '1' ];
-           then
-               ping -q -c2 10.55.96.180 > /dev/null;
-               if [ $? -eq 0 ] && [ `egrep -c '10.55.96.180' /etc/hosts` = '0' ];
-                   then
-                       sudo sed -i '$a\10.55.96.180	server' /etc/hosts;
-                       sudo epoptes-client -c;
-               fi
-		fi
-	else
-		if [ "$IES" = "MGB" ] && [ `egrep -c 'profe' /etc/hostname` = '0' ];
-			then
-				sudo apt-get purge -y epoptes-client;
-		fi
+#INSTALACIÓN RELATRAN
+if [ ! -d /opt/relatran ];
+ then
+    sudo rm -f /var/tmp/*.zip;
+    sudo rm -rf /opt/relatran;
+    sudo rm -f /usr/share/applications/relatran.desktop;
+    sudo rm -f /usr/bin/relatran;
+    sudo /usr/bin/wget -O /var/tmp/relatran.zip https://boxabalar.edu.xunta.gal/index.php/s/inx69j5f84zDwZ3/download/relatran.zip;
+    sudo unzip -o /var/tmp/relatran.zip -d /opt;
+    sudo chmod 755 -R /opt/relatran;
+    sudo ln -s /opt/relatran/relatran /usr/bin/relatran;
+    sudo cp -f /opt/relatran/relatran.desktop /usr/share/applications;
+    sudo rm -f /var/tmp/*.zip;
 fi
 
-#INSTALACIÓN DE VIRTUALBOX EN INFO3
-if [ `egrep -c 'info3' /etc/hostname` = '1' ] && [ ! -d /usr/share/virtualbox ];
-    then
-        sudo rm -f /var/tmp/*.deb;
-        sudo /usr/bin/wget -O /var/tmp/virtualbox-7.2_7.2.2-170484~Debian~bullseye_amd64.deb https://boxabalar.edu.xunta.gal/index.php/s/amwBeMoSbsz4Xti/download/virtualbox-7.2_7.2.2-170484~Debian~bullseye_amd64.deb;
-        sudo gdebi --non-interactive /var/tmp/*.deb;
-        sudo rm -f /var/tmp/*.deb;       
-fi
 
-#DETECTAR SE O DISCO DURO RAÍZ É SSD OU EMMC E ESTABLECER UN TRIM NEL EN TAL CASO
-ROOT_PARTITION=$(df -P / | awk 'NR==2 {print $1}')
-# Usamos 'echo' e 'sed' para extraer o nome do disco base (sda, mmcblk0, nvme0n1)
-if echo "$ROOT_PARTITION" | grep -q '/dev/mmcblk'; then
-    # Se é eMMC, o nome do disco é 'mmcblk0' (eliminamos 'p1' ou o que sexa)
-    PRIMARY_DISK=$(echo "$ROOT_PARTITION" | sed 's/[0-9]*$//' | sed 's/\/dev\///')
-elif echo "$ROOT_PARTITION" | grep -q '/dev/nvme'; then
-    # Se é NVMe, o nome do disco é 'nvme0n1' (eliminamos 'p1' ou o que sexa)
-    PRIMARY_DISK=$(echo "$ROOT_PARTITION" | sed 's/p[0-9]*$//' | sed 's/\/dev\///')
-else
-    # Para discos tradicionais (sda, sdb), o nome é 'sda' (eliminamos '1', '2', etc.)
-    PRIMARY_DISK=$(echo "$ROOT_PARTITION" | sed 's/[0-9]*$//' | sed 's/\/dev\///')
-fi
-# 2. Executar blkid e gardar a saída para a comprobación (non se usa neste script, pero mantense por consistencia)
-sudo blkid > /tmp/particions
-# 3. Lóxica de identificación e configuración do TRIM
-# Comprobación A: É eMMC? (O nome do disco contén 'mmcblk')
-# Usamos 'echo' e 'grep -q' (quiet) para emular o [[ ... == *patrón* ]] de Bash
-if echo "$PRIMARY_DISK" | grep -q 'mmcblk';
-then
-    echo "O disco SSD é tipo eMMC ($PRIMARY_DISK)";
-    # Procedemos directamente á configuración do TRIM (Bloque D)
-    # Bloque D: Configuración do TRIM
-    # Usamos 'grep -c' en lugar de 'egrep -c'
-    if [ -f /etc/systemd/system/fstrim.timer.d/override.conf ] && [ "$(grep -c 'daily' /etc/systemd/system/fstrim.timer.d/override.conf)" = '1' ];
-        then
-            echo "Disco SSD con TRIM xa programado diariamente";
-        else
-            sudo mkdir -p /etc/systemd/system/fstrim.timer.d;
-            sudo rm -f /etc/systemd/system/fstrim.timer.d/override.conf;
-            sudo touch /etc/systemd/system/fstrim.timer.d/override.conf;
-            
-            # NOTA: En SH non podemos usar múltiples 'echo' nunha liña con 'tee'.
-            # Usamos un bloque de código para facelo máis limpo.
-            (
-                echo "[Timer]"
-                echo "OnCalendar="
-                echo "OnCalendar=daily"
-            ) | sudo tee /etc/systemd/system/fstrim.timer.d/override.conf;
-            
-            sudo chmod 755 /etc/systemd/system/fstrim.timer.d/override.conf;
-            echo "Configuración de TRIM diario aplicada."
-    fi
-else
-    # Non é eMMC. Comprobación B: É HDD ou SSD tradicional/NVMe?
-    # Comprobamos se o disco é rotacional usando o nome do disco atopado
-    if [ "$(cat "/sys/block/$PRIMARY_DISK/queue/rotational")" = '1' ];
-        then
-            echo "O disco duro principal é tipo HDD ($PRIMARY_DISK)";
-        else
-            # É un SSD estándar ou NVMe
-            
-            # Bloque D: Configuración do TRIM
-            if [ -f /etc/systemd/system/fstrim.timer.d/override.conf ] && [ "$(grep -c 'daily' /etc/systemd/system/fstrim.timer.d/override.conf)" = '1' ];
-                then
-                    echo "Disco SSD con TRIM xa programado diariamente";
-                else
-                    sudo mkdir -p /etc/systemd/system/fstrim.timer.d;
-                    sudo rm -f /etc/systemd/system/fstrim.timer.d/override.conf;
-                    sudo touch /etc/systemd/system/fstrim.timer.d/override.conf;
-                    
-                    (
-                        echo "[Timer]"
-                        echo "OnCalendar="
-                        echo "OnCalendar=daily"
-                    ) | sudo tee /etc/systemd/system/fstrim.timer.d/override.conf;
-                    
-                    sudo chmod 755 /etc/systemd/system/fstrim.timer.d/override.conf;
-                    echo "Configuración de TRIM diario aplicada."
-            fi
-    fi
-fi
 
-#ACTUALIZACION SCRIPT ACTUALIZAR
-if [ `egrep -c 'BOXABALAR' /usr/bin/actualizar` = '0' ] || [ `egrep -c '#ver20251121' /usr/bin/actualizar` = '0' ] || [ ! -f /usr/bin/actualizar ];
-    then
-        sudo rm -f /var/tmp/actuali*;
-        sudo /usr/bin/wget -O /var/tmp/actualizar https://boxabalar.edu.xunta.gal/index.php/s/4Jjobka8t7J37g7/download/actualizar;
-        sudo chmod 755 /var/tmp/actualizar;
-        sudo mv -f /var/tmp/actualizar /usr/bin/actualizar;
-        sudo rm -f /var/tmp/actuali*;
-fi
+
 
 #INSTALACIÓN DE NOVAS FONTES TIPOGRÁFICAS
 #
