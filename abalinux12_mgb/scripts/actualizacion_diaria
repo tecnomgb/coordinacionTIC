@@ -303,6 +303,15 @@ sudo dpkg --add-architecture i386 && apt-get update && apt-get install -y wine32
 
 
 #ARRANXAR MENÚ APLICACIÓNS
+#Corrixir a tradución do menú de Electrónica
+sudo apt remove extra-xdg-menus;
+#Engadir Electronics.directory a /usr/share/desktop-directories
+#Engadir kf5-pizarra.directory a /usr/share/desktop-directories
+#Engadir 3dprinting.directory a /usr/share/desktop-directories
+#Engadir kf5-applications.menu a /etc/xdg/menus
+sudo chown root:root /etc/xdg/menus/kf5-applications.menu
+sudo chmod 644 /etc/xdg/menus/kf5-applications.menu
+
 #Corrixir nome de Pizarra Dixital e engadir Impresión 3D
 if [ ! -f /usr/share/icons/Tango/16x16/categories/encerado-dixital.png ];
 	then
