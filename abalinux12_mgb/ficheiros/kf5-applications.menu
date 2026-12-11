@@ -26,6 +26,22 @@
 			<Category>Pizarra Dixital</Category>
 		</Include>
 	</Menu>
+<!-- Engadida a categoria de Electrónica -->
+	 <Menu>
+		<Name>Pizarra Dixital</Name>
+		<Directory>kf5-pizarra.directory</Directory>
+		<Include>
+			<Category>Pizarra Dixital</Category>
+		</Include>
+	</Menu>
+<!-- Engadida a categoria de Impresión 3D -->
+	 <Menu>
+		<Name>Pizarra Dixital</Name>
+		<Directory>kf5-pizarra.directory</Directory>
+		<Include>
+			<Category>Pizarra Dixital</Category>
+		</Include>
+	</Menu>
 	<Menu>
 		<Name>Applications</Name>
 		<Directory>kf5-unknown.directory</Directory>
