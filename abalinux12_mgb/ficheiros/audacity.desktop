@@ -4,6 +4,6 @@ Comment=Editor de audio multipista
 Exec=/usr/bin/audacity %F
 Type=Application
 Categories=AudioVideo;Audio;
-MimeType=application/x-audacity-project;application/x-audacity-project+sqlite3;
+MimeType=application/x-audacity-aup4;
 Terminal=false
 Icon=/opt/audacity/audacity.png

@@ -282,121 +282,20 @@ if [ ! -d /opt/bridgedesigner ];
         sudo cp -f /opt/github/abalinux12_mgb/ficheiros/bridgedesigner.desktop /usr/share/applications/bridgedesigner.desktop;
 fi
 
-
-
+#####PAQUETES FLATPAK########
+#############################
+#ACTUALIZAR AUDACITY
+if [ ! -f /var/lib/flatpak/app/org.audacityteam.Audacity/current/active/export/share/applications/org.audacityteam.Audacity.desktop ];
+	then
+	    sudo apt purge -y audacity-abalar;
+		sudo apt-get install -y flatpak;
+		sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo;
+		sudo flatpak install --system -y flatpak install flathub org.audacityteam.Audacity;
+fi
 
 
 exit 0
 
-
-
-#####PAQUETES .APPIMAGE########
-###############################
-#INSTALADOR AUDACITY
-ver_audacity=audacity-linux-4.0.2-x86_64.AppImage;
-link_audacity=https://github.com/audacity/audacity/releases/download/Audacity-4.0.2/audacity-linux-4.0.2-x86_64.AppImage;
-if [ ! -f /opt/audacity/$ver_audacity ];
-	then
-        sudo apt purge -y audacity-abalar;
-        sudo rm -rf /opt/audacity;
-        sudo rm -f /usr/bin/audacity;
-        sudo mkdir /opt/audacity;
-        sudo /usr/bin/wget -O /opt/audacity/$ver_audacity $link_audacity;
-        sudo /usr/bin/wget -O /opt/audacity/audacity.png https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Audacity_4_App_Icon.svg/250px-Audacity_4_App_Icon.svg.png?download;
-        sudo chmod 755 -R /opt/audacity;
-        sudo cp -f /opt/github/abalinux12_mgb/ficheiros/audacity.desktop /usr/share/applications;
-        sudo ln -sf /opt/audacity/$ver_audacity /usr/bin/audacity;
-fi
-
-
-
-
-#INSTALADOR CREALITY PRINT
-if [ ! -f /opt/crealityprint/CrealityPrint_Ubuntu2004-V6.3.0.3420-x86_64-Release.AppImage ];
-	then
-        sudo rm -f /var/tmp/*.zip;
-        sudo rm -rf /opt/crealityprint;
-        sudo rm -f /usr/share/applications/crealityprint.desktop;
-        sudo rm -f /usr/bin/crealityprint;
-        sudo /usr/bin/wget -O /var/tmp/crealityprint.zip https://boxabalar.edu.xunta.gal/index.php/s/dmcgiCXwXgGWLJH/download/crealityprint.zip;
-        sudo unzip -o /var/tmp/crealityprint.zip -d /opt;
-        sudo chmod 755 -R /opt/crealityprint;
-        sudo ln -s /opt/crealityprint/CrealityPrint_Ubuntu2004-V6.3.0.3420-x86_64-Release.AppImage /usr/bin/crealityprint;
-        sudo cp -f /opt/crealityprint/crealityprint.desktop /usr/share/applications;
-        sudo rm -f /var/tmp/*.zip;
-        sudo locale-gen;
-fi
-
-#INSTALADOR DO ARDUINO IDE2
-if [ ! -f /opt/arduinoide2/arduino-ide_2.3.7_Linux_64bit.AppImage ];
-	then
-        sudo rm -f /var/tmp/*.zip;
-        sudo rm -rf /opt/arduinoide2;
-        sudo rm -f /usr/share/applications/arduinoide2.desktop;
-        sudo rm -f /usr/bin/arduinoide2;
-        sudo /usr/bin/wget -O /var/tmp/arduinoide2.zip https://boxabalar.edu.xunta.gal/index.php/s/aDC9ffcixtwXb9Z/download/arduinoide2.zip;
-        sudo unzip -o /var/tmp/arduinoide2.zip -d /opt;
-        sudo chmod 755 -R /opt/arduinoide2;
-        sudo ln -s /opt/arduinoide2/arduino-ide_2.3.7_Linux_64bit.AppImage /usr/bin/arduinoide2;
-        sudo cp -f /opt/arduinoide2/arduinoide2.desktop /usr/share/applications;
-        sudo rm -f /var/tmp/*.zip;	
-fi
-
-
-
-
-
-
-#####PAQUETES .DEB########
-##########################
-#ACTUALIZAR OPENBOARD
-VERSION_OPENBOARD=$(dpkg-query --showformat='${Version}' --show openboard);
-if ! $VERSION_OPENBOARD
-case $VERSION_OPENBOARD in
-    3.3.3316-1) ;;
-    *) sudo rm -f /var/tmp/*.deb;
-        sudo /usr/bin/wget -O /var/tmp/ganttproject_3.3.3316-1_all.deb https://github.com/OpenBoard-org/OpenBoard/releases/download/v1.7.7/openboard_debian_12_1.7.7_amd64.deb;
-        sudo gdebi --non-interactive /var/tmp/*.deb;
-        sudo rm -f /var/tmp/*.deb;;
-esac
-#ACTUALIZAR EXELEARNING
-#Ollo, comprobar que non estea xa en sources.list
-
-
-#ACTUALIZAR GANTTPROJECT
-VERSION_GANTTPROJECT=$(dpkg-query --showformat='${Version}' --show ganttproject);
-case $VERSION_GANTTPROJECT in
-    3.3.3316-1) ;;
-    *) sudo rm -f /var/tmp/*.deb;
-        sudo /usr/bin/wget -O /var/tmp/ganttproject_3.3.3316-1_all.deb https://boxabalar.edu.xunta.gal/index.php/s/ADeRPYLfHR96rmZ/download/ganttproject_3.3.3316-1_all.deb;
-        sudo gdebi --non-interactive /var/tmp/*.deb;
-        sudo rm -f /var/tmp/*.deb;;
-esac
-sudo sed -i '/OnlyShowIn/d' /usr/share/applications/ganttproject.desktop;
-
-#ACTUALIZAR BALENA-ETCHER
-#instalar a partir do seu .deb
-
-#ACTUALIZAR PROCESSING
-#instalar a partir do seu .deb
-
-#ACTUALIZAR AFIRMA
-VERSION_AUTOFIRMA=$(dpkg-query --showformat='${Version}' --show autofirma);
-case $VERSION_AUTOFIRMA in
-    1.9.0) ;;
-    *) sudo rm -f /var/tmp/*.deb;
-        sudo /usr/bin/wget -O /var/tmp/autofirma_1_9.deb https://boxabalar.edu.xunta.gal/index.php/s/e6yeJ6B69nWNMqy/download/autofirma_1_9.deb;
-        sudo gdebi --non-interactive /var/tmp/*.deb;
-        sudo rm -f /var/tmp/*.deb;;
-esac
-
-
-
-
-
-
-#####PAQUETES FLATPAK########
-#############################
 #ACTUALIZAR GIMP
 if [ ! -f /var/lib/flatpak/app/org.gimp.GIMP/current/active/export/share/applications/org.gimp.GIMP.desktop ];
 	then
@@ -497,6 +396,102 @@ if [ ! -f /var/lib/flatpak/app/org.avidemux.Avidemux/current/active/export/share
         sudo rm -f /usr/bin/avidemu*;
         sudo flatpak install --system -y flathub org.avidemux.Avidemux;
 fi
+
+
+
+
+#####PAQUETES .APPIMAGE########
+###############################
+
+
+
+
+
+#INSTALADOR CREALITY PRINT
+if [ ! -f /opt/crealityprint/CrealityPrint_Ubuntu2004-V6.3.0.3420-x86_64-Release.AppImage ];
+	then
+        sudo rm -f /var/tmp/*.zip;
+        sudo rm -rf /opt/crealityprint;
+        sudo rm -f /usr/share/applications/crealityprint.desktop;
+        sudo rm -f /usr/bin/crealityprint;
+        sudo /usr/bin/wget -O /var/tmp/crealityprint.zip https://boxabalar.edu.xunta.gal/index.php/s/dmcgiCXwXgGWLJH/download/crealityprint.zip;
+        sudo unzip -o /var/tmp/crealityprint.zip -d /opt;
+        sudo chmod 755 -R /opt/crealityprint;
+        sudo ln -s /opt/crealityprint/CrealityPrint_Ubuntu2004-V6.3.0.3420-x86_64-Release.AppImage /usr/bin/crealityprint;
+        sudo cp -f /opt/crealityprint/crealityprint.desktop /usr/share/applications;
+        sudo rm -f /var/tmp/*.zip;
+        sudo locale-gen;
+fi
+
+#INSTALADOR DO ARDUINO IDE2
+if [ ! -f /opt/arduinoide2/arduino-ide_2.3.7_Linux_64bit.AppImage ];
+	then
+        sudo rm -f /var/tmp/*.zip;
+        sudo rm -rf /opt/arduinoide2;
+        sudo rm -f /usr/share/applications/arduinoide2.desktop;
+        sudo rm -f /usr/bin/arduinoide2;
+        sudo /usr/bin/wget -O /var/tmp/arduinoide2.zip https://boxabalar.edu.xunta.gal/index.php/s/aDC9ffcixtwXb9Z/download/arduinoide2.zip;
+        sudo unzip -o /var/tmp/arduinoide2.zip -d /opt;
+        sudo chmod 755 -R /opt/arduinoide2;
+        sudo ln -s /opt/arduinoide2/arduino-ide_2.3.7_Linux_64bit.AppImage /usr/bin/arduinoide2;
+        sudo cp -f /opt/arduinoide2/arduinoide2.desktop /usr/share/applications;
+        sudo rm -f /var/tmp/*.zip;	
+fi
+
+
+
+
+
+
+#####PAQUETES .DEB########
+##########################
+#ACTUALIZAR OPENBOARD
+VERSION_OPENBOARD=$(dpkg-query --showformat='${Version}' --show openboard);
+if ! $VERSION_OPENBOARD
+case $VERSION_OPENBOARD in
+    3.3.3316-1) ;;
+    *) sudo rm -f /var/tmp/*.deb;
+        sudo /usr/bin/wget -O /var/tmp/ganttproject_3.3.3316-1_all.deb https://github.com/OpenBoard-org/OpenBoard/releases/download/v1.7.7/openboard_debian_12_1.7.7_amd64.deb;
+        sudo gdebi --non-interactive /var/tmp/*.deb;
+        sudo rm -f /var/tmp/*.deb;;
+esac
+#ACTUALIZAR EXELEARNING
+#Ollo, comprobar que non estea xa en sources.list
+
+
+#ACTUALIZAR GANTTPROJECT
+VERSION_GANTTPROJECT=$(dpkg-query --showformat='${Version}' --show ganttproject);
+case $VERSION_GANTTPROJECT in
+    3.3.3316-1) ;;
+    *) sudo rm -f /var/tmp/*.deb;
+        sudo /usr/bin/wget -O /var/tmp/ganttproject_3.3.3316-1_all.deb https://boxabalar.edu.xunta.gal/index.php/s/ADeRPYLfHR96rmZ/download/ganttproject_3.3.3316-1_all.deb;
+        sudo gdebi --non-interactive /var/tmp/*.deb;
+        sudo rm -f /var/tmp/*.deb;;
+esac
+sudo sed -i '/OnlyShowIn/d' /usr/share/applications/ganttproject.desktop;
+
+#ACTUALIZAR BALENA-ETCHER
+#instalar a partir do seu .deb
+
+#ACTUALIZAR PROCESSING
+#instalar a partir do seu .deb
+
+#ACTUALIZAR AFIRMA
+VERSION_AUTOFIRMA=$(dpkg-query --showformat='${Version}' --show autofirma);
+case $VERSION_AUTOFIRMA in
+    1.9.0) ;;
+    *) sudo rm -f /var/tmp/*.deb;
+        sudo /usr/bin/wget -O /var/tmp/autofirma_1_9.deb https://boxabalar.edu.xunta.gal/index.php/s/e6yeJ6B69nWNMqy/download/autofirma_1_9.deb;
+        sudo gdebi --non-interactive /var/tmp/*.deb;
+        sudo rm -f /var/tmp/*.deb;;
+esac
+
+
+
+
+
+
+
 
 
 #####PAQUETES LOCAIS########

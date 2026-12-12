@@ -1,15 +1,8 @@
-#INSTALADOR AUDACITY
-ver_audacity=audacity-linux-4.0.2-x86_64.AppImage;
-link_audacity=https://github.com/audacity/audacity/releases/download/Audacity-4.0.2/audacity-linux-4.0.2-x86_64.AppImage;
-if [ ! -f /opt/audacity/$ver_audacity ];
+#ACTUALIZAR AUDACITY
+if [ ! -f /var/lib/flatpak/app/org.audacityteam.Audacity/current/active/export/share/applications/org.audacityteam.Audacity.desktop ];
 	then
-        sudo apt purge -y audacity-abalar;
-        sudo rm -rf /opt/audacity;
-        sudo rm -f /usr/bin/audacity;
-        sudo mkdir /opt/audacity;
-        sudo /usr/bin/wget -O /opt/audacity/$ver_audacity $link_audacity;
-        sudo /usr/bin/wget -O /opt/audacity/audacity.png https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Audacity_4_App_Icon.svg/250px-Audacity_4_App_Icon.svg.png?download;
-        sudo chmod 755 -R /opt/audacity;
-        sudo cp -f /opt/github/abalinux12_mgb/ficheiros/audacity.desktop /usr/share/applications;
-        sudo ln -sf /opt/audacity/$ver_audacity /usr/bin/audacity;
+	    sudo apt purge -y audacity-abalar;
+		sudo apt-get install -y flatpak;
+		sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo;
+		sudo flatpak install --system -y flatpak install flathub org.audacityteam.Audacity;
 fi
