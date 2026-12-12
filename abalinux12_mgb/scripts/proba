@@ -15,14 +15,14 @@ if [ `egrep -c '[gl]' /usr/share/desktop-directories/Electronics.directory` = '0
         sudo chmod 644 /usr/share/desktop-directories/Electronics.directory;
 fi
 #Corrixir nome categoría Encerado dixital
-if [ -f /usr/share/desktop-directories/kf5-digital-whiteboard.directory ];
+if [ ! -f /usr/share/desktop-directories/kf5-digital-whiteboard.directory ];
     then
         sudo rm -f /usr/share/desktop-directories/kf5-pizarra.directory;
         sudo cp -f /opt/github/abalinux12_mgb/ficheiros/kf5-digital-whiteboard.directory /usr/share/desktop-directories/kf5-digital-whiteboard.directory;
         sudo chmod 644 /usr/share/desktop-directories/kf5-digital-whiteboard.directory;
 fi     
 #Engadir categoría Impresión 3D
-if [ -f /usr/share/desktop-directories/3dprinting.directory ];
+if [ ! -f /usr/share/desktop-directories/3dprinting.directory ];
     then
         sudo cp -f /opt/github/abalinux12_mgb/ficheiros/3dprinting.directory /usr/share/desktop-directories/3dprinting.directory;
         sudo chmod 644 /usr/share/desktop-directories/3dprinting.directory
