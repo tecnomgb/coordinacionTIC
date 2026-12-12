@@ -50,4 +50,9 @@ if [ `egrep -c 'Pizarra Dixital' /usr/share/applications/maxhub.desktop` = '1' ]
 	then
 		sudo sed -i 's/Pizarra Dixital/Digital whiteboard/g' /usr/share/applications/maxhub.desktop;
 fi
+#Corrixir localización de Openboard
+if [ `egrep -c 'Pizarra Dixital' /usr/share/applications/openboard.desktop` = '1' ];
+	then
+		sudo sed -i 's/Pizarra Dixital/Digital whiteboard/g' /usr/share/applications/openboard.desktop;
+fi
 
