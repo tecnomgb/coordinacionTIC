@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  
+  <rect x="20" y="2" width="48" height="508" rx="24" fill="#126173" />
+  <rect x="449" y="2" width="48" height="508" rx="24" fill="#1D758A" />
+
+  
+  
+  <rect x="68" y="66" width="187" height="48" fill="#A0A5A4" />
+  <rect x="255" y="66" width="194" height="48" fill="#C4C8C7" />
+  
+  
+  <rect x="68" y="129" width="187" height="48" fill="#A0A5A4" />
+  <rect x="255" y="129" width="194" height="48" fill="#C4C8C7" />
+
+  
+  
+  <path d="M 203 196 H 228 V 224 A 12.5 12.5 0 0 1 203 224 Z" fill="#299EB2" />
+  
+  <path d="M 173 177 H 257 A 25 25 0 0 1 232 202 H 198 A 25 25 0 0 1 173 177 Z" fill="#166D81" />
+
+  
+  
+  <g fill="#7A7CFF">
+    
+    <path d="M 255 251 H 201 A 23 23 0 0 0 201 297 H 255 Z" />
+    
+    <path d="M 255 294 H 201 A 23 23 0 0 0 201 340 H 255 Z" />
+    
+    <path d="M 255 337 H 197 A 19 19 0 0 0 197 375 H 255 Z" />
+  </g>
+
+  
+  <g fill="#000DFF">
+    
+    <path d="M 255 251 H 309 A 23 23 0 0 1 309 297 H 255 Z" />
+    
+    <path d="M 255 294 H 309 A 23 23 0 0 1 309 340 H 255 Z" />
+    
+    <path d="M 255 337 H 313 A 19 19 0 0 1 313 375 H 255 Z" />
+  </g>
+
+  
+  
+  <path d="M 0 375 H 255 V 477 H 34 A 34 34 0 0 1 0 443 Z" fill="#23889B" />
+  
+  <path d="M 255 375 H 512 V 443 A 34 34 0 0 1 478 477 H 255 Z" fill="#299EB2" />
+</svg>

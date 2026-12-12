@@ -20,26 +20,26 @@
 	</Layout>
     <!-- Engadida a categoria de Pizarra Dixital -->
 	 <Menu>
-		<Name>Pizarra Dixital</Name>
-		<Directory>kf5-pizarra.directory</Directory>
+		<Name>Digital whiteboard</Name>
+		<Directory>kf5-digital-whiteboard.directory</Directory>
 		<Include>
-			<Category>Pizarra Dixital</Category>
+			<Category>Digital whiteboard</Category>
 		</Include>
 	</Menu>
 <!-- Engadida a categoria de Electrónica -->
 	 <Menu>
-		<Name>Pizarra Dixital</Name>
-		<Directory>kf5-pizarra.directory</Directory>
+		<Name>Electronics</Name>
+		<Directory>Electronics.directory</Directory>
 		<Include>
-			<Category>Pizarra Dixital</Category>
+			<Category>Electronics</Category>
 		</Include>
 	</Menu>
 <!-- Engadida a categoria de Impresión 3D -->
 	 <Menu>
-		<Name>Pizarra Dixital</Name>
-		<Directory>kf5-pizarra.directory</Directory>
+		<Name>3D printing</Name>
+		<Directory>3dprinting.directory</Directory>
 		<Include>
-			<Category>Pizarra Dixital</Category>
+			<Category>3D printing</Category>
 		</Include>
 	</Menu>
 	<Menu>

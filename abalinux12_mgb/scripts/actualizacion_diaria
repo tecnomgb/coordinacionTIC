@@ -306,34 +306,27 @@ sudo dpkg --add-architecture i386 && apt-get update && apt-get install -y wine32
 #Corrixir a tradución do menú de Electrónica
 sudo apt remove extra-xdg-menus;
 #Engadir Electronics.directory a /usr/share/desktop-directories
-#Engadir kf5-pizarra.directory a /usr/share/desktop-directories
+if [ -f /usr/share/desktop-directories/Electronics.directory ];
+    then
+        sudo cp -f /opt/github/abalinux12_mgb/ficheiros/Electronics.directory /usr/share/desktop-directories/Electronics.directory;
+fi
+#Engadir kf5-digital-whiteboard.directory a /usr/share/desktop-directories
+if [ -f /usr/share/desktop-directories/kf5-digital-whiteboard.directory ];
+    then
+        sudo rm -f /usr/share/desktop-directories/kf5-pizarra.directory;
+        sudo cp -f /opt/github/abalinux12_mgb/ficheiros/kf5-digital-whiteboard.directory /usr/share/desktop-directories/kf5-digital-whiteboard.directory; 
+fi     
 #Engadir 3dprinting.directory a /usr/share/desktop-directories
+if [ -f /usr/share/desktop-directories/3dprinting.directory ];
+    then
+        sudo rm -f /usr/share/desktop-directories/kf5-pizarra.directory;
+        sudo cp -f /opt/github/abalinux12_mgb/ficheiros/3dprinting.directory /usr/share/desktop-directories/3dprinting.directory;
+        sudo cp -f /opt/github/abalinux12_mgb/ficheiros/3dprinting.svg /usr/share/icons/hicolor/scalable/categories/3dprinting.svg;
+fi
 #Engadir kf5-applications.menu a /etc/xdg/menus
 sudo chown root:root /etc/xdg/menus/kf5-applications.menu
 sudo chmod 644 /etc/xdg/menus/kf5-applications.menu
 
-#Corrixir nome de Pizarra Dixital e engadir Impresión 3D
-if [ ! -f /usr/share/icons/Tango/16x16/categories/encerado-dixital.png ];
-	then
-        sudo cp -f /usr/share/icons/Tango/16x16/categories/pizarra-dixital.png /usr/share/icons/Tango/16x16/categories/encerado-dixital.png;     		
-fi
-if [ `egrep -c 'encerado' /etc/xdg/menus/xfce-applications.menu` = '0' ] || [ `egrep -c '3dprinting' /etc/xdg/menus/xfce-applications.menu` = '0' ];
-	then
-        sudo /usr/bin/wget -O /var/tmp/xfce-applications.menu https://boxabalar.edu.xunta.gal/index.php/s/F5K3an36W8M6xsq/download/xfce-applications.menu;
-        sudo mv -f /var/tmp/xfce-applications.menu /etc/xdg/menus/xfce-applications.menu;
-        sudo chmod 755 /etc/xdg/menus/xfce-applications.menu;
-        sudo /usr/bin/wget -O /var/tmp/xfce-encerado.directory https://boxabalar.edu.xunta.gal/index.php/s/SygLcpe6zc4pjEp/download/xfce-encerado.directory;
-        sudo mv -f /usr/share/desktop-directories/xfce-pizarra.directory /usr/share/desktop-directories/xfce-pizarra.directory.backup;
-        sudo mv -f /var/tmp/xfce-encerado.directory /usr/share/desktop-directories/xfce-encerado.directory;
-        sudo chmod 755 /usr/share/desktop-directories/xfce-encerado.directory;
-        sudo sed -i 's/Pizarra Dixital/Encerado Dixital/g' /usr/share/applications/openboard.desktop;
-        sudo /usr/bin/wget -O /var/tmp/xfce-3dprinting.directory https://boxabalar.edu.xunta.gal/index.php/s/iEc48zy6yJ6izGR/download/xfce-3dprinting.directory;
-        sudo mv -f /var/tmp/xfce-3dprinting.directory /usr/share/desktop-directories/xfce-3dprinting.directory;
-        sudo chmod 755 /usr/share/desktop-directories/xfce-3dprinting.directory;
-        sudo /usr/bin/wget -O /var/tmp/3dprinting.png https://boxabalar.edu.xunta.gal/index.php/s/QRdoxE3Pb75se5H/download/3dprinting.png;
-        sudo mv -f /var/tmp/3dprinting.png /usr/share/icons/Tango/16x16/categories/3dprinting.png;
-        sudo chmod 755 /usr/share/icons/Tango/16x16/categories/3dprinting.png;
-fi
 #Corrixir localización de Xournal
 if [ `egrep -c 'GTK' /usr/share/applications/xournalpp.desktop` = '1' ];
 	then
