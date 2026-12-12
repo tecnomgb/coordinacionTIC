@@ -31,3 +31,4 @@ if [ ! -f /usr/share/desktop-directories/3dprinting.directory ];
         sudo cp -f /opt/github/abalinux12_mgb/ficheiros/3dprinting.svg /usr/share/icons/hicolor/scalable/categories/3dprinting.svg;
         sudo chmod 644 /usr/share/icons/hicolor/scalable/categories/3dprinting.svg;
 fi
+sudo kbuildsycoca5 --noincremental;
