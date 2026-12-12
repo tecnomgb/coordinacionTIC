@@ -38,7 +38,7 @@ sudo kbuildsycoca5 --noincremental;
 #Corrixir localización de Xournal
 if [ `egrep -c 'GTK' /usr/share/applications/com.github.xournalpp.xournalpp.desktop` = '1' ];
 	then
-		sudo sed -i 's/GTK/Digital whiteboard/g' /usr/share/applications/xournalpp.desktop;
+		sudo sed -i 's/GTK/Digital whiteboard/g' /usr/share/applications/com.github.xournalpp.xournalpp.desktop;
 fi
 #Corrixir nome do ImageMagick
 if [ `egrep -c 'depth=q16' /usr/share/applications/display-im6.q16.desktop` != '0' ];
