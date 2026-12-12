@@ -9,7 +9,7 @@ if [ `egrep -c 'pizarra' /etc/xdg/menus/kf5-applications.menu` != '0' ];
 fi
 #Corrixir tradución categoría Electrónica
 sudo apt remove -y extra-xdg-menus;
-if [ `egrep -c '[gl]' /usr/share/desktop-directories/Electronics.directory` = '0' ] || [ ! -f /usr/share/desktop-directories/Electronics.directory ];
+if [ ! -f /usr/share/desktop-directories/Electronics.directory ] || [ `egrep -c 'Name=[gl]' /usr/share/desktop-directories/Electronics.directory` = '0' ];
     then
         sudo cp -f /opt/github/abalinux12_mgb/ficheiros/Electronics.directory /usr/share/desktop-directories/Electronics.directory;
         sudo chmod 644 /usr/share/desktop-directories/Electronics.directory;
