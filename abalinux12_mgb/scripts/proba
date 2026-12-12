@@ -1,11 +1,27 @@
 #!/bin/bash
-#crear lanzador para bridge designer
-if [ ! -d /opt/bridgedesigner ];
-    then
-        sudo mkdir /opt/bridgedesigner;
-        sudo curl -L -o /var/tmp/wpbdc_icon "https://a.fsdn.com/allura/p/wpbdc/icon?1782918061";
-        sudo mv -f /var/tmp/wpbdc_icon /opt/bridgedesigner/wpbdc_icon;
-        sudo cp -f /opt/github/abalinux12_mgb/ficheiros/bridgedesigner.desktop /opt/bridgedesigner/bridgedesigner.desktop;
-        sudo cp -f /opt/github/abalinux12_mgb/ficheiros/bridgedesigner.desktop /usr/share/applications/bridgedesigner.desktop;
+#ARRANXAR MENÚ APLICACIÓNS
+#Actualizar kf5-applications.menu
+if [ `egrep -c 'pizarra' /etc/xdg/menus/kf5-applications.menu` != '0' ];
+	then
+        sudo cp -f /opt/github/abalinux12_mgb/ficheiros/kf5-applications.menu /etc/xdg/menus/kf5-applications.menu;
+        sudo chown root:root /etc/xdg/menus/kf5-applications.menu;
+        sudo chmod 644 /etc/xdg/menus/kf5-applications.menu;
 fi
-   
+#Corrixir tradución categoría Electrónica
+sudo apt remove extra-xdg-menus;
+if [ -f /usr/share/desktop-directories/Electronics.directory ];
+    then
+        sudo cp -f /opt/github/abalinux12_mgb/ficheiros/Electronics.directory /usr/share/desktop-directories/Electronics.directory;
+fi
+#Corrixir nome categoría Encerado dixital
+if [ -f /usr/share/desktop-directories/kf5-digital-whiteboard.directory ];
+    then
+        sudo rm -f /usr/share/desktop-directories/kf5-pizarra.directory;
+        sudo cp -f /opt/github/abalinux12_mgb/ficheiros/kf5-digital-whiteboard.directory /usr/share/desktop-directories/kf5-digital-whiteboard.directory; 
+fi     
+#Engadir categoría Impresión 3D
+if [ -f /usr/share/desktop-directories/3dprinting.directory ];
+    then
+        sudo cp -f /opt/github/abalinux12_mgb/ficheiros/3dprinting.directory /usr/share/desktop-directories/3dprinting.directory;
+        sudo cp -f /opt/github/abalinux12_mgb/ficheiros/3dprinting.svg /usr/share/icons/hicolor/scalable/categories/3dprinting.svg;
+fi

@@ -256,10 +256,10 @@ fi
 
 #INSTALACIÓN DE PAQUETES EXTRA
 sudo apt-get update;
-sudo apt-get install -y gparted ktechlab logisim gnome-chess simplescreenrecorder blender scribus cheese quadrapassel ssh font-manager meshlab tmux grub-customizer hardinfo synaptic solaar;
+sudo apt-get install -y gparted ktechlab logisim gnome-chess simplescreenrecorder blender scribus cheese quadrapassel ssh font-manager meshlab tmux grub-customizer hardinfo synaptic solaar gdebi;
 
 #PAQUETES A DESINSTALAR
-sudo apt-get purge -y ventoy-abalar lumi codium edebeonplusoffline-client tuxpaint-stamps-default echidnalink-abalar anki evaoffline lepton-* aulaplaneta-offline ardora-abalar gcompris-* s4a-abalar ventoy-abalar visualino ktuberling vokoscreen-ng gaupol ardora-abalar edilim-abalar slic3r cura;
+sudo apt-get purge -y ventoy-abalar lumi codium edebeonplusoffline-client tuxpaint-stamps-default echidnalink-abalar anki evaoffline lepton-* aulaplaneta-offline ardora-abalar gcompris-* s4a-abalar ventoy-abalar visualino ktuberling vokoscreen-ng gaupol ardora-abalar edilim-abalar slic3r cura openboard;
 sudo apt autoremove -y;
 
 #ACTUALIZAR PSEINT
@@ -290,7 +290,7 @@ exit 0
 
 
 
-#ACTUALIZAR EXELEARNING
+#QUITAR DA BARRA DE TAREFAS O LANZADOR DO CHROME E DO OPENBOARD
         
 
 
@@ -303,29 +303,32 @@ sudo dpkg --add-architecture i386 && apt-get update && apt-get install -y wine32
 
 
 #ARRANXAR MENÚ APLICACIÓNS
-#Corrixir a tradución do menú de Electrónica
+#Actualizar kf5-applications.menu
+if [ `egrep -c 'pizarra' /etc/xdg/menus/kf5-applications.menu` != '0' ];
+	then
+        sudo cp -f /opt/github/abalinux12_mgb/ficheiros/kf5-applications.menu /etc/xdg/menus/kf5-applications.menu;
+        sudo chown root:root /etc/xdg/menus/kf5-applications.menu;
+        sudo chmod 644 /etc/xdg/menus/kf5-applications.menu;
+fi
+#Corrixir tradución categoría Electrónica
 sudo apt remove extra-xdg-menus;
-#Engadir Electronics.directory a /usr/share/desktop-directories
 if [ -f /usr/share/desktop-directories/Electronics.directory ];
     then
         sudo cp -f /opt/github/abalinux12_mgb/ficheiros/Electronics.directory /usr/share/desktop-directories/Electronics.directory;
 fi
-#Engadir kf5-digital-whiteboard.directory a /usr/share/desktop-directories
+#Corrixir nome categoría Encerado dixital
 if [ -f /usr/share/desktop-directories/kf5-digital-whiteboard.directory ];
     then
         sudo rm -f /usr/share/desktop-directories/kf5-pizarra.directory;
         sudo cp -f /opt/github/abalinux12_mgb/ficheiros/kf5-digital-whiteboard.directory /usr/share/desktop-directories/kf5-digital-whiteboard.directory; 
 fi     
-#Engadir 3dprinting.directory a /usr/share/desktop-directories
+#Engadir categoría Impresión 3D
 if [ -f /usr/share/desktop-directories/3dprinting.directory ];
     then
-        sudo rm -f /usr/share/desktop-directories/kf5-pizarra.directory;
         sudo cp -f /opt/github/abalinux12_mgb/ficheiros/3dprinting.directory /usr/share/desktop-directories/3dprinting.directory;
         sudo cp -f /opt/github/abalinux12_mgb/ficheiros/3dprinting.svg /usr/share/icons/hicolor/scalable/categories/3dprinting.svg;
 fi
-#Engadir kf5-applications.menu a /etc/xdg/menus
-sudo chown root:root /etc/xdg/menus/kf5-applications.menu
-sudo chmod 644 /etc/xdg/menus/kf5-applications.menu
+
 
 #Corrixir localización de Xournal
 if [ `egrep -c 'GTK' /usr/share/applications/xournalpp.desktop` = '1' ];
@@ -386,9 +389,18 @@ fi
 
 #####PAQUETES .DEB########
 ##########################
-
-
+#ACTUALIZAR OPENBOARD
+VERSION_OPENBOARD=$(dpkg-query --showformat='${Version}' --show openboard);
+if ! $VERSION_OPENBOARD
+case $VERSION_OPENBOARD in
+    3.3.3316-1) ;;
+    *) sudo rm -f /var/tmp/*.deb;
+        sudo /usr/bin/wget -O /var/tmp/ganttproject_3.3.3316-1_all.deb https://github.com/OpenBoard-org/OpenBoard/releases/download/v1.7.7/openboard_debian_12_1.7.7_amd64.deb;
+        sudo gdebi --non-interactive /var/tmp/*.deb;
+        sudo rm -f /var/tmp/*.deb;;
+esac
 #ACTUALIZAR EXELEARNING
+#Ollo, comprobar que non estea xa en sources.list
 
 
 #ACTUALIZAR GANTTPROJECT
