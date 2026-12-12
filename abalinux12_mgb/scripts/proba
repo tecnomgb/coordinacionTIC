@@ -1,4 +1,5 @@
-#!/bin/bash
+#!/bin/bash   
+#
 #ARRANXAR MENÚ APLICACIÓNS
 #Actualizar kf5-applications.menu
 if [ `egrep -c 'Encerado' /etc/xdg/menus/kf5-applications.menu` != '1' ];
@@ -34,4 +35,19 @@ fi
 #Antes de executar kbuildsycoca5, arránxase unha mensaxe de erro que aparece
 sudo sed -i.bak '/^Actions=/ s/agif;\?//' /usr/share/kservices5/ServiceMenus/reimage-convert-rotate.desktop;
 sudo kbuildsycoca5 --noincremental;
+#Corrixir localización de Xournal
+if [ `egrep -c 'GTK' /usr/share/applications/com.github.xournalpp.xournalpp.desktop` = '1' ];
+	then
+		sudo sed -i 's/GTK/Digital whiteboard/g' /usr/share/applications/xournalpp.desktop;
+fi
+#Corrixir nome do ImageMagick
+if [ `egrep -c 'depth=q16' /usr/share/applications/display-im6.q16.desktop` != '0' ];
+	then
+		sudo sed -i 's/ImageMagick (color depth=q16)/ImageMagick/g' /usr/share/applications/display-im6.q16.desktop;
+fi
+#Corrixir localización de Maxhub
+if [ `egrep -c 'Pizarra Dixital' /usr/share/applications/maxhub.desktop` = '1' ];
+	then
+		sudo sed -i 's/Pizarra Dixital/Digital whiteboard/g' /usr/share/applications/maxhub.desktop;
+fi
 
