@@ -18,7 +18,7 @@
 		<Menuname>Applications</Menuname>
 		<Merge type="files"/>
 	</Layout>
-    <!-- Engadida a categoria de Encerado Dixital -->
+    <!-- Engadida a categoría de Encerado Dixital -->
 	 <Menu>
 		<Name>Digital whiteboard</Name>
 		<Directory>kf5-digital-whiteboard.directory</Directory>
@@ -26,7 +26,7 @@
 			<Category>Digital whiteboard</Category>
 		</Include>
 	</Menu>
-<!-- Engadida a categoria de Electrónica -->
+<!-- Engadida a categoría de Electrónica -->
 	 <Menu>
 		<Name>Electronics</Name>
 		<Directory>Electronics.directory</Directory>
@@ -34,7 +34,7 @@
 			<Category>Electronics</Category>
 		</Include>
 	</Menu>
-<!-- Engadida a categoria de Impresión 3D -->
+<!-- Engadida a categoría de Impresión 3D -->
 	 <Menu>
 		<Name>3D printing</Name>
 		<Directory>3dprinting.directory</Directory>
