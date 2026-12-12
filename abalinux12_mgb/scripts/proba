@@ -13,6 +13,8 @@ if [ `egrep -c '[gl]' /usr/share/desktop-directories/Electronics.directory` = '0
     then
         sudo cp -f /opt/github/abalinux12_mgb/ficheiros/Electronics.directory /usr/share/desktop-directories/Electronics.directory;
         sudo chmod 644 /usr/share/desktop-directories/Electronics.directory;
+        sudo cp -f /opt/github/abalinux12_mgb/ficheiros/applications-electronics.svg /usr/share/icons/hicolor/scalable/categories/applications-electronics.svg;
+        sudo chmod 644 /usr/share/icons/hicolor/scalable/categories/applications-electronics.svg;
 fi
 #Corrixir nome categoría Encerado dixital
 if [ ! -f /usr/share/desktop-directories/kf5-digital-whiteboard.directory ];
