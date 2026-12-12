@@ -2,4 +2,4 @@
 Type=Directory
 Name=3D printing
 Name[gl]=Impresión 3D
-Icon=/usr/share/icons/hicolor/scalable/categories/3dprinting.svg
+Icon=3dprinting
