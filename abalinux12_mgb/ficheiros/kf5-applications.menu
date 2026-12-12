@@ -18,7 +18,7 @@
 		<Menuname>Applications</Menuname>
 		<Merge type="files"/>
 	</Layout>
-    <!-- Engadida a categoria de Pizarra Dixital -->
+    <!-- Engadida a categoria de Encerado Dixital -->
 	 <Menu>
 		<Name>Digital whiteboard</Name>
 		<Directory>kf5-digital-whiteboard.directory</Directory>
