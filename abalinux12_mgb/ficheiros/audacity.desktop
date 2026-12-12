@@ -1,8 +1,9 @@
 [Desktop Entry]
 Name=Audacity
 Comment=Editor de audio multipista
-Exec=/opt/audacity/audacity.AppImage %F
+Exec=/usr/bin/audacity %F
 Type=Application
 Categories=AudioVideo;Audio;
 MimeType=application/x-audacity-project;application/x-audacity-project+sqlite3;
 Terminal=false
+Icon=/opt/audacity/audacity.png

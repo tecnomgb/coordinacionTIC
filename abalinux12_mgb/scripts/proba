@@ -1,21 +1,15 @@
-#!/bin/bash   
-#
-sudo dpkg --add-architecture i386 && apt-get update && apt-get install -y wine32; #PENDENTE
-#INSTALACIÓN DO FLUIDSIM
-
-    sudo unzip -o /var/tmp/fluidsim.zip -d /opt;
-    sudo chmod 755 -R /opt/fluidsim;
-    sudo ln -s /opt/fluidsim/fluidsim /usr/bin/fluidsim;
-    sudo cp -f /opt/fluidsim/fluidsim.desktop /usr/share/applications;
-
-
-    sudo unzip -o /var/tmp/crotech.zip -d /opt;
-    sudo chmod 755 -R /opt/crotech;
-    sudo ln -s /opt/crotech/crotech /usr/bin/crotech;
-    sudo cp -f /opt/crotech/crotech.desktop /usr/share/applications;
-
-    sudo unzip -o /var/tmp/relatran.zip -d /opt;
-    sudo chmod 755 -R /opt/relatran;
-    sudo ln -s /opt/relatran/relatran /usr/bin/relatran;
-    sudo cp -f /opt/relatran/relatran.desktop /usr/share/applications;
-
+#INSTALADOR AUDACITY
+ver_audacity=audacity-linux-4.0.2-x86_64.AppImage;
+link_audacity=https://github.com/audacity/audacity/releases/download/Audacity-4.0.2/audacity-linux-4.0.2-x86_64.AppImage;
+if [ ! -f /opt/audacity/$ver_audacity ];
+	then
+        sudo apt purge -y audacity-abalar;
+        sudo rm -rf /opt/audacity;
+        sudo rm -f /usr/bin/audacity;
+        sudo mkdir /opt/audacity;
+        sudo /usr/bin/wget -O /opt/audacity/$ver_audacity $link_audacity;
+        sudo /usr/bin/wget -O /opt/audacity/audacity.png https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Audacity_4_App_Icon.svg/250px-Audacity_4_App_Icon.svg.png?download;
+        sudo chmod 755 -R /opt/audacity;
+        sudo cp -f /opt/github/abalinux12_mgb/ficheiros/audacity.desktop /usr/share/applications;
+        sudo ln -sf /opt/audacity/$ver_audacity /usr/bin/audacity;
+fi
