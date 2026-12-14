@@ -307,7 +307,7 @@ if [ ! -f /var/lib/flatpak/app/cc.arduino.IDE2/current/active/export/share/appli
 	then
 		sudo apt-get install -y flatpak;
 		sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo;
-		sudo flatpak install --system -y flatpak install cc.arduino.IDE2;
+		sudo flatpak install --system -y cc.arduino.IDE2;
 fi
 
 
