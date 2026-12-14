@@ -259,7 +259,7 @@ sudo apt-get update;
 sudo apt-get install -y gparted ktechlab logisim gnome-chess simplescreenrecorder blender scribus cheese quadrapassel ssh font-manager meshlab tmux grub-customizer hardinfo synaptic solaar gdebi;
 
 #PAQUETES A DESINSTALAR
-sudo apt-get purge -y ventoy-abalar lumi codium edebeonplusoffline-client tuxpaint-stamps-default echidnalink-abalar anki evaoffline lepton-* aulaplaneta-offline ardora-abalar gcompris-* s4a-abalar ventoy-abalar visualino ktuberling vokoscreen-ng gaupol ardora-abalar edilim-abalar slic3r cura;
+sudo apt-get purge -y ventoy-abalar lumi codium edebeonplusoffline-client tuxpaint-stamps-default echidnalink-abalar anki evaoffline lepton-* aulaplaneta-offline ardora-abalar gcompris-* s4a-abalar ventoy-abalar visualino ktuberling vokoscreen-ng gaupol ardora-abalar edilim-abalar slic3r cura openboard;
 sudo apt autoremove -y;
 
 #ACTUALIZAR PSEINT
@@ -413,6 +413,20 @@ if [ ! -f /var/lib/flatpak/app/org.avidemux.Avidemux/current/active/export/share
         sudo rm -f /usr/bin/avidemu*;
         sudo flatpak install --system -y flathub org.avidemux.Avidemux;
 fi
+
+#ACTUALIZAR OPENBOARD
+if [ ! -f /var/lib/flatpak/app/ch.openboard.OpenBoard/current/active/export/share/applications/ch.openboard.OpenBoard ];
+    then
+		sudo apt-get install -y flatpak;
+		sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo;
+		sudo flatpak install --system -y ch.openboard.OpenBoard;
+fi
+#if [ `egrep -c '3DGraphics' /var/lib/flatpak/app/com.prusa3d.PrusaSlicer/current/active/export/share/applications/com.prusa3d.PrusaSlicer.desktop` = '1' ];
+#	then
+#		sudo sed -i 's/3DGraphics/3D printing/g' /var/lib/flatpak/app/com.prusa3d.PrusaSlicer/current/active/export/share/applications/com.prusa3d.PrusaSlicer.desktop;
+#		sudo sed -i 's/3DGraphics/3D printing/g' /var/lib/flatpak/app/com.prusa3d.PrusaSlicer/current/active/export/share/applications/com.prusa3d.PrusaSlicer.GCodeViewer.desktop;
+#fi
+
 
 ####################################
 ### MELLORAS ESTÉTICAS #############
