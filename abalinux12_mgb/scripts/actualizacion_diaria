@@ -290,7 +290,7 @@ if [ ! -f /var/lib/flatpak/app/org.audacityteam.Audacity/current/active/export/s
 	    sudo apt purge -y audacity-abalar;
 		sudo apt-get install -y flatpak;
 		sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo;
-		sudo flatpak install --system -y flatpak install flathub org.audacityteam.Audacity;
+		sudo flatpak install --system -y flathub org.audacityteam.Audacity;
 fi
 
 #ACTUALIZAR CREALITY PRINT
@@ -299,7 +299,7 @@ if [ ! -f /var/lib/flatpak/app/io.github.crealityofficial.CrealityPrint/current/
 		sudo apt-get install -y flatpak;
 		sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo;
         sudo flatpak remote-add --if-not-exists flatpark https://dl.flatpark.org/flatpark.flatpakrepo;
-        sudo flatpak install flatpark io.github.crealityofficial.CrealityPrint;
+        sudo flatpak install --system -y flatpark io.github.crealityofficial.CrealityPrint;
 fi
 
 #ACTUALIZAR DO ARDUINO IDE2
