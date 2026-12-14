@@ -259,7 +259,7 @@ sudo apt-get update;
 sudo apt-get install -y gparted ktechlab logisim gnome-chess simplescreenrecorder blender scribus cheese quadrapassel ssh font-manager meshlab tmux grub-customizer hardinfo synaptic solaar gdebi;
 
 #PAQUETES A DESINSTALAR
-sudo apt-get purge -y ventoy-abalar lumi codium edebeonplusoffline-client tuxpaint-stamps-default echidnalink-abalar anki evaoffline lepton-* aulaplaneta-offline ardora-abalar gcompris-* s4a-abalar ventoy-abalar visualino ktuberling vokoscreen-ng gaupol ardora-abalar edilim-abalar slic3r cura openboard;
+sudo apt-get purge -y ventoy-abalar lumi codium edebeonplusoffline-client tuxpaint-stamps-default echidnalink-abalar anki evaoffline lepton-* aulaplaneta-offline ardora-abalar gcompris-* s4a-abalar ventoy-abalar visualino ktuberling vokoscreen-ng gaupol ardora-abalar edilim-abalar slic3r cura;
 sudo apt autoremove -y;
 
 #ACTUALIZAR PSEINT
@@ -293,8 +293,32 @@ if [ ! -f /var/lib/flatpak/app/org.audacityteam.Audacity/current/active/export/s
 		sudo flatpak install --system -y flatpak install flathub org.audacityteam.Audacity;
 fi
 
+#ACTUALIZAR CREALITY PRINT
+if [ ! -f /var/lib/flatpak/app/io.github.crealityofficial.CrealityPrint/current/active/export/share/applications/io.github.crealityofficial.CrealityPrint.desktop ];
+	then
+		sudo apt-get install -y flatpak;
+		sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo;
+        sudo flatpak remote-add --if-not-exists flatpark https://dl.flatpark.org/flatpark.flatpakrepo;
+        sudo flatpak install flatpark io.github.crealityofficial.CrealityPrint;
+fi
 
-################################
+#ACTUALIZAR DO ARDUINO IDE2
+if [ ! -f /var/lib/flatpak/app/cc.arduino.IDE2/current/active/export/share/applications/cc.arduino.IDE2 ];
+	then
+		sudo apt-get install -y flatpak;
+		sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo;
+		sudo flatpak install --system -y flatpak install cc.arduino.IDE2;
+fi
+
+
+####################################
+### MELLORAS ESTÉTICAS #############
+####################################
+#AGOCHAR INSTALADOR DE ABALINUX
+if [ -f /usr/share/applications/install-debian.desktop ];
+    then
+        sudo mv -f /usr/share/applications/install-debian.desktop /usr/share/applications/.install-debian.desktop;
+fi
 #ARRANXAR MENÚ APLICACIÓNS
 #Actualizar kf5-applications.menu
 if [ `egrep -c 'Encerado' /etc/xdg/menus/kf5-applications.menu` != '1' ];
@@ -467,11 +491,7 @@ if [ ! -f /var/lib/flatpak/app/org.avidemux.Avidemux/current/active/export/share
         sudo flatpak install --system -y flathub org.avidemux.Avidemux;
 fi
 
-#ACTUALIZAR CREALITY PRINT
-https://flatpark.org/apps/io.github.crealityofficial.CrealityPrint/
 
-#ACTUALIZAR DO ARDUINO IDE2
-https://flathub.org/en/apps/cc.arduino.IDE2
 
 
 
