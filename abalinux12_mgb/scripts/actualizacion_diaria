@@ -310,6 +310,106 @@ if [ ! -f /var/lib/flatpak/app/cc.arduino.IDE2/current/active/export/share/appli
 		sudo flatpak install --system -y cc.arduino.IDE2;
 fi
 
+#ACTUALIZAR GIMP
+if [ ! -f /var/lib/flatpak/app/org.gimp.GIMP/current/active/export/share/applications/org.gimp.GIMP.desktop ];
+	then
+	    sudo apt-get purge -y gimp;
+		sudo apt-get install -y flatpak;
+		sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo;
+		sudo flatpak install --system -y https://flathub.org/repo/appstream/org.gimp.GIMP.flatpakref;
+fi
+
+if [ `egrep -c 'Manipulación' /var/lib/flatpak/app/org.gimp.GIMP/current/active/export/share/applications/org.gimp.GIMP.desktop` != '0' ];
+	then
+		sudo sed -i '/Name/d' /var/lib/flatpak/app/org.gimp.GIMP/current/active/export/share/applications/org.gimp.GIMP.desktop;
+		sudo sed -i '$a Name=GIMP' /var/lib/flatpak/app/org.gimp.GIMP/current/active/export/share/applications/org.gimp.GIMP.desktop;
+fi
+
+#ACTUALIZAR INKSCAPE
+if [ ! -f /var/lib/flatpak/app/org.inkscape.Inkscape/current/active/export/share/applications/org.inkscape.Inkscape.desktop ];
+	then
+	    sudo apt-get purge -y inkscape;
+		sudo apt-get install -y flatpak;
+		sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo;
+		sudo flatpak install --system -y flathub org.inkscape.Inkscape;
+fi
+
+#ACTUALIZAR THONNY
+if [ ! -f /var/lib/flatpak/app/org.thonny.Thonny/current/active/export/share/applications/org.thonny.Thonny.desktop ];
+	then
+	    sudo apt-get remove -y thonny;
+		sudo apt-get install -y flatpak;
+		sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo;
+		sudo flatpak install --system -y flathub org.thonny.Thonny;
+fi
+
+#ACTUALIZAR LIBREOFFICE
+if [ ! -f /var/lib/flatpak/app/org.libreoffice.LibreoOffice/current/active/export/share/applications/org.libreoffice.LibreoOffice.desktop ];
+	then
+	    sudo apt-get purge -y libreoffice*;
+		sudo apt-get install -y flatpak;
+		sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo;
+		sudo flatpak install --system -y flathub org.libreoffice.LibreoOffice;
+fi
+#Engadir dicionario de español para a corrección de textos neste idioma
+if [ ! -d /var/lib/flatpak/app/org.libreoffice.LibreOffice/current/active/files/libreoffice/share/extensions/es.oxt_FILES ];
+    then
+        sudo /usr/bin/wget -O /var/tmp/es.oxt https://extensions.libreoffice.org/assets/downloads/98/1735858493/es.oxt;
+        sudo unzip -o /var/tmp/es.oxt -d /var/lib/flatpak/app/org.libreoffice.LibreOffice/current/active/files/libreoffice/share/extensions/es.oxt_FILES;
+fi    
+
+#ACTUALIZAR OPENSHOT
+if [ ! -f /var/lib/flatpak/app/org.openshot.OpenShot/current/active/export/share/applications/org.openshot.OpenShot.desktop ];
+	then
+	    sudo apt-get purge -y openshot;
+		sudo apt-get install -y flatpak;
+		sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo;
+		sudo flatpak install --system -y flathub org.openshot.OpenShot;
+fi
+
+#ACTUALIZAR GITHUB DESKTOP
+if [ ! -f /var/lib/flatpak/app/io.github.shiftey.Desktop/current/active/export/share/applications/io.github.shiftey.Desktop.desktop ];
+	then
+		sudo apt-get install -y flatpak;
+		sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo;
+		sudo flatpak install --system -y flathub io.github.shiftey.Desktop;
+fi
+
+#INSTALADOR PRUSASLICER
+if [ ! -f /var/lib/flatpak/app/com.prusa3d.PrusaSlicer/current/active/export/share/applications/com.prusa3d.PrusaSlicer.desktop ];
+	then
+		sudo rm -rf /opt/prusaslicer;
+		sudo rm -f /usr/share/applications/*rusa*licer.desktop;
+		sudo rm -f /usr/bin/*rusa*licer;
+		sudo apt-get install -y flatpak;
+		sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo;
+		sudo flatpak -y install flathub com.prusa3d.PrusaSlicer;
+fi
+
+if [ `egrep -c '3DGraphics' /var/lib/flatpak/app/com.prusa3d.PrusaSlicer/current/active/export/share/applications/com.prusa3d.PrusaSlicer.desktop` = '1' ];
+	then
+		sudo sed -i 's/3DGraphics/3D printing/g' /var/lib/flatpak/app/com.prusa3d.PrusaSlicer/current/active/export/share/applications/com.prusa3d.PrusaSlicer.desktop;
+		sudo sed -i 's/3DGraphics/3D printing/g' /var/lib/flatpak/app/com.prusa3d.PrusaSlicer/current/active/export/share/applications/com.prusa3d.PrusaSlicer.GCodeViewer.desktop;
+fi
+
+
+if [ `egrep -c '# pt_PT.UTF-8' /etc/locale.gen` = '1' ];
+	then
+	    sudo sed -i '/ru_UA.UTF-8/s/^/# /' /etc/locale.gen;
+	    sudo sed -i '/uk_UA.UTF-8/s/^/# /' /etc/locale.gen;
+	    sudo sed -i '/en_GB.UTF-8/s/^# //' /etc/locale.gen;
+	    sudo sed -i '/pt_PT.UTF-8/s/^# //' /etc/locale.gen;
+	    sudo locale-gen;
+fi
+
+#ACTUALIZAR AVIDEMUX
+if [ ! -f /var/lib/flatpak/app/org.avidemux.Avidemux/current/active/export/share/applications/org.avidemux.Avidemux.desktop ];
+    then
+        sudo rm -rf /opt/avidemux;
+        sudo rm -f /usr/share/applications/avidemu*;
+        sudo rm -f /usr/bin/avidemu*;
+        sudo flatpak install --system -y flathub org.avidemux.Avidemux;
+fi
 
 ####################################
 ### MELLORAS ESTÉTICAS #############
@@ -390,106 +490,7 @@ fi
 
 exit 0
 
-#ACTUALIZAR GIMP
-if [ ! -f /var/lib/flatpak/app/org.gimp.GIMP/current/active/export/share/applications/org.gimp.GIMP.desktop ];
-	then
-	    sudo apt-get purge -y gimp;
-		sudo apt-get install -y flatpak;
-		sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo;
-		sudo flatpak install --system -y https://flathub.org/repo/appstream/org.gimp.GIMP.flatpakref;
-fi
 
-if [ `egrep -c 'Manipulación' /var/lib/flatpak/app/org.gimp.GIMP/current/active/export/share/applications/org.gimp.GIMP.desktop` != '0' ];
-	then
-		sudo sed -i '/Name/d' /var/lib/flatpak/app/org.gimp.GIMP/current/active/export/share/applications/org.gimp.GIMP.desktop;
-		sudo sed -i '$a Name=GIMP' /var/lib/flatpak/app/org.gimp.GIMP/current/active/export/share/applications/org.gimp.GIMP.desktop;
-fi
-
-#ACTUALIZAR INKSCAPE
-if [ ! -f /var/lib/flatpak/app/org.inkscape.Inkscape/current/active/export/share/applications/org.inkscape.Inkscape.desktop ];
-	then
-	    sudo apt-get purge -y inkscape;
-		sudo apt-get install -y flatpak;
-		sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo;
-		sudo flatpak install --system -y flathub org.inkscape.Inkscape;
-fi
-
-#ACTUALIZAR THONNY
-if [ ! -f /var/lib/flatpak/app/org.thonny.Thonny/current/active/export/share/applications/org.thonny.Thonny.desktop ];
-	then
-	    sudo apt-get remove -y thonny;
-		sudo apt-get install -y flatpak;
-		sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo;
-		sudo flatpak install --system -y flathub org.thonny.Thonny;
-fi
-
-#ACTUALIZAR LIBREOFFICE
-if [ ! -f /var/lib/flatpak/app/org.libreoffice.LibreoOffice/current/active/export/share/applications/org.libreoffice.LibreoOffice.desktop ];
-	then
-	    sudo apt-get purge -y libreoffice*;
-		sudo apt-get install -y flatpak;
-		sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo;
-		sudo flatpak install --system -y flathub org.libreoffice.LibreoOffice;
-fi
-#Engadir dicionario de español para a corrección de textos neste idioma
-if [ ! -d /var/lib/flatpak/app/org.libreoffice.LibreOffice/current/active/files/libreoffice/share/extensions/es.oxt_FILES ];
-    then
-        sudo /usr/bin/wget -O /var/tmp/es.oxt https://boxabalar.edu.xunta.gal/index.php/s/xZg34zXANZwFDEe/download/es.oxt;
-        sudo unzip -o /var/tmp/es.oxt -d /var/lib/flatpak/app/org.libreoffice.LibreOffice/current/active/files/libreoffice/share/extensions/es.oxt_FILES;
-fi    
-
-#ACTUALIZAR OPENSHOT
-if [ ! -f /var/lib/flatpak/app/org.openshot.OpenShot/current/active/export/share/applications/org.openshot.OpenShot.desktop ];
-	then
-	    sudo apt-get purge -y openshot;
-		sudo apt-get install -y flatpak;
-		sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo;
-		sudo flatpak install --system -y flathub org.openshot.OpenShot;
-fi
-
-#ACTUALIZAR GITHUB DESKTOP
-if [ ! -f /var/lib/flatpak/app/io.github.shiftey.Desktop/current/active/export/share/applications/io.github.shiftey.Desktop.desktop ];
-	then
-		sudo apt-get install -y flatpak;
-		sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo;
-		sudo flatpak install --system -y flathub io.github.shiftey.Desktop;
-fi
-
-#INSTALADOR PRUSASLICER
-if [ ! -f /var/lib/flatpak/app/com.prusa3d.PrusaSlicer/current/active/export/share/applications/com.prusa3d.PrusaSlicer.desktop ];
-	then
-		sudo rm -rf /opt/prusaslicer;
-		sudo rm -f /usr/share/applications/*rusa*licer.desktop;
-		sudo rm -f /usr/bin/*rusa*licer;
-		sudo apt-get install -y flatpak;
-		sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo;
-		sudo flatpak -y install flathub com.prusa3d.PrusaSlicer;
-fi
-
-if [ `egrep -c '3DGraphics' /var/lib/flatpak/app/com.prusa3d.PrusaSlicer/current/active/export/share/applications/com.prusa3d.PrusaSlicer.desktop` = '1' ];
-	then
-		sudo sed -i 's/3DGraphics/Impresión 3D/g' /var/lib/flatpak/app/com.prusa3d.PrusaSlicer/current/active/export/share/applications/com.prusa3d.PrusaSlicer.desktop;
-		sudo sed -i 's/3DGraphics/Impresión 3D/g' /var/lib/flatpak/app/com.prusa3d.PrusaSlicer/current/active/export/share/applications/com.prusa3d.PrusaSlicer.GCodeViewer.desktop;
-fi
-
-
-if [ `egrep -c '# pt_PT.UTF-8' /etc/locale.gen` = '1' ];
-	then
-	    sudo sed -i '/ru_UA.UTF-8/s/^/# /' /etc/locale.gen;
-	    sudo sed -i '/uk_UA.UTF-8/s/^/# /' /etc/locale.gen;
-	    sudo sed -i '/en_GB.UTF-8/s/^# //' /etc/locale.gen;
-	    sudo sed -i '/pt_PT.UTF-8/s/^# //' /etc/locale.gen;
-	    sudo locale-gen;
-fi
-
-#ACTUALIZAR AVIDEMUX
-if [ ! -f /var/lib/flatpak/app/org.avidemux.Avidemux/current/active/export/share/applications/org.avidemux.Avidemux.desktop ];
-    then
-        sudo rm -rf /opt/avidemux;
-        sudo rm -f /usr/share/applications/avidemu*;
-        sudo rm -f /usr/bin/avidemu*;
-        sudo flatpak install --system -y flathub org.avidemux.Avidemux;
-fi
 
 
 
