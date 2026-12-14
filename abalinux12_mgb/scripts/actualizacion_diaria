@@ -397,49 +397,11 @@ if [ ! -f /var/lib/flatpak/app/org.avidemux.Avidemux/current/active/export/share
         sudo flatpak install --system -y flathub org.avidemux.Avidemux;
 fi
 
-
-
-
-#####PAQUETES .APPIMAGE########
-###############################
-
-
-
-
+#ACTUALIZAR CREALITY PRINT
 https://flatpark.org/apps/io.github.crealityofficial.CrealityPrint/
 
-#INSTALADOR CREALITY PRINT
-if [ ! -f /opt/crealityprint/CrealityPrint_Ubuntu2004-V6.3.0.3420-x86_64-Release.AppImage ];
-	then
-        sudo rm -f /var/tmp/*.zip;
-        sudo rm -rf /opt/crealityprint;
-        sudo rm -f /usr/share/applications/crealityprint.desktop;
-        sudo rm -f /usr/bin/crealityprint;
-        sudo /usr/bin/wget -O /var/tmp/crealityprint.zip https://boxabalar.edu.xunta.gal/index.php/s/dmcgiCXwXgGWLJH/download/crealityprint.zip;
-        sudo unzip -o /var/tmp/crealityprint.zip -d /opt;
-        sudo chmod 755 -R /opt/crealityprint;
-        sudo ln -s /opt/crealityprint/CrealityPrint_Ubuntu2004-V6.3.0.3420-x86_64-Release.AppImage /usr/bin/crealityprint;
-        sudo cp -f /opt/crealityprint/crealityprint.desktop /usr/share/applications;
-        sudo rm -f /var/tmp/*.zip;
-        sudo locale-gen;
-fi
-
-#INSTALADOR DO ARDUINO IDE2
-if [ ! -f /opt/arduinoide2/arduino-ide_2.3.7_Linux_64bit.AppImage ];
-	then
-        sudo rm -f /var/tmp/*.zip;
-        sudo rm -rf /opt/arduinoide2;
-        sudo rm -f /usr/share/applications/arduinoide2.desktop;
-        sudo rm -f /usr/bin/arduinoide2;
-        sudo /usr/bin/wget -O /var/tmp/arduinoide2.zip https://boxabalar.edu.xunta.gal/index.php/s/aDC9ffcixtwXb9Z/download/arduinoide2.zip;
-        sudo unzip -o /var/tmp/arduinoide2.zip -d /opt;
-        sudo chmod 755 -R /opt/arduinoide2;
-        sudo ln -s /opt/arduinoide2/arduino-ide_2.3.7_Linux_64bit.AppImage /usr/bin/arduinoide2;
-        sudo cp -f /opt/arduinoide2/arduinoide2.desktop /usr/share/applications;
-        sudo rm -f /var/tmp/*.zip;	
-fi
-
-
+#ACTUALIZAR DO ARDUINO IDE2
+https://flathub.org/en/apps/cc.arduino.IDE2
 
 
 
