@@ -301,6 +301,10 @@ if [ ! -f /var/lib/flatpak/app/io.github.crealityofficial.CrealityPrint/current/
         sudo flatpak remote-add --if-not-exists flatpark https://dl.flatpark.org/flatpark.flatpakrepo;
         sudo flatpak install --system -y flatpark io.github.crealityofficial.CrealityPrint;
 fi
+if [ `egrep -c '3DGraphics' /var/lib/flatpak/app/io.github.crealityofficial.CrealityPrint/current/active/export/share/applications/io.github.crealityofficial.CrealityPrint.desktop` = '1' ];
+	then
+		sudo sed -i 's/Graphics;3DGraphics/3D printing/g' /var/lib/flatpak/app/io.github.crealityofficial.CrealityPrint/current/active/export/share/applications/io.github.crealityofficial.CrealityPrint.desktop;
+fi
 
 #ACTUALIZAR DO ARDUINO IDE2
 if [ ! -f /var/lib/flatpak/app/cc.arduino.IDE2/current/active/export/share/applications/cc.arduino.IDE2 ];
@@ -392,7 +396,6 @@ if [ `egrep -c '3DGraphics' /var/lib/flatpak/app/com.prusa3d.PrusaSlicer/current
 		sudo sed -i 's/3DGraphics/3D printing/g' /var/lib/flatpak/app/com.prusa3d.PrusaSlicer/current/active/export/share/applications/com.prusa3d.PrusaSlicer.GCodeViewer.desktop;
 fi
 
-
 if [ `egrep -c '# pt_PT.UTF-8' /etc/locale.gen` = '1' ];
 	then
 	    sudo sed -i '/ru_UA.UTF-8/s/^/# /' /etc/locale.gen;
@@ -479,7 +482,7 @@ fi
 if [ `egrep -c 'google-chrome' /home/usuario/.config/plasma-org.kde.plasma.desktop-appletsrc` = '1' ];
     then
         sed -i 's/applications:google-chrome.desktop,//g' /home/usuario/.config/plasma-org.kde.plasma.desktop-appletsrc;
-        sed -i 's/applications:openboard.desktop,//g' /home/usuario/.config/plasma-org.kde.plasma.desktop-appletsrc;          
+        sed -i 's/applications:openboard.desktop,//g' /home/usuario/.config/plasma-org.kde.plasma.desktop-appletsrc;
 fi
 if [ `egrep -c 'google-chrome' /etc/skel/.config/plasma-org.kde.plasma.desktop-appletsrc` = '1' ];
     then
