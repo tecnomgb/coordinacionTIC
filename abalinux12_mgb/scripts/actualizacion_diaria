@@ -1,6 +1,6 @@
 #!/bin/bash   
 #
-#ver20261209
+#ver20261214
 
 #COMPROBACIÓN DO SCRIPT ACTUALIZAR
 if ! ls /usr/bin/actualizar;
@@ -406,6 +406,7 @@ fi
 
 
 
+https://flatpark.org/apps/io.github.crealityofficial.CrealityPrint/
 
 #INSTALADOR CREALITY PRINT
 if [ ! -f /opt/crealityprint/CrealityPrint_Ubuntu2004-V6.3.0.3420-x86_64-Release.AppImage ];
