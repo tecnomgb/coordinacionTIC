@@ -415,17 +415,16 @@ if [ ! -f /var/lib/flatpak/app/org.avidemux.Avidemux/current/active/export/share
 fi
 
 #ACTUALIZAR OPENBOARD
-if [ ! -f /var/lib/flatpak/app/ch.openboard.OpenBoard/current/active/export/share/applications/ch.openboard.OpenBoard ];
+if [ ! -f /var/lib/flatpak/app/ch.openboard.OpenBoard/current/active/export/share/applications/ch.openboard.OpenBoard.desktop ];
     then
 		sudo apt-get install -y flatpak;
 		sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo;
 		sudo flatpak install --system -y ch.openboard.OpenBoard;
 fi
-#if [ `egrep -c '3DGraphics' /var/lib/flatpak/app/com.prusa3d.PrusaSlicer/current/active/export/share/applications/com.prusa3d.PrusaSlicer.desktop` = '1' ];
-#	then
-#		sudo sed -i 's/3DGraphics/3D printing/g' /var/lib/flatpak/app/com.prusa3d.PrusaSlicer/current/active/export/share/applications/com.prusa3d.PrusaSlicer.desktop;
-#		sudo sed -i 's/3DGraphics/3D printing/g' /var/lib/flatpak/app/com.prusa3d.PrusaSlicer/current/active/export/share/applications/com.prusa3d.PrusaSlicer.GCodeViewer.desktop;
-#fi
+if [ `egrep -c 'Education' /var/lib/flatpak/app/ch.openboard.OpenBoard/current/active/export/share/applications/ch.openboard.OpenBoard.desktop` = '1' ];
+	then
+		sudo sed -i 's/Education/Digital whiteboard/g' /var/lib/flatpak/app/ch.openboard.OpenBoard/current/active/export/share/applications/ch.openboard.OpenBoard.desktop;
+fi
 
 
 ####################################
