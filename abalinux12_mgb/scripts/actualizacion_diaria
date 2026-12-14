@@ -344,12 +344,12 @@ if [ ! -f /var/lib/flatpak/app/org.thonny.Thonny/current/active/export/share/app
 fi
 
 #ACTUALIZAR LIBREOFFICE
-if [ ! -f /var/lib/flatpak/app/org.libreoffice.LibreoOffice/current/active/export/share/applications/org.libreoffice.LibreoOffice.desktop ];
+if [ ! -f /var/lib/flatpak/app/org.libreoffice.LibreOffice/current/active/export/share/applications/org.libreoffice.LibreOffice.desktop ];
 	then
 	    sudo apt-get purge -y libreoffice*;
 		sudo apt-get install -y flatpak;
 		sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo;
-		sudo flatpak install --system -y flathub org.libreoffice.LibreoOffice;
+		sudo flatpak install --system -y flathub org.libreoffice.LibreOffice;
 fi
 #Engadir dicionario de español para a corrección de textos neste idioma
 if [ ! -d /var/lib/flatpak/app/org.libreoffice.LibreOffice/current/active/files/libreoffice/share/extensions/es.oxt_FILES ];
