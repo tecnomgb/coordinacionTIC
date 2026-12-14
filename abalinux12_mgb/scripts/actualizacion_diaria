@@ -504,41 +504,33 @@ if [ `egrep -c 'google-chrome' /etc/skel/.config/plasma-org.kde.plasma.desktop-a
 fi
 ###################################
 
-exit 0
-
-
-
-
-
-
-
-
 #####PAQUETES .DEB########
 ##########################
-#ACTUALIZAR OPENBOARD
-VERSION_OPENBOARD=$(dpkg-query --showformat='${Version}' --show openboard);
-if ! $VERSION_OPENBOARD
-case $VERSION_OPENBOARD in
-    3.3.3316-1) ;;
-    *) sudo rm -f /var/tmp/*.deb;
-        sudo /usr/bin/wget -O /var/tmp/ganttproject_3.3.3316-1_all.deb https://github.com/OpenBoard-org/OpenBoard/releases/download/v1.7.7/openboard_debian_12_1.7.7_amd64.deb;
-        sudo gdebi --non-interactive /var/tmp/*.deb;
-        sudo rm -f /var/tmp/*.deb;;
-esac
 #ACTUALIZAR EXELEARNING
-#Ollo, comprobar que non estea xa en sources.list
-
+sudo apt purge -y intef-exe-appimage;
+if [ ! -f /etc/apt/sources.list.d/exelearning.list ];
+    then
+        sudo /usr/bin/wget -O /var/tmp/exelearning_4.0.5_amd64.deb https://github.com/exelearning/exelearning/releases/download/v4.0.5/exelearning_4.0.5_amd64.deb;
+        sudo gdebi --non-interactive /var/tmp/*.deb;
+        sudo rm -f /var/tmp/*.deb;
+fi
 
 #ACTUALIZAR GANTTPROJECT
-VERSION_GANTTPROJECT=$(dpkg-query --showformat='${Version}' --show ganttproject);
-case $VERSION_GANTTPROJECT in
-    3.3.3316-1) ;;
-    *) sudo rm -f /var/tmp/*.deb;
-        sudo /usr/bin/wget -O /var/tmp/ganttproject_3.3.3316-1_all.deb https://boxabalar.edu.xunta.gal/index.php/s/ADeRPYLfHR96rmZ/download/ganttproject_3.3.3316-1_all.deb;
-        sudo gdebi --non-interactive /var/tmp/*.deb;
-        sudo rm -f /var/tmp/*.deb;;
-esac
+VERSION_GANTTPROJECT_INSTALADA=$(dpkg-query --showformat='${Version}' --show ganttproject 2>/dev/null || true)
+VERSION_GANTTPROJECT_NOVA="3.4.3400-1"
+DEB_FILE="/var/tmp/ganttproject_${VERSION_GANTTPROJECT_NOVA}_all.deb"
+URL_DEB="https://dl.ganttproject.biz/ganttproject-3.4.3400/ganttproject_${VERSION_GANTTPROJECT_NOVA}_all.deb"
+if [ "$VERSION_GANTTPROJECT_INSTALADA" != "$VERSION_GANTTPROJECT_NOVA" ]; then
+    sudo /usr/bin/wget -O "$DEB_FILE" "$URL_DEB" && \
+    sudo gdebi --non-interactive "$DEB_FILE" && \
+    sudo rm -f "$DEB_FILE"
+fi
 sudo sed -i '/OnlyShowIn/d' /usr/share/applications/ganttproject.desktop;
+
+
+
+exit 0
+
 
 #ACTUALIZAR BALENA-ETCHER
 #instalar a partir do seu .deb
@@ -580,6 +572,20 @@ GATEWAY_IP=$(ip route | grep default | awk '{print $3}' | head -1);
 		then
 			IES="MILLADOIRO";
 	fi
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 #INSTALACIÓN DE NOVAS FONTES TIPOGRÁFICAS
 #comprobar se están instaladas as fontes MS
