@@ -515,17 +515,37 @@ if [ ! -f /etc/apt/sources.list.d/exelearning.list ];
         sudo rm -f /var/tmp/*.deb;
 fi
 
+#####PAQUETES .APPIMAGE########
+###############################
+
 #ACTUALIZAR GANTTPROJECT
-VERSION_GANTTPROJECT_INSTALADA=$(dpkg-query --showformat='${Version}' --show ganttproject 2>/dev/null || true)
-VERSION_GANTTPROJECT_NOVA="3.4.3400-1"
-DEB_FILE="/var/tmp/ganttproject_${VERSION_GANTTPROJECT_NOVA}_all.deb"
-URL_DEB="https://dl.ganttproject.biz/ganttproject-3.4.3400/ganttproject_${VERSION_GANTTPROJECT_NOVA}_all.deb"
-if [ "$VERSION_GANTTPROJECT_INSTALADA" != "$VERSION_GANTTPROJECT_NOVA" ]; then
-    sudo /usr/bin/wget -O "$DEB_FILE" "$URL_DEB" && \
-    sudo gdebi --non-interactive "$DEB_FILE" && \
-    sudo rm -f "$DEB_FILE"
+if [ ! -f /opt/ganttproject/ganttproject-3.4.3400.AppImage ];
+	then
+
+if [ ! -d /opt/bridgedesigner ];
+    then
+        sudo mkdir /opt/bridgedesigner;
+        sudo curl -L -o /var/tmp/wpbdc_icon "https://a.fsdn.com/allura/p/wpbdc/icon?1782918061";
+        sudo mv -f /var/tmp/wpbdc_icon /opt/bridgedesigner/wpbdc_icon;
+        sudo cp -f /opt/github/abalinux12_mgb/ficheiros/bridgedesigner.desktop /opt/bridgedesigner/bridgedesigner.desktop;
+        sudo cp -f /opt/github/abalinux12_mgb/ficheiros/bridgedesigner.desktop /usr/share/applications/bridgedesigner.desktop;
 fi
-sudo sed -i '/OnlyShowIn/d' /usr/share/applications/ganttproject.desktop;
+
+
+        sudo rm -rf /opt/GanttProject;
+        sudo rm -f /usr/bin/ganttproject;
+		sudo mkdir /opt/GanttProject;
+        sudo /usr/bin/wget -O /opt/GanttProject/ganttproject-3.4.3400.AppImage https://dl.ganttproject.biz/ganttproject-3.4.3400/ganttproject-3.4.3400.AppImage;
+        sudo /usr/bin/wget -O /opt/GanttProject/GanttProject.desktop https://raw.githubusercontent.com/bardsoftware/ganttproject/master/package/linux/GanttProject.desktop;
+        sudo /usr/bin/wget -O /opt/GanttProject/GanttProject.png https://raw.githubusercontent.com/bardsoftware/ganttproject/master/ganttproject/src/main/resources/resources/icons/ganttproject.png;
+        sudo chmod 755 -R /opt/GanttProject;
+        sudo ln -s /opt/ganttproject/ganttproject-3.4.3400.AppImage /usr/bin/ganttproject;
+		sudo sed -i '/Categories=/d' /opt/GanttProject/GanttProject.desktop;
+		sudo sed -i 's/Pizarra Dixital/Digital whiteboard/g' /usr/share/applications/openboard.desktop;
+        sudo cp -f /opt/arduinoide2/arduinoide2.desktop /usr/share/applications;
+        sudo rm -f /var/tmp/*.zip;	
+fi
+
 
 
 
