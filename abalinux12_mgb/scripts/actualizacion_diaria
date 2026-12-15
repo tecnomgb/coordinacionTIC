@@ -532,6 +532,7 @@ if [ ! -f /opt/ganttproject/ganttproject-3.4.3400.AppImage ];
         sudo ln -sf /opt/GanttProject/ganttproject-3.4.3400.AppImage /opt/GanttProject/GanttProject;        
         sudo ln -sf /opt/GanttProject/ganttproject-3.4.3400.AppImage /usr/bin/ganttproject;
 		sudo sed -i 's/Categories=Office;/Categories=Education;/g' /opt/GanttProject/GanttProject.desktop;
+        sudo sed -i 's/OnlyShowIn=GNOME;KDE;Unity;LXDE;/Comment=Project management application/g' /opt/GanttProject/GanttProject.desktop;
         sudo cp -f /opt/GanttProject/GanttProject.desktop /usr/share/applications/GanttProject.desktop;	
 fi
 
