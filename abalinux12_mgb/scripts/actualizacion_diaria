@@ -515,6 +515,19 @@ if [ ! -f /etc/apt/sources.list.d/exelearning.list ];
         sudo rm -f /var/tmp/*.deb;
 fi
 
+#ACTUALIZAR AFIRMA
+VERSION_AUTOFIRMA=$(dpkg-query --showformat='${Version}' --show autofirma);
+case $VERSION_AUTOFIRMA in
+    1.9.0) ;;
+    *) sudo rm -f /var/tmp/*.deb;
+        sudo rm -f /var/tmp/*.zip;
+        sudo /usr/bin/wget -O /var/tmp/Autofirma_Linux_Debian.zip https://firmaelectronica.gob.es/content/dam/firmaelectronica/descargas-software/autofirma19/Autofirma_Linux_Debian.zip;
+        sudo unzip -o /var/tmp/Autofirma_Linux_Debian.zip -d /var/tmp;
+        sudo gdebi --non-interactive /var/tmp/*.deb;
+        sudo rm -f /var/tmp/*.deb;
+        sudo rm -f /var/tmp/*.zip;;
+esac
+
 #####PAQUETES .APPIMAGE########
 ###############################
 
@@ -540,6 +553,7 @@ fi
 
 
 
+
 exit 0
 
 
@@ -548,16 +562,9 @@ exit 0
 
 #ACTUALIZAR PROCESSING
 #instalar a partir do seu .deb
+https://github.com/processing/processing4/releases/download/processing-1436-4.5.8/processing-4.5.8-linux-x64.deb
 
-#ACTUALIZAR AFIRMA
-VERSION_AUTOFIRMA=$(dpkg-query --showformat='${Version}' --show autofirma);
-case $VERSION_AUTOFIRMA in
-    1.9.0) ;;
-    *) sudo rm -f /var/tmp/*.deb;
-        sudo /usr/bin/wget -O /var/tmp/autofirma_1_9.deb https://boxabalar.edu.xunta.gal/index.php/s/e6yeJ6B69nWNMqy/download/autofirma_1_9.deb;
-        sudo gdebi --non-interactive /var/tmp/*.deb;
-        sudo rm -f /var/tmp/*.deb;;
-esac
+
 
 
 
