@@ -266,10 +266,10 @@ sudo apt autoremove -y;
 if [ ! -f /opt/pseint/version ] || [ `egrep -c '20250314' /opt/pseint/version` != '1' ];
     then
         sudo rm -rf /opt/pseint;
-        sudo rm -f *.tgz;
+        sudo rm -f /var/tmp/*.tgz;
         sudo /usr/bin/wget -O /var/tmp/pseint-l64-20250314.tgz https://altushost-bul.dl.sourceforge.net/project/pseint/20250314/pseint-l64-20250314.tgz;
         sudo tar -xzvf /var/tmp/pseint-l64-20250314.tgz -C /opt;
-        sudo rm -f *.tgz;
+        sudo rm -f /var/tmp/*.tgz;
 fi
 
 #CREAR LANZADOR PARA BRIDGE DESIGNER
@@ -358,8 +358,10 @@ fi
 #Engadir dicionario de español para a corrección de textos neste idioma
 if [ ! -d /var/lib/flatpak/app/org.libreoffice.LibreOffice/current/active/files/libreoffice/share/extensions/es.oxt_FILES ];
     then
+		sudo rm -f /var/tmp/*.oxt;
         sudo /usr/bin/wget -O /var/tmp/es.oxt https://extensions.libreoffice.org/assets/downloads/98/1735858493/es.oxt;
         sudo unzip -o /var/tmp/es.oxt -d /var/lib/flatpak/app/org.libreoffice.LibreOffice/current/active/files/libreoffice/share/extensions/es.oxt_FILES;
+		sudo rm -f /var/tmp/*.oxt;
 fi    
 
 #ACTUALIZAR OPENSHOT
@@ -550,6 +552,17 @@ if [ ! -f /opt/ganttproject/ganttproject-3.4.3400.AppImage ];
         sudo cp -f /opt/GanttProject/GanttProject.desktop /usr/share/applications/GanttProject.desktop;	
 fi
 
+
+
+#ACTUALIZAR PROCESSING
+sudo rm -f /var/tmp/*.flatpak;
+sudo /usr/bin/wget -O --content-disposition -O /var/tmp/processing-4.5.8-linux-x64.flatpak "https://release-assets.githubusercontent.com/github-production-release-asset/844382769/e97fa9b1-cd37-43c9-9cdf-536b5e3d746b?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-16T11%3A07%3A14Z&rscd=attachment%3B+filename%3Dprocessing-4.5.8-linux-x64.flatpak&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-16T10%3A06%3A53Z&ske=2026-12-16T11%3A07%3A14Z&sks=b&skv=2018-11-09&sig=rLFh%2FPp4Ga1hdL1CmYy1dHkxuQy2WzKRBnFstFlp7Kk%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzQxOTYxMCwibmJmIjoxNzk3NDE2MDEwLCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.55DZygLin0NHPuqDxpnO-C0UFncpNU2gQ92DUqKHMxU&response-content-disposition=attachment%3B%20filename%3Dprocessing-4.5.8-linux-x64.flatpak&response-content-type=application%2Foctet-stream";
+sudo flatpak install --system -y /var/tmp/processing-4.5.8-linux-x64.flatpak;
+sudo rm -f /var/tmp/*.flatpak;
+
+exit 0
+
+
 #ACTUALIZAR BALENA-ETCHER
 VERSION_BALENA_ETCHER=$(dpkg-query --showformat='${Version}' --show balena-etcher);
 case $VERSION_BALENA_ETCHER in
@@ -559,20 +572,6 @@ case $VERSION_BALENA_ETCHER in
         sudo gdebi --non-interactive /var/tmp/*.deb;
         sudo rm -f /var/tmp/*.deb;;
 esac
-
-#ACTUALIZAR PROCESSING
-
-
-VERSION_PROCESSING=$(dpkg-query --showformat='${Version}' --show processing);
-case $VERSION_PROCESSING in
-    4.5.8) ;;
-    *) sudo rm -f /var/tmp/*.deb;
-        sudo /usr/bin/wget -O /var/tmp/processing-4.5.8-linux-x64.deb https://github.com/processing/processing4/releases/download/processing-1436-4.5.8/processing-4.5.8-linux-x64.deb;
-        sudo gdebi --non-interactive /var/tmp/*.deb;
-        sudo rm -f /var/tmp/*.deb;;
-esac
-
-exit 0
 
 
 #####PAQUETES LOCAIS########
@@ -614,8 +613,12 @@ GATEWAY_IP=$(ip route | grep default | awk '{print $3}' | head -1);
 
 exit
 
-#INSTALACIÓN DE MICROBLOCKS
-#
+#PENDENTE
+#Engadir logisim tamén á categoría de electrónica
+#Eliminar jclic
+#Eliminar org.kde.plasma.emojier
+#Predefinir Firefox como navegador por defecto
+
 
 ##########ACCIÓN TEMPORAL: XERAR INFORME E SUBILO AO PC DO PROFE##########
 #equipo=`cat /etc/hostname`;
