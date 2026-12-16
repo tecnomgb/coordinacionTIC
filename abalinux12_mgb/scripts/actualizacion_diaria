@@ -282,6 +282,7 @@ if [ ! -d /opt/bridgedesigner ];
         sudo cp -f /opt/github/abalinux12_mgb/ficheiros/bridgedesigner.desktop /usr/share/applications/bridgedesigner.desktop;
 fi
 
+#############################
 #####PAQUETES FLATPAK########
 #############################
 #ACTUALIZAR AUDACITY
@@ -428,6 +429,15 @@ if [ `egrep -c 'Education' /var/lib/flatpak/app/ch.openboard.OpenBoard/current/a
 		sudo sed -i 's/Education/Digital whiteboard/g' /var/lib/flatpak/app/ch.openboard.OpenBoard/current/active/export/share/applications/ch.openboard.OpenBoard.desktop;
 fi
 
+#ACTUALIZAR PROCESSING
+if [ ! -f /var/lib/flatpak/app/org.processing.pde/current/active/export/share/applications/org.processing.pde.desktop ];
+    then
+        sudo rm -f /var/tmp/*.flatpak;
+        sudo /usr/bin/wget -O /var/tmp/processing-4.5.8-linux-x64.flatpak https://github.com/processing/processing4/releases/download/processing-1436-4.5.8/processing-4.5.8-linux-x64.flatpak;
+        sudo flatpak install --system -y /var/tmp/processing-4.5.8-linux-x64.flatpak;
+        sudo rm -f /var/tmp/*.flatpak;
+        sudo cp -f /var/lib/flatpak/app/org.processing.pde/current/active/export/share/applications/org.processing.pde.desktop /usr/share/applications/org.processing.pde.desktop;
+fi
 
 ####################################
 ### MELLORAS ESTÉTICAS #############
@@ -547,15 +557,6 @@ if [ ! -f /opt/ganttproject/ganttproject-3.4.3400.AppImage ];
         sudo cp -f /opt/GanttProject/GanttProject.desktop /usr/share/applications/GanttProject.desktop;	
 fi
 
-#ACTUALIZAR PROCESSING
-if [ ! f /var/lib/flatpak/app/org.processing.pde/current/active/export/share/applications/org.processing.pde.desktop ];
-    then
-        sudo rm -f /var/tmp/*.flatpak;
-        sudo /usr/bin/wget -O /var/tmp/processing-4.5.8-linux-x64.flatpak https://github.com/processing/processing4/releases/download/processing-1436-4.5.8/processing-4.5.8-linux-x64.flatpak;
-        sudo flatpak install --system -y /var/tmp/processing-4.5.8-linux-x64.flatpak;
-        sudo rm -f /var/tmp/*.flatpak;
-        sudo cp -f /var/lib/flatpak/app/org.processing.pde/current/active/export/share/applications/org.processing.pde.desktop /usr/share/applications/org.processing.pde.desktop;
-fi
 ##############################
 ##### PAQUETES LOCAIS ########
 ##############################
