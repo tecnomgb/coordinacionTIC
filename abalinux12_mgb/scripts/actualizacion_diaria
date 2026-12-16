@@ -1,6 +1,6 @@
 #!/bin/bash   
 #
-#ver20261214
+#ver20261216
 
 #COMPROBACIÓN DO SCRIPT ACTUALIZAR
 if ! ls /usr/bin/actualizar;
@@ -502,10 +502,10 @@ if [ `egrep -c 'google-chrome' /etc/skel/.config/plasma-org.kde.plasma.desktop-a
         sed -i 's/applications:google-chrome.desktop,//g' /etc/skel/.config/plasma-org.kde.plasma.desktop-appletsrc;
         sed -i 's/applications:openboard.desktop,//g' /etc/skel/.config/plasma-org.kde.plasma.desktop-appletsrc;          
 fi
-###################################
 
-#####PAQUETES .DEB########
-##########################
+############################
+##### PAQUETES .DEB ########
+############################
 #ACTUALIZAR EXELEARNING
 sudo apt purge -y intef-exe-appimage;
 if [ ! -f /etc/apt/sources.list.d/exelearning.list ];
@@ -528,9 +528,9 @@ case $VERSION_AUTOFIRMA in
         sudo rm -f /var/tmp/*.zip;;
 esac
 
-#####PAQUETES .APPIMAGE########
-###############################
-
+################################
+##### PAQUETES .APPIMAGE #######
+################################
 #ACTUALIZAR GANTTPROJECT
 if [ ! -f /opt/ganttproject/ganttproject-3.4.3400.AppImage ];
     then
@@ -550,28 +550,29 @@ if [ ! -f /opt/ganttproject/ganttproject-3.4.3400.AppImage ];
         sudo cp -f /opt/GanttProject/GanttProject.desktop /usr/share/applications/GanttProject.desktop;	
 fi
 
-
-
-
-
-exit 0
-
-
 #ACTUALIZAR BALENA-ETCHER
-#instalar a partir do seu .deb
+VERSION_BALENA_ETCHER=$(dpkg-query --showformat='${Version}' --show balena-etcher);
+case $VERSION_BALENA_ETCHER in
+    2.1.12) ;;
+    *) sudo rm -f /var/tmp/*.deb;
+        sudo /usr/bin/wget -O /var/tmp/balena-etcher_2.1.12_amd64.deb https://github.com/balena-io/etcher/releases/download/v2.1.12/balena-etcher_2.1.12_amd64.deb;
+        sudo gdebi --non-interactive /var/tmp/*.deb;
+        sudo rm -f /var/tmp/*.deb;;
+esac
 
 #ACTUALIZAR PROCESSING
-#instalar a partir do seu .deb
-https://github.com/processing/processing4/releases/download/processing-1436-4.5.8/processing-4.5.8-linux-x64.deb
 
 
+VERSION_PROCESSING=$(dpkg-query --showformat='${Version}' --show processing);
+case $VERSION_PROCESSING in
+    4.5.8) ;;
+    *) sudo rm -f /var/tmp/*.deb;
+        sudo /usr/bin/wget -O /var/tmp/processing-4.5.8-linux-x64.deb https://github.com/processing/processing4/releases/download/processing-1436-4.5.8/processing-4.5.8-linux-x64.deb;
+        sudo gdebi --non-interactive /var/tmp/*.deb;
+        sudo rm -f /var/tmp/*.deb;;
+esac
 
-
-
-
-
-
-
+exit 0
 
 
 #####PAQUETES LOCAIS########
