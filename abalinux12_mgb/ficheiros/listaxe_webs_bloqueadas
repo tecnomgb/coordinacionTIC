@@ -1,5 +1,5 @@
 #Inicio de listaxe de webs a bloquear
-#ver20261105
+#ver20261216
 #REDES SOCIAIS
 0.0.0.0 www.facebook.com
 0.0.0.0 facebook.com
@@ -185,4 +185,8 @@
 0.0.0.0 myinstants.com
 0.0.0.0 playhop.com
 0.0.0.0 www.playhop.com
+0.0.0.0 www.motox3mrace.com
+0.0.0.0 motox3mrace.com
+0.0.0.0 motox3m2.io
+0.0.0.0 www.motox3m2.io
 #Fin de listaxe de webs a bloquear
