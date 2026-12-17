@@ -1,6 +1,6 @@
 #!/bin/bash   
 #
-#ver20261216
+#ver20261217
 
 #COMPROBACIÓN DO SCRIPT ACTUALIZAR
 if ! ls /usr/bin/actualizar;
@@ -582,6 +582,7 @@ exit
 #Eliminar jclic
 #Eliminar org.kde.plasma.emojier
 #Predefinir Firefox como navegador por defecto
+#Engadir restricción de impresión nos ordenadores das aulas de informática e biblioteca
 
 
 ##########ACCIÓN TEMPORAL: XERAR INFORME E SUBILO AO PC DO PROFE##########
