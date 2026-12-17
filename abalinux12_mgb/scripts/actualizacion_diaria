@@ -595,13 +595,6 @@ if [ "$IES" = "MGB" ] || [ "$IES" = "MILLADOIRO" ]; then
 		done
 	fi
 fi
-#sudo systemctl stop cups
-#sudo systemctl disable cups
-#sudo systemctl mask cups
-#sudo systemctl stop cups-browsed
-#sudo systemctl disable cups-browsed
-#sudo systemctl mask cups-browsed
-#comprobación → lpstat -p
 
 
 ##########ACCIÓN TEMPORAL: XERAR INFORME E SUBILO AO PC DO PROFE##########
