@@ -5,7 +5,7 @@
         sudo /usr/bin/wget -O /var/tmp/processing-4.5.8-linux-x64.flatpak https://github.com/processing/processing4/releases/download/processing-1436-4.5.8/processing-4.5.8-linux-x64.flatpak;
         sudo flatpak install --system -y /var/tmp/processing-4.5.8-linux-x64.flatpak;
         sudo rm -f /var/tmp/*.flatpak;
-		sudo sed -i 's|^Icon=org\.processing\.pde$|Icon=/var/lib/flatpak/app/org.processing.pde/current/active/export/share/icons/hicolor/512x512/mimetypes/org.processing.pde-text-x-processing.png|' var/lib/flatpak/app/org.processing.pde/current/active/export/share/applications/org.processing.pde.desktop;
+		sudo sed -i 's|^Icon=org\.processing\.pde$|Icon=/var/lib/flatpak/app/org.processing.pde/current/active/export/share/icons/hicolor/512x512/mimetypes/org.processing.pde-text-x-processing.png|' /var/lib/flatpak/app/org.processing.pde/current/active/export/share/applications/org.processing.pde.desktop;
         sudo cp -f /var/lib/flatpak/app/org.processing.pde/current/active/export/share/applications/org.processing.pde.desktop /usr/share/applications/org.processing.pde.desktop;
 		sudo kbuildsycoca5 --noincremental;
 
