@@ -1,8 +1,11 @@
-#ACTUALIZAR AUDACITY
-if [ ! -f /var/lib/flatpak/app/org.audacityteam.Audacity/current/active/export/share/applications/org.audacityteam.Audacity.desktop ];
-	then
-	    sudo apt purge -y audacity-abalar;
-		sudo apt-get install -y flatpak;
-		sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo;
-        sudo flatpak install -y flathub org.audacityteam.Audacity
-fi
+#ACTUALIZAR PROCESSING
+
+    
+        sudo rm -f /var/tmp/*.flatpak;
+        sudo /usr/bin/wget -O /var/tmp/processing-4.5.8-linux-x64.flatpak https://github.com/processing/processing4/releases/download/processing-1436-4.5.8/processing-4.5.8-linux-x64.flatpak;
+        sudo flatpak install --system -y /var/tmp/processing-4.5.8-linux-x64.flatpak;
+        sudo rm -f /var/tmp/*.flatpak;
+		sudo sed -i 's|^Icon=org\.processing\.pde$|Icon=/var/lib/flatpak/app/org.processing.pde/current/active/export/share/icons/hicolor/512x512/mimetypes/org.processing.pde-text-x-processing.png|' var/lib/flatpak/app/org.processing.pde/current/active/export/share/applications/org.processing.pde.desktop;
+        sudo cp -f /var/lib/flatpak/app/org.processing.pde/current/active/export/share/applications/org.processing.pde.desktop /usr/share/applications/org.processing.pde.desktop;
+		sudo kbuildsycoca5 --noincremental;
+

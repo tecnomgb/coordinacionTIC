@@ -1,6 +1,6 @@
 #!/bin/bash   
 #
-#ver20261217
+#ver20261218
 
 #COMPROBACIÓN DO SCRIPT ACTUALIZAR
 if ! ls /usr/bin/actualizar;
@@ -436,7 +436,9 @@ if [ ! -f /var/lib/flatpak/app/org.processing.pde/current/active/export/share/ap
         sudo /usr/bin/wget -O /var/tmp/processing-4.5.8-linux-x64.flatpak https://github.com/processing/processing4/releases/download/processing-1436-4.5.8/processing-4.5.8-linux-x64.flatpak;
         sudo flatpak install --system -y /var/tmp/processing-4.5.8-linux-x64.flatpak;
         sudo rm -f /var/tmp/*.flatpak;
+		sudo sed -i 's|^Icon=org\.processing\.pde$|Icon=/var/lib/flatpak/app/org.processing.pde/current/active/export/share/icons/hicolor/512x512/mimetypes/org.processing.pde-text-x-processing.png|' var/lib/flatpak/app/org.processing.pde/current/active/export/share/applications/org.processing.pde.desktop;
         sudo cp -f /var/lib/flatpak/app/org.processing.pde/current/active/export/share/applications/org.processing.pde.desktop /usr/share/applications/org.processing.pde.desktop;
+		sudo kbuildsycoca5 --noincremental;
 fi
 
 ####################################
@@ -488,9 +490,12 @@ if [ `egrep -c 'GTK' /usr/share/applications/com.github.xournalpp.xournalpp.desk
 		sudo sed -i 's/GTK/Digital whiteboard/g' /usr/share/applications/com.github.xournalpp.xournalpp.desktop;
 fi
 #Corrixir nome do ImageMagick
-if [ `egrep -c 'depth=q16' /usr/share/applications/display-im6.q16.desktop` != '0' ];
+if ls /usr/share/applications/display-im6.q16.desktop;
 	then
-		sudo sed -i 's/ImageMagick (color depth=q16)/ImageMagick/g' /usr/share/applications/display-im6.q16.desktop;
+		if [ `egrep -c 'depth=q16' /usr/share/applications/display-im6.q16.desktop` != '0' ];
+			then
+				sudo sed -i 's/ImageMagick (color depth=q16)/ImageMagick/g' /usr/share/applications/display-im6.q16.desktop;
+		fi
 fi
 #Corrixir localización de Maxhub
 if [ `egrep -c 'Pizarra Dixital' /usr/share/applications/maxhub.desktop` = '1' ];
@@ -539,7 +544,7 @@ esac
 ##### PAQUETES .APPIMAGE #######
 ################################
 #ACTUALIZAR GANTTPROJECT
-if [ ! -f /opt/ganttproject/ganttproject-3.4.3400.AppImage ];
+if [ ! -f /opt/GanttProject/ganttproject-3.4.3400.AppImage ];
     then
         sudo rm -rf /opt/GanttProject;
         sudo rm -f /usr/bin/ganttproject;
@@ -554,7 +559,8 @@ if [ ! -f /opt/ganttproject/ganttproject-3.4.3400.AppImage ];
 		sudo sed -i 's/Categories=Office;/Categories=Education;/g' /opt/GanttProject/GanttProject.desktop;
         sudo sed -i 's/OnlyShowIn=GNOME;KDE;Unity;LXDE;/GenericName=Project management application/g' /opt/GanttProject/GanttProject.desktop;
         sudo sed -i '/GenericName=GanttProject/d' /opt/GanttProject/GanttProject.desktop;
-        sudo cp -f /opt/GanttProject/GanttProject.desktop /usr/share/applications/GanttProject.desktop;	
+        sudo cp -f /opt/GanttProject/GanttProject.desktop /usr/share/applications/GanttProject.desktop;
+		sudo kbuildsycoca5 --noincremental;
 fi
 
 ##############################
