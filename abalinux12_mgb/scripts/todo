@@ -1,5 +1,5 @@
 #!/bin/bash
-#ver20261209
+#ver20261220
 
 clear;
 echo "Que acción queres realizar?";
@@ -31,10 +31,10 @@ case $final in
     8) sudo setdisplaysclone;;
     9) sudo setupepoptes;;
     10) sudo autoapagado;;
-    11) exit;;
+    11) clear; exit;;
     12) sudo poweroff;;
     13) sudo reboot;;
-    *) sudo exit;; 
+    *) exit;; 
 esac
 clear;
 echo "Queres realizar algunha outra acción ou rematar e saír?";
@@ -47,8 +47,8 @@ echo "";
 read pregunta;
 case $pregunta in
     1) sudo todo;;
-    2) exit;;
+    2) clear; exit;;
     3) sudo poweroff;;
     4) sudo reboot;;
-    *) sudo exit;;
+    *) exit;;
 esac
