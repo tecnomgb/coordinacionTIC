@@ -1,5 +1,5 @@
 #Inicio de listaxe de webs a bloquear
-#ver20261216
+#ver20261231
 #REDES SOCIAIS
 0.0.0.0 www.facebook.com
 0.0.0.0 facebook.com
@@ -189,4 +189,12 @@
 0.0.0.0 motox3mrace.com
 0.0.0.0 motox3m2.io
 0.0.0.0 www.motox3m2.io
+0.0.0.0 geometrydash.com
+0.0.0.0 www.geometrydash.com
+0.0.0.0 territorial.io
+0.0.0.0 www.territorial.io
+0.0.0.0 escaperoad.io
+0.0.0.0 www.escaperoad.io
+0.0.0.0 pixoguess.com
+0.0.0.0 www.pixoguess.com
 #Fin de listaxe de webs a bloquear

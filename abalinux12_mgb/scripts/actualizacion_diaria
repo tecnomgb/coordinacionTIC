@@ -1,6 +1,6 @@
 #!/bin/bash   
 #
-#ver20261218
+#ver20261231
 
 #COMPROBACIÓN DO SCRIPT ACTUALIZAR
 if ! ls /usr/bin/actualizar;
@@ -114,7 +114,7 @@ fi
 #BLOQUEO DE PÁXINAS WEB
 if [ `egrep -c 'info' /etc/hostname` = '1' ] && [ `egrep -c 'profe' /etc/hostname` = '0' ] || [ `egrep -c 'biblio' /etc/hostname` = '1' ] || [ `egrep -c 'portatil-tecno' /etc/hostname` = '1' ] || [ `egrep -c 'portatil-apoio' /etc/hostname` = '1' ];
     then
-        ver_bloqueo="#ver20261105";
+        ver_bloqueo="#ver20261231";
         if [ `egrep -c "$ver_bloqueo" /etc/hosts` = '0' ];
             then
                 sudo sed '/#Inicio de listaxe de webs a bloquear/,/#Fin de listaxe de webs a bloquear/d' /etc/hosts;
